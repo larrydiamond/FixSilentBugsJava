@@ -1,0 +1,22 @@
+README.md
+  s_e10a1c23b595ea::t_2ca4fb8bdd81d9 1-2,16-143
+  s_e10a1c23b595ea::t_241ddc70f8249d 3-15
+.gitignore
+  s_e10a1c23b595ea::t_e692369cab31d7 25-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23bdfccc0f5b9a43fa970ee69a4beab4660a62fd",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
