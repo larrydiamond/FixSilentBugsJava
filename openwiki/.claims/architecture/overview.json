@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1634c28409a7e41061737538161183ee6cf7d21b540b0a59c694d9c32c9566c4",
+  "claims": [
+    {
+      "id": "claim_3bc328b5a94d4ac89dfd127624820da8",
+      "statement": "The top-level composite recipe FixSilentBugs runs FixSilentJUnit5Bugs, FixSilentSpringProxyBugs and OptionalMethodsShouldNotReturnNull.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L15",
+          "version": "repo-lines-v1:sha256:f2f1102a6cd6d44e8953e6751b1746e81046193b16cf01c8e5029d6605eac97d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzcyMGRkMjVlYTUzZTcyYTgzZDczN2JjZDJiODU3YzZhODA3Y2VjZWE2YWU0ZTc4YzVlM2I0NDM4NDQzZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxY2RiYzNkMDczZjc3ZjMyMTk5MGQ1MGMzY2E4NDA2MzNlZDY0YzEzYmUzZWI5OTUwYTI2N2QwNjAzZWM3NDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72cb1fa226e14675aabc83973abdd91f",
+      "statement": "FixSilentSpringProxyBugs runs the visibility recipes (AsyncMethodsMustBePublic, SpringProxiedMethodsMustNotBePrivateFinalOrStatic) before SpringProxiedMethodsShouldNotBeCalledInsideSameClass.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L31-L45",
+          "version": "repo-lines-v1:sha256:462fe9188a5f2235a9f320a5b46d79367c1fbef26b2b5a5d5344ff1d2b85ee50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxY2M5OWZiZGUxNThmODg2ZTk0MmQwZGU2OWMwOWJlMTk1N2ZmMDE3YjI5MmU0NWYyYjg4N2VlNWE0ZDNiYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNDFlMDdlZWU2MWRhZDFmYzdiMzA0NzJiMjNiYzVlY2UxMmI1MDZkNGE4NTQ3MzFhMTgwNDA4MmU0ZmRmMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4808cf66f5a495e8c1a255b4f8208f2",
+      "statement": "Recipes gate their visitors with UsesType preconditions so files that do not reference the relevant type are skipped; the Spring recipes OR together one UsesType per proxied annotation.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/AsyncMethodsMustBePublic.java#L39-L40",
+          "version": "repo-lines-v1:sha256:ea6a7825d5fe9578892640aad5ac315edc14a3cf264fe973a5c9bbc9b73c697f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdjOThjYmQ1MGRlMjJhYTVjODUxNjc4OTRkNDg2NzkxZmU4YWEzNjI1N2JjODM4Zjk2OWMwMWMyMGVjZDBlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU1YmEyOTg5NzliZDUzMDU0MjgwYzc4M2JkY2JiYzM0ODk4NDQ2NzI1MWFjMzkyNGVhM2ZmMzJiYTVhNzYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5NDZlMTAxZTVlNzhkOTBhNTEwYzY5ZjI2NmVmNzY1NDBkMzA5YjFiODIyNjk1YjUzMTcyZWQyY2FhMDI1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNiMGUzMWNlMTE2YzQ2MGJkNDZjYzExZDZhZWMwNmUwZGJiYWMzMjZlZmJhM2E2Njc5NDU1ZGM1YWY1MGFjZCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNull.java#L58-L59",
+          "version": "repo-lines-v1:sha256:757e0ca15d1893448d56ceecd6997d319dceb994248a8505af0b7dc293498fc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdjOThjYmQ1MGRlMjJhYTVjODUxNjc4OTRkNDg2NzkxZmU4YWEzNjI1N2JjODM4Zjk2OWMwMWMyMGVjZDBlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBkNTA1MjNlYWQyMWNmY2Q3MzI4NGZkYzEyNGU1MWExMzY2MTQ5MjQwYzg2MjU4Y2YxNDkxMWI5YmIwYTcyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5NDZlMTAxZTVlNzhkOTBhNTEwYzY5ZjI2NmVmNzY1NDBkMzA5YjFiODIyNjk1YjUzMTcyZWQyY2FhMDI1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI5OGE2OTBhMjllZjhiYjFiZWIwZjE5ZmY5NTliOWU3NTlmMjg1MmUwZWNkYmZkYTYxZDczMmY5N2U5MzU1MiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsMustNotBePrivateFinalOrStatic.java#L45-L49",
+          "version": "repo-lines-v1:sha256:7160fc0d2421a7fdade23804953a03ec0045d8df3dbf659d6bd8156fb2734e64:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdjOThjYmQ1MGRlMjJhYTVjODUxNjc4OTRkNDg2NzkxZmU4YWEzNjI1N2JjODM4Zjk2OWMwMWMyMGVjZDBlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc3Njc5NDRmOGFmNmM1NzZjZmIzOWU5YWYwNmMxMDJmM2VmYjMyNDZiZWNhMTA3MTZiNWU0M2ZjZTVjY2FhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2VhOGExOGFmZWM5MTJmNjgzOGRjMzY3NGVjNDIwMjhiNjAwZDk4NDE3ZDVkMDJhODc0MTY1OGVhZjNlOTZhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNiMGUzMWNlMTE2YzQ2MGJkNDZjYzExZDZhZWMwNmUwZGJiYWMzMjZlZmJhM2E2Njc5NDU1ZGM1YWY1MGFjZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad1909712fd144d8a259884dc4ba7e0a",
+      "statement": "Each recipe's getTags returns the ArchitectureUnitTests rule key(s) it fixes.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/JUnit5TestsCantBeStatic.java#L32-L33",
+          "version": "repo-lines-v1:sha256:682b566653c5a5aa9e1b1c1fc4fa2bbdc96c224fb99e24415c3cc3921689ffd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU1MWYzY2Y2NWVlZjRlYWY1OTNmNTEwYzQ2OWVmOWIwOTc2NTQ4NDQyY2IzNDA3NjU1OGI2N2I1YTA2MWE4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOThjMjVjNTM3OWVhNDUxNDI2Y2YyMDA0NDA4OTE5ZGJhNzcxOTkwM2E2NjA3NGRiNDc2MWI5NWRiNjYyOGY0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5NDZlMTAxZTVlNzhkOTBhNTEwYzY5ZjI2NmVmNzY1NDBkMzA5YjFiODIyNjk1YjUzMTcyZWQyY2FhMDI1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY5NDZlMTAxZTVlNzhkOTBhNTEwYzY5ZjI2NmVmNzY1NDBkMzA5YjFiODIyNjk1YjUzMTcyZWQyY2FhMDI1OSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L113-L114",
+          "version": "repo-lines-v1:sha256:bc29b15f1936731f66f208efaeb8e0019cc2613a582cb5c78c165a9b5c9998a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU1MWYzY2Y2NWVlZjRlYWY1OTNmNTEwYzQ2OWVmOWIwOTc2NTQ4NDQyY2IzNDA3NjU1OGI2N2I1YTA2MWE4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3OTU0NTNlNDllM2MzMWFiNGJmZGNjOGRiYTg1NDgwNDIwNmI0NjQyNzhmZjRlM2RhZDYyYjE4YmQ1N2NhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5NDZlMTAxZTVlNzhkOTBhNTEwYzY5ZjI2NmVmNzY1NDBkMzA5YjFiODIyNjk1YjUzMTcyZWQyY2FhMDI1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY5NDZlMTAxZTVlNzhkOTBhNTEwYzY5ZjI2NmVmNzY1NDBkMzA5YjFiODIyNjk1YjUzMTcyZWQyY2FhMDI1OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c5f9fdf37694748ad752b2c62c0436d",
+      "statement": "When a fix cannot be applied safely, recipes attach a SearchResult marker instead of changing code: for static proxied methods and for self-calls in classes that are not Spring beans.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsMustNotBePrivateFinalOrStatic.java#L60-L60",
+          "version": "repo-lines-v1:sha256:ee5295625a50d53eb1ae769c2512648ab048a372a1bd5ddbef72836f7a1248cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU1Mjk1NjI1YTUwZDUzZWIxYWU3NjljMjUxMjY0OGFiMDQ4YTM3MmExYmQ1ZGRiZWY3MjgzNmY3YTEyNDhjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU1Mjk1NjI1YTUwZDUzZWIxYWU3NjljMjUxMjY0OGFiMDQ4YTM3MmExYmQ1ZGRiZWY3MjgzNmY3YTEyNDhjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ2ODc1NDUxODhjM2NlNTNjYTY1OGIzZjNlMjhjZDU0M2Y0ZWNjMDM2NGEyYWRlNWVhMDc1MmIzYmM4Y2ZhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ5OTliNjkwMGMwMDA3NDcyNzI2OGUzYTIwMmE5NmQwNGI2ODZhYWI5NDYyNDZmMTEwMGE4NDAxNzE4YWU1MSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L230-L230",
+          "version": "repo-lines-v1:sha256:c00c3d67039130a9dc02507035bc514bac7bf8d444385fe45c97e959ae7302fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAwYzNkNjcwMzkxMzBhOWRjMDI1MDcwMzViYzUxNGJhYzdiZjhkNDQ0Mzg1ZmU0NWM5N2U5NTlhZTczMDJmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAwYzNkNjcwMzkxMzBhOWRjMDI1MDcwMzViYzUxNGJhYzdiZjhkNDQ0Mzg1ZmU0NWM5N2U5NTlhZTczMDJmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMzYjBjMDkxOWRlNWMxYzdmNWRiMWM0MDhiNjFkZWNiZTRlNTEzMzU3MWU1NzVmMDYyZDViM2U1NjJlYTg3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI5NzM3OWIyMzRkMzAwMTJjM2IyNzk3ZDMzMmYzOWQ4YTBhYjI3ZjRmMWQwM2NjNGVjMTQ2OGU0MzJlOGVkYiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}

@@ -1,0 +1,76 @@
+---
+type: testing
+title: Recipe tests and mutation testing
+description: How the recipes are tested with OpenRewrite's RewriteTest before/after harness, how the parser classpath is supplied, and the JaCoCo and PIT mutation-testing gates that run in every build.
+tags: [testing, rewrite-test, junit5, pitest, mutation-testing, jacoco]
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-20T20:21:57.629Z
+sources:
+  - id: openwiki-source-2a9daaac1604f238ef4c63fb
+    resource: repo://build.gradle.kts
+  - id: openwiki-source-454bea83a75cb2995659521f
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/JUnit5TestsTest.java
+  - id: openwiki-source-f3c74631132429fc19fdc6ae
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java
+  - id: openwiki-source-2bef26374561a8277bb8349b
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java
+generated: { by: "claude-code", at: "2026-12-20T20:21:57.629Z" }
+---
+
+# Recipe tests and mutation testing
+
+## Test classes
+
+| Class | Covers |
+|---|---|
+| `JUnit5TestsTest` | `JUnit5TestsCantBeStatic`, `JUnit5TestsCantBePrivate`, the `FixSilentJUnit5Bugs` composite |
+| `SpringProxyTest` | `AsyncMethodsMustBePublic`, `SpringProxiedMethodsMustNotBePrivateFinalOrStatic`, `SpringProxiedMethodsShouldNotBeCalledInsideSameClass`, the `FixSilentSpringProxyBugs` composite |
+| `OptionalMethodsShouldNotReturnNullTest` | `OptionalMethodsShouldNotReturnNull`, and the recipe running through the top-level `FixSilentBugs` composite |
+
+## How a recipe test works
+
+Each class implements OpenRewrite's `RewriteTest`. A test calls `rewriteRun` with one or more `java(before, after)` sources:
+
+- `java(before, after)` asserts that the recipe turns `before` into exactly `after`, including whitespace and import order.
+- `java(source)` with a single argument asserts that the recipe makes **no** change. Use it for exclusions.
+- Marked-but-unchanged code appears in `after` as `/*~~(message)~~>*/`, so marker messages are asserted verbatim.
+
+`rewriteRun` is the assertion. SonarQube doesn't recognise it, so rule `java:S2699` is suppressed for `src/test/java` in the
+build (see [Build, CI and quality analysis](../operations/build-and-ci.md)).
+
+RewriteTest also checks, by default, that:
+
+- the recipe finishes making changes in one cycle, so a recipe must be idempotent on its own output;
+- the result has complete type attribution, so inserted identifiers need real types;
+- recipe descriptors are valid.
+
+Composite recipes are tested with `spec.recipeFromResources("com.ldiamond.fixsilentbugs...")`, which also verifies that
+`fix-silent-bugs.yml` loads.
+
+## Parser classpath
+
+Sample sources reference JUnit, Spring, Jakarta, JSR-305 and JSpecify annotations. The test parser resolves them by
+artifact name from the test runtime classpath, for example `JavaParser.fromJavaVersion().classpath("spring-context", ...)`
+in each class's `defaults`. Those jars are `testRuntimeOnly` dependencies in `build.gradle.kts`. A new sample that uses
+another library needs both a `testRuntimeOnly` dependency and its artifact name in the parser classpath; without them the
+types don't resolve and the recipe silently matches nothing.
+
+Write sample imports in sorted order. OpenRewrite places added imports by sort order, and unsorted input produces a different,
+still correct, result.
+
+## Coverage and mutation testing
+
+- **JaCoCo:** the XML report is produced after every test run for SonarQube.
+- **PIT:** runs as part of `check`, so every `./gradlew build` and every CI run includes it. It mutates the recipe classes
+  and reruns the tests; a mutation the tests don't catch "survives". The build fails below 73% mutation score, 85% line
+  coverage or 82% test strength. Reports go to `build/reports/pitest/`. Most surviving and uncovered mutations are in
+  `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` and `MethodModifiers`, which are the best places to add tests
+  before raising the floors.
+
+Run only the tests with `./gradlew test`, or only mutation testing with `./gradlew pitest`.
+
+## Related pages
+
+- [Build, CI and quality analysis](../operations/build-and-ci.md)
+- [Adding or changing a recipe](../workflows/adding-a-recipe.md)

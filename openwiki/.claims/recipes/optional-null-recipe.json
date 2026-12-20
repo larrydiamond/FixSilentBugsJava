@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:090fe07468d9ebc7274175cd74b2aba3c010dd9329f04a71335368a0332464a4",
+  "claims": [
+    {
+      "id": "claim_7c234aab62134aca88da143c4386fa1a",
+      "statement": "OptionalMethodsShouldNotReturnNull removes the jakarta, javax, JSpecify and Spring @Nullable annotations from methods returning java.util.Optional, and removes the import when it becomes unused.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNull.java#L31-L35",
+          "version": "repo-lines-v1:sha256:dffcd55a84e745f66df335531313c4ba78f759fcae92fd33ae1633a577c3842e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdlYjBkMWUyMzhkODYyMjYwYjg4MDkyMzQ5OTUyOTc4MWE3MDU0NmQxMDBkYzA4MGZkNTcyMjk3YWEyYzkxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA2NTI0MmE2ODEwNmQ5NDAwNzYzMjNmNTU2NjhjMWRkNDIxNjIwNTFlMTU4ZTdjOGQzZjkzMzliOTIwMWRlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc4ZmY5OGZmMjRlOWQxZWE0ZDk1Yjg3NTdkZmY1N2IyOGQ0YjNiYTllNGYxOTQyMjJhMzM5NTM2NTdlN2Y5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU5MzFkMzkzMzU4MGZlMDA1ZTVhY2FlMzVjOWE2MGZlOTU4NjFiYzNkMzNlODVmZmEzYjdmZGJlOTRhMTU0NiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNull.java#L64-L79",
+          "version": "repo-lines-v1:sha256:0ccfba8f954cce75bae787ff47c916df90d8739af01af5cea8ffa36a27553490:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMmQzNWNkOTgwZjM0MWIwN2ZiNzJkNTZiNWIyNDAyZjNmZDhhNDlkNDI4MWY4YzNhY2QxNmU0YjU5NThhYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZTUzMWI3NGE4ZGIxY2Y2ODNiNThiYTUyYWMxOTUzZWI0MWI0ZjkzYmI4MzFhY2RhMTdjYjgwMjJhNmRmNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NzRhNzc5MTY5M2ZlMjhlMzMwY2YyMGQwZTZmNWZmYjlhYmUwZGIzNzNiNjczZjRkMTI0NDg5YTlmOGRlNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd0b4244f9354442b63c9354eb17bb15",
+      "statement": "A return null is replaced with Optional.empty() only when the nearest enclosing method, lambda or class is a method returning Optional, so nulls returned from lambdas or anonymous-class methods are left alone.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNull.java#L81-L97",
+          "version": "repo-lines-v1:sha256:43010200539f3021e55b58f9d74fa1fb1d7d67e5440b49d01b54b43f89e793fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMmQzNWNkOTgwZjM0MWIwN2ZiNzJkNTZiNWIyNDAyZjNmZDhhNDlkNDI4MWY4YzNhY2QxNmU0YjU5NThhYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhN2UxYjY5NGIyYTcwZjc1ZGU5Nzk3YWFjYjdiNThhZjU3OTFjNWY4YmFjZTA0ZDE5YTVlYjAxYTk2ZjFkZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyY2MwZDQ0ZGRlMzkxMDE4YTQ1OWMwNmIwOTBlZWVjOGRmNTA0MTg4Mjk3MzIwMmQwYTc2NWZjOTM1NjRjYTYifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java#L150-L180",
+          "version": "repo-lines-v1:sha256:6ccbbaee0c2a3d5ba81ee569dcfef8fce045459cbaa670d8ad0ef4eceff69b21:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1Y2I5N2VlZDM1MDRkODQ3MmIyODk2YmY0ODk1MTFjOGVmNjJiMzllN2MyNWMwNWMzNjM0NzFkNDRkNTgyNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhMjA1NmQ2ZWI1YzY2ZjVmNGNhM2M0ZjQ1ZTBiOTNhNzIzYzk1ZmNmOWZjZGUwODNmYzBjNDU3NTQxMTIxZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d2d5524987a449cb0b79f605500af60",
+      "statement": "Whether a method returns Optional is decided from its method type's return type, falling back to the return type expression when the method type is missing.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNull.java#L101-L107",
+          "version": "repo-lines-v1:sha256:7540034ff1093fec993a7609616144f57136207c949232ef45208e01c170d8d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJmMTEwNTdlZWRkMTc3MWQ0ZWFkMDcxMWM5MDQ1ZTZlMDJkNWUyY2VkYTk4MjA3ZGU1YzU5MzA1YjUzZTk0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTJjYzBkNDRkZGUzOTEwMThhNDU5YzA2YjA5MGVlZWM4ZGY1MDQxODgyOTczMjAyZDBhNzY1ZmM5MzU2NGNhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_89aa590a5da14ee5805182f124e01859",
+      "statement": "The recipe also rewrites return null in Optional methods that carry no @Nullable annotation.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java#L126-L148",
+          "version": "repo-lines-v1:sha256:d8c264599a5008c9802e0645d6e94c75f5970e0a29aa72ecd4399b355b68a714:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MWQwYmNiM2MwMzZjZDhiOTdhNzM0NDQ2ZmE2YzU5OTg3ZWNjZGM1ODBjZTU3NzkwNDI5MTdhNDEyMmU5NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNWZjYmY3NTcxYzhiM2Y2M2Q1OTMxMzFjMTUxMjZiMDQ2NmI2Mjc4NDc1NzBjMDRhNTYxYzMwZTg4YzI0OWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_86a9aa15cd4d4821b2805b78466ad2b4",
+      "statement": "JSpecify @Nullable is removed both before the method and in type-use position after a modifier.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java#L91-L124",
+          "version": "repo-lines-v1:sha256:b6e558d60b822eeea68579a95682b31d77a7abe34a9c7c6284bb5ba85ad89d89:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMWNmNTRkZmUyY2E1OWQ0ZjM0NzNmNzg5NGIwZWQyNzAwOWJhYjJiM2VmYWE4ZTgwOGUyMzlhYmFiMjkzM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMzkwZGMxMGJkZDkxNjUyY2RjYzEzNzc4ODNkZjk3NmUwN2M5NWEwMTFkNTM1ZjdiN2I1ZjU1NzYyYWRkNTQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}

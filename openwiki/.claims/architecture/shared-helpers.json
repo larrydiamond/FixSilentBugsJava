@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f9584d7a8fef32d51fb02aa1b559715f0be02258ae0b58683bf1af9cb6b7b515",
+  "claims": [
+    {
+      "id": "claim_8c4c1f6f3f67477c9239a732d274d8ef",
+      "statement": "MethodModifiers.remove leaves a method unchanged when the modifier to remove carries annotations, so no annotation is lost.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L51-L72",
+          "version": "repo-lines-v1:sha256:217143458e2eb3d3b3bf00370f42bed3ff358faabde02dda6fa692f6066f9218:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWZiZWFiNjFjOTY0OTEyM2EyNzZjOTVjZDFiNGFhODU1YWM1OGU4MjFiZTFjZjM2OTlkMjZhZTMzODU0ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNDE3M2FlOTY5YjY2ODk2MTg2YTJjODYxNjkzNGMzN2VjMWZjYTYwMTgyYWU2NzUzYmU1ZTBmODhhYTZhZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmMTAyYmJhMjA4ZjQ3ODVkYmVmNDA5YzYxYzZmZTI2ZTdlNmU5YWU2N2Y1MDg4ZGFlN2VkYWQ4OTY1NWFlYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77038842ac1148309b92d8c88ee8568a",
+      "statement": "When the removed modifier was first, its whitespace prefix moves to the next modifier, or, if none remain, to the type parameters, return type or constructor name.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L129-L138",
+          "version": "repo-lines-v1:sha256:67f65b2adc19ae8cd3ecaca737acae59df879f92f21a7c3a694b3e0930a92c27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2Y4ZTg4OGQzZDQ0ZmMzOWUxYmUyMThhODZlMWYyOThiYTM1NGZiNGJhOGM3N2FkNzE2MGU0MzIwNDIwYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3N2I4ODg3MzczMzYyNDI3YTRkMDY1ZjBlOTk3YzI0NDlhYTI5MDdiODQ5OTIxOWIwOTZiZmYyZjg5MzYyZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L62-L68",
+          "version": "repo-lines-v1:sha256:47e2632f12c798b5af063b096ece1d238f18bf10dfa9007b518ff8de557cc6f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNlMWZkZWZjZmQxYTYxMzE5NjliNWFlYmNhM2U2MDJiOTVhMDdhYmMxM2FhNTRjNDdjYjEyODI3ZDMxYjFmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyMmM0MmNkMTljNmQwM2Q4MDhjNDUyNzIwNTUyODI1YjdlYTFjNWI0OTFiMjE4NTExY2FjNzQxNWNmOWQ5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJjODRhZTkzY2FjZjg0YmM2YWUwZWM1ZmNiN2U3MWIxNGI3MTllZjVlMmYzMzYwNmJlMDg4Nzk0NTMxOWI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjRjZDEyZWM0MmU0MjY0OTAzM2MxNTcyMjZlYWRlMjI3NmY2NjEyY2I5YjNiNGNhM2EyNTBjY2VlN2FkM2Q2MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9258bc11d00946baba2c55a8c6c606dc",
+      "statement": "setAccess replaces an existing access keyword in place, returns the method unchanged when it already has the requested access, treats null as package-private, and for a package-private method inserts the new keyword ahead of the other modifiers.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L78-L109",
+          "version": "repo-lines-v1:sha256:21356fc380f8e0f5d7106413a5fe6de8f00bd0131a3f39c000595ec134804645:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMzk4NGFiYmVmYzI2NjAwZDU2YjRkMmE0NzM5ZmUxZTk3OTMwZmM4ODVmODRiMmRhNzBmMmFmOWNkNzFkMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzM2UzNzBkYjAwNjUzYzYwYTllY2ZlZjk0MDdhNjdhOGQ5NDQwY2Y4NGViMjdiOThiOTczYjgxYjFlMjE3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMDYzNDY1MjU5NTk1ZGI5M2JhY2U4YzBlNmJhMWUwOWJmNTkyNjk3MGUzNmNjNTQ2MzMyNjhiYTFiMzNkNzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f3d3b5cd3064dbf9f52cf5ec798ada3",
+      "statement": "hasAnyAnnotation matches fully qualified annotation types on both leading annotations and annotations attached to modifiers.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L31-L45",
+          "version": "repo-lines-v1:sha256:8d714b0a5136afc1f16612878be87207bc06838a09bb4f3a6300760567c02cfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOWI4NjQ2MzFlMzg4ZDE2OTMwZDJmOGUzOThjMDFkYmQzNjRmODM1OGJkNDcwZDIyM2M0ZThiMmMwN2QxMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZGJhZTE4YThlOGFiZjhhZDljNjYyMDYwMmFkMDhjMDVjOTZkNDNkMjFmZmJjNjRmYzA4ZmY4MmRhNzFjOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MmJmNTc2NmNjZjE4YWE4YjVkMWEwNzg0MDEyZGRiOTA0NTY2ZGNlYjU4ZDQ1ZTVmYjI4OWM2YjliZDA4N2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfdb1eddff564bd88062ccbdd712a882",
+      "statement": "JUnit 5 test methods are recognised by @Test, @RepeatedTest, @TestFactory, @TestTemplate and @ParameterizedTest.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/JUnit5TestMethods.java#L16-L28",
+          "version": "repo-lines-v1:sha256:8b540243771c43de365d3a1ef2a93af60f99d09cf6b27814af48f6db471e0145:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1OTZkNjI4MGRmODg4M2FjZjQ5YmZjY2FlZDgzYTJkZTRiNDg3NDFmZmMzN2FjYjQxYTZlOWVkZDU5NGM1MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4OTE2YmRlYTQ2ZDc2MDNlNDJjMDMwYTUyNTNjMWYwNDA4OGVjOWJhNzcwYzcxMTUzZTBkMzZkNWRmZTBjMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a810a4acadf44a5ba674427af6185964",
+      "statement": "SpringProxiedAnnotations holds two lists mirroring ArchitectureUnitTests rules: MUST_BE_OVERRIDABLE for SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC and the narrower SELF_INVOCATION for SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedAnnotations.java#L12-L51",
+          "version": "repo-lines-v1:sha256:4e891c245fbe6de1f25de8f5ca4daf2623eda1e0eba2c9f74f3d0ad0d9b4083e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMjI4YTg5MmJiOWZiMjFhNDE2MWQzODYwMGIyY2FhOGI1MDdlMWZmYjU3NGFhNzEwZDJjNjE1MjNhNzg3YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1ZGE0MTc0ZDM3Zjc5MThlMWQ1YWVjZjY5NzJmNzA2YzUwMmVhNzdkMDUzZjBmMjc0NWEyNGYzYTA0YTkxNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyN2JiOWY0MDc1NWZkMTllZmE2OGI5NWNmM2E1MGRkMzQzNzNiNWIxYmRmNzFkODQ1ZjZhM2YxZjAwMjRkODgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}

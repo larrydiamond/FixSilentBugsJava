@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4e1ef593feca00933949dc83828c7899a2fe91c7520739855891a39afd82ee1d",
+  "claims": [
+    {
+      "id": "claim_d12e50ffac1f4343b0868137f205c1ec",
+      "statement": "Each test class implements RewriteTest and configures a Java parser whose classpath names the annotation artifacts the sample sources use.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/JUnit5TestsTest.java#L11-L16",
+          "version": "repo-lines-v1:sha256:48b7ee2cf77e04d1f4a2f1bf47f3c5177a78e89f450de5d38e83063bb22d5b97:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgxMWQ2MWFiYjcxNWRhMTdlNTM2MTgyZWYyNGU0ZWMxM2FlMjdmNzkxODg5NDY3ZjA5ZDA0OWUxZWY0YWIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzMTgwODhkNDhlZTM0YTQyYWJlOGJiYTA5Zjc3YTE5NTUzNzNmNGExNGVmODM5ZDgyYmE1YzczY2I5YTgxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBlNzU5MWUyMzE3NmNkN2QwMDQ1ZjFmYzExYzY5ZWVmZDI4YTY0OGE3NDBmN2RiY2NlNDcwNDBjNjYxYTNiOCJ9"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java#L11-L17",
+          "version": "repo-lines-v1:sha256:7beacfb5b8253590a7ac644dba280649735d8c03cb97a738a38c2fd69331417d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc1ZDIyMzQ5ZmViODkyODMwOGE0NGNmOGYzYTY2ZDYzODcyYzgzZDRmOGIzYjhiNDI3N2JjMGE2MDBlMzJhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzMTgwODhkNDhlZTM0YTQyYWJlOGJiYTA5Zjc3YTE5NTUzNzNmNGExNGVmODM5ZDgyYmE1YzczY2I5YTgxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBlNzU5MWUyMzE3NmNkN2QwMDQ1ZjFmYzExYzY5ZWVmZDI4YTY0OGE3NDBmN2RiY2NlNDcwNDBjNjYxYTNiOCJ9"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L11-L16",
+          "version": "repo-lines-v1:sha256:bb1ab91af91de22cd0f705076ac05b43bf907a900097b1adefbf43476fa393c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTExMWFmNmFmY2RmNGNkZGU0Y2YxMmYxMDdhMGRkMzdmMWMwMDU4MDk0NGQ2ZDYzZGVkMTRiMWY1NzY1YzdmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzMTgwODhkNDhlZTM0YTQyYWJlOGJiYTA5Zjc3YTE5NTUzNzNmNGExNGVmODM5ZDgyYmE1YzczY2I5YTgxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBlNzU5MWUyMzE3NmNkN2QwMDQ1ZjFmYzExYzY5ZWVmZDI4YTY0OGE3NDBmN2RiY2NlNDcwNDBjNjYxYTNiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b55cb475e46488fa6d4a44350d7fdb6",
+      "statement": "The annotation jars used by the test parser are testRuntimeOnly dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L40-L46",
+          "version": "repo-lines-v1:sha256:7ac13f7c1c8c6fca307fe8749be1fe7658b51d32ca3a53753a042214c87d3b1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlNTU0NGJkNDU2ZDEwYjk4ZmQ4MzJmNmM5YzU0NTY2MTUyMDAyNTYzOWEwY2M5M2E2NzM2NjA0NDFlMGJlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRjNDM5NmJmYTAyZGQ2Y2I2N2MxMWM4ODc1YTBiMDkzYWQzZjYwOWVlYzc5NGZkN2U4ODc3MGUxMzBlNGU5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U4NjEyZDQwNzRmZDFhYWI0YjU1YTc0MGMyYzJhMDBjNmU4NzNjZjRiZGVlM2JlZmQ5M2ZhMDViNDA3MzFjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA2ODU3N2QyZTVhMzQwYzdmNzE1NmJhMWE4OThjNGZhY2U1MjE3MDZlMDZhNDRlNGYyZTU1MTAwMmUyYWU2NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fca517ad88f488e94c62ec304ce57c6",
+      "statement": "Composite recipes are exercised in tests through recipeFromResources, for FixSilentJUnit5Bugs, FixSilentSpringProxyBugs and FixSilentBugs.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/JUnit5TestsTest.java#L116-L120",
+          "version": "repo-lines-v1:sha256:2dbcc3bfcee64c557e450f0fc40d9e1c839efbde3878a92b3c7138a59e5d7816:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZlNjc4MGE5N2E0NjA2ZGRlMDZjYWU5NTM2NTZjODU4OTE1YWRmM2YzNjkxNjI1YTEzZDRjNGMzMjQ0YWU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJkODI4YTAzN2FjMWM4MTUzNWIxZDU1MDA4MzIzMjNiZmJiODY2YTNhM2Y4N2U3YTY4YzEzYTJiYWU1NmZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDcyM2VhZWNmOTYzYjU1OTNjNzRlODlmZWQxMGIyMTkyZTU4NTAxOWZlMDcxZGU4Y2IyNmRmZjk0OTUyMTY1NCJ9"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java#L181-L185",
+          "version": "repo-lines-v1:sha256:77c63ccb904292b4d20c4dfaee4269cea44dd39cfd54fd3c9f7cc5456a9e2131:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZlNjc4MGE5N2E0NjA2ZGRlMDZjYWU5NTM2NTZjODU4OTE1YWRmM2YzNjkxNjI1YTEzZDRjNGMzMjQ0YWU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJkODI4YTAzN2FjMWM4MTUzNWIxZDU1MDA4MzIzMjNiZmJiODY2YTNhM2Y4N2U3YTY4YzEzYTJiYWU1NmZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc1NzZmNDkxZTJmMzBiYmJmYTk5OTc1MTY1MjFlN2ZmMzExNjYwNTcyNTVlYjNlOTE1MDYxZTZhMjkyYjI4OSJ9"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L449-L453",
+          "version": "repo-lines-v1:sha256:840686b79f686d59cbeb45bf927a1e33da8436cd0134087edbff78f98e0e2ce3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZlNjc4MGE5N2E0NjA2ZGRlMDZjYWU5NTM2NTZjODU4OTE1YWRmM2YzNjkxNjI1YTEzZDRjNGMzMjQ0YWU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJkODI4YTAzN2FjMWM4MTUzNWIxZDU1MDA4MzIzMjNiZmJiODY2YTNhM2Y4N2U3YTY4YzEzYTJiYWU1NmZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJlMjU5M2MzZTEyOGRlNmE4NTY3OTg5NzJlNTg2Y2VlMDE5ODAzYmJlY2RiNDlmZTA4Yjk3NWIxNDg1NDU1OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f49fb155c9534b2da20a837e16fcedd3",
+      "statement": "PIT mutation testing runs as part of check with minimum mutation score, line coverage and test strength thresholds.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L70-L90",
+          "version": "repo-lines-v1:sha256:dcfaca955b034c60eee2ad53df39e723829b48c087c134755b8ffecf1a22c92f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYzllMDAyN2FlYmRjYzA5ODQyODU1NTQ0ZDc4NGE4Y2UyNTc0Y2FhMWM5ZWI3ZGJhMGFkMmJiZDZjN2EwNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}

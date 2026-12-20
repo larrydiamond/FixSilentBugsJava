@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e073bb87671e5337ed426a7f03caca046cbb7c189cba011ea2bfabc8c80e7ee3",
+  "claims": [
+    {
+      "id": "claim_49cc49b375d64e89b3068810ec488e27",
+      "statement": "For each class, the recipe first checks whether any proxy-bypassing call exists, marks such calls with a SearchResult when the class is not a Spring bean, and otherwise rewrites them through a self reference.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L124-L152",
+          "version": "repo-lines-v1:sha256:68263a7e36d96845566772a4ddb5f9565fbfd46c96e8ee1bd664ef3af50c6106:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMmQzNWNkOTgwZjM0MWIwN2ZiNzJkNTZiNWIyNDAyZjNmZDhhNDlkNDI4MWY4YzNhY2QxNmU0YjU5NThhYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNGU3ZTFlZTQwYjRmNzNlMjc0MGUxNTE1MTE5YzllMWJhYjRhNTcxNDcxNTM0NmMwNjBhM2I1YmZkMGVjZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNTFhZWRiNDQ4N2NhYmZmNWU0NTFhN2E1MWU2Y2RiZTdmNTc0ZGUwMzc5NjUzMmU2ZTkyNzUyNDk5YjRhOTIifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L222-L238",
+          "version": "repo-lines-v1:sha256:4a43dbf06384dcdc9a8cbc3b6daffa63977487bcce451e21e42744b1a1142048:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5OTBiMjNlNTc5Mjk4YWI2ZDBiODIxNDQwZjg2MjRlZGJjZWNkODE4Yzg1MjlkMWM3Nzc3Y2Q4MTdiMTg3MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1N2EyNGRlM2RlOTczZmFjNmIwMDQ3YTJhOTg3ZTZkNDNjNjFkNGZlYzg3NTdmZjFhZmUyMTdjNWVhZmZhMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTIzZjEwMTRmODI5YmM0NjhiZTViMTcyNGQ3N2M1NGJjZmVhZTY2NWE1MjIwNDg0OTdhNmVhZWIzZTk4MDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31666b2c02eb40e08aa9c246cd8c9326",
+      "statement": "The self reference is a private field plus an @Autowired setter whose parameter is @Lazy, added as the first two members of the class.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L154-L193",
+          "version": "repo-lines-v1:sha256:510285b9f1d8e3d95b65f18c77279fced9b55f731d21293f12ebd94f53573740:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYjAzMDkwMmY5YThjNGRiMDEwYzhjYjJlNTA2ODIwNzI4ZWEyMGIwY2NlYTQ2OWMwYmQzNWQyNjRmYTlkMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViZWY2Y2EyYTJiYjNlYmFmNWM0YTlhNjA1YjIzODAzZjQzMjBiZmFlOTkyODRjZjQ4NTllYzE5Zjk2YzMyM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyY2MwZDQ0ZGRlMzkxMDE4YTQ1OWMwNmIwOTBlZWVjOGRmNTA0MTg4Mjk3MzIwMmQwYTc2NWZjOTM1NjRjYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_70218fbb950b44f9af30a02a999c9e14",
+      "statement": "A call qualifies only when its receiver is absent or this, the target is a non-static method of the same class with a SELF_INVOCATION annotation, and the caller is a non-constructor, non-static, non-@PostConstruct/@PreDestroy method declared in that class.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L240-L259",
+          "version": "repo-lines-v1:sha256:30a35701e000a5216d7e22b325244984d5832a35117df72b20744ed4c27d824e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NDgyYmQ3MWEyYjI0ZjA2MGQ5ZTJkNjVjNGNlZGE3OTg2YzYyMmNhNmUzYjI4ZjQ5MDY4MzBkOWMxYzYwZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmYjAxNjhmNzNhMGZiMjFlY2E4YTMzMzU1YWVlMzQxMGQyYjA0M2M2MDYyY2JiZDYyYWY4NjY3OGMwZjczZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNGZjMTdhMzA2NWM0NjQzY2NkYzk5MGM1MWI0NzQ4ZjdkYTc4ZDEwZjY0ZTQ1ODljZThjZWY0YjdjZGQ4N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e93d044c9b04d4da69aa7fe15b8bff7",
+      "statement": "A class counts as a Spring bean when it carries @Component, @Service, @Repository, @Controller, @RestController or @Configuration, directly or through meta-annotations.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L266-L291",
+          "version": "repo-lines-v1:sha256:394ffeeaa32060e5c825ac585c0d66bb778e06c94feb6c7213e998e544c83338:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYzU0MGFjMDhlMWIzMjBlMzYxYjVlMzMwZmVlY2E1YWI3ZGY2MzYyZjI2MWZkNjc2ODJhMzA3NzYzNTliYWMifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L59-L65",
+          "version": "repo-lines-v1:sha256:07155e3b7e70b07301b728c855846503a835b10da8b2badc34aee9a9532c0e03:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZkYzhhN2M3NzNiMWU2N2RiYmI0YWFjNTgyZGY1YTcxNTUyYTZmMzM1M2U2ZmU1NjEyMTgzY2MyNGZmMDNhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlkNzFhM2M0ODYzZjJiZDRiYTNiODFiZTZlNjRjMzJmZDFiMzRmODgzMjUyYjZiZmE0MDVkMjVjNmU3MTdhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFhMWNlNzdiZjM1MDM5N2QzNThhMDAxN2IxMGI0YjhkZDQ0NDZlMTlmMjkwZDcyZTVhNjgxNTVmNjMwZGJjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTNkYWRhNDIzMWQ2ODIwOTk3MzM3NzcxY2U1YTk3ZTUwMDFhYzgxNjA1ZjAyYWNhYjMyNDdkMDdmNDhiOGJiMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_375328f118ad46f796d478b21ecb9bd2",
+      "statement": "An existing instance field of the class's own type annotated with @Autowired, @Inject or @Resource is reused instead of adding a new self reference.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L293-L311",
+          "version": "repo-lines-v1:sha256:cc3b26248fe1fbff55098e48d36152c94f8497fbe2b44bf7790814152a365971:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMWU5NmNkMjQ0NWU3NjRjOTg3YmVjOGQ2MDM1OTZjMTNlNjY1YTMzMDU1MTA2MzFhMWFkZjI4OWU2OTJkZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNGFhM2E3Y2Q5NTM5Y2QyMWE5NDhkZjgxYjEzOTQ4NjI3OTU0YWIyZTFjM2I5NzQ4YjVjYWUwYzdmNzg0ZGYifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L67-L72",
+          "version": "repo-lines-v1:sha256:9ce0ad2e035f99be5d97b471d584c698ffc924a6b211556f484370c8159f6f54:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U1YzU2Y2ZhNjVlODc3ZGViODgxNWRjODkxN2ExNmJjMzEzNTMxMWViMTBmMTRiYWE4MDU4NDI5NDg2ZGZiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJjOGUwM2RkNjI3YTcwZGI1NjE3YWZjMGZjNjJmODNiYjg1ZTMyNDZkOWUzMmE2Njc3MzVmYzM5ODc5NGY2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQ5NzUyMDg2MGUwYWE5ZjRlODIyNjkwNzBhMDc2MDdmMTRkM2YzNDhhNzA3M2RkYTliMGU4OTM3NWI1MTEyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDgyYzZhODY3ZmVmYWI2ZGU5OGM2MDVmNDEyNGNhODg1MzQ2OWZjMjQ4ZmQxZDExZjRmNjllYWRjNDc1ZjAxYiJ9"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L234-L270",
+          "version": "repo-lines-v1:sha256:b68b74bfb10a3feb60795fade0c7c620e30f9720d850f2009e8761a289eb4b08:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNjRkZTViNDkyNGFlOWIyODgwYTQ1YzgzOGFmOTYzNzMyZjVhNTU1NjYwYzA2ZGE5ZDhkY2JlY2IxM2NiM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDgyOGEwMzdhYzFjODE1MzViMWQ1NTAwODMyMzIzYmZiYjg2NmEzYTNmODdlN2E2OGMxM2EyYmFlNTZmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiMmU0YTc2ZjRiNDI1YzIwZjRlMjdkOGU3M2Q3Mjc2ZDNiNTNjODZlYzJkYjBiNTMxODQ1ODg2NmIyMGQ3MWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd9b0bfc745943978eacc0677425c67c",
+      "statement": "The new field is named self, or self2 and upward when that name or its setter is already used as an identifier in the class.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L325-L341",
+          "version": "repo-lines-v1:sha256:ff6441f68008620ca67f4507e3e6350a9fde8f9e40148c5abd5f8df7bc809c57:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NjY3MDlmMjgwYjJkZGEzMzk3NDQwOGMzODNiZjMwOGIyZTcxOGM3YTc2YmVjY2Y4MjhjNjUxYjZlNWYxZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MDgxN2VlZmMwOTM0ODcyYjZhNzU0MmFkNTk4MTc1MWIxMTA4ZWIzOTFhYmRjYThkN2NjNGU4ZDBjMjJjZjAifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L272-L326",
+          "version": "repo-lines-v1:sha256:fe2f0e189a280bd4b373d876e3e4855f3e7f942f930f9fb7dbb93ca602ff49ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyODYxMTZiZjU3ZjBiMDlhMTAyNjY5ZmNmZTM2N2NmODYxMTJhZGI3ZGFkNTAwNzE2MjcyMjU2YjhmODk2MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZjQ0ODMzNTYwOTY1NDIyOTQwM2ViMTU2ZjY1MDAxNjQ0YzJjMTA1MDk2NDkyY2M0NGJmM2IxN2QyMTMzZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ede5d60528da47b4b8e7b3fe10363d2d",
+      "statement": "The templates for the injected members are parsed against built-in stub sources for @Autowired and @Lazy, so the recipe needs no Spring jars on its classpath.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L157-L157",
+          "version": "repo-lines-v1:sha256:c5479153eca4ac32d6acf3a7da0bf682e51a70b1c414b3f09c43f530976965ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU0NzkxNTNlY2E0YWMzMmQ2YWNmM2E3ZGEwYmY2ODJlNTFhNzBiMWM0MTRiM2YwOWM0M2Y1MzA5NzY5NjVlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU0NzkxNTNlY2E0YWMzMmQ2YWNmM2E3ZGEwYmY2ODJlNTFhNzBiMWM0MTRiM2YwOWM0M2Y1MzA5NzY5NjVlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgwMTYxMmNkOWQwZWM4MDJkZWY5ZGJhMjQxMmUxNzI0MzVhMDc0MmM2NTM5ZTE1NWM0NjI3ZThmNjAwNzBiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTVmYzNlMzc4OTNhYzBkNWFlYjg3YzJkZDRhMjQyZWUwNjk0N2MyZTg4OTU5MzhiOGFkYjM3NTMwNjZlZDNlOSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java#L80-L96",
+          "version": "repo-lines-v1:sha256:b99fccb6469ab197e3ca4f62e1378d059727ff999f338e289c41af7bed2954c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZTZmZTJiNDc5OTNlMTMxYjc0NmYxNDFiYjEwNTYwMGYzZDAwYjI1OTFjZjM2NDQyYjNhYTAyMWFjNjc0YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliYmE5Y2IxZDMwNDhlZTI4ODA4MzNlMzRjODZhYmVhYzdjMjFjM2Y4ZWEwZGQyNDZkZDU3NTVmZmRhZjZiNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOTMxZDM5MzM1ODBmZTAwNWU1YWNhZTM1YzlhNjBmZTk1ODYxYmMzZDMzZTg1ZmZhM2I3ZmRiZTk0YTE1NDYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}

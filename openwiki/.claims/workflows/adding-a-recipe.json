@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:122e1108705f5b20b251d91ec7ffe6871979c658bed2b1023bed6868279b2407",
+  "claims": [
+    {
+      "id": "claim_208a73d7f1a240409224bf81d9c9ea4b",
+      "statement": "New recipes become reachable to consumers by being listed in a composite recipe in fix-silent-bugs.yml, whose top-level FixSilentBugs includes the group recipes.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L45",
+          "version": "repo-lines-v1:sha256:0238948fe6d863a28c2e822bed019738528829a5d73d35ee2ff9dc7c2a45172c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxY2M5OWZiZGUxNThmODg2ZTk0MmQwZGU2OWMwOWJlMTk1N2ZmMDE3YjI5MmU0NWYyYjg4N2VlNWE0ZDNiYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81f94d6727eb424c88830c2535b733ba",
+      "statement": "calm.json must be updated when a recipe group or family, an external system, or a connection changes, but not when a single recipe inside an existing group is added or edited.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L5-L12",
+          "version": "repo-lines-v1:sha256:aa9acd42d3e667e263a27557ca6dc0f55e37affd22db92ac8cf5bb874770b7ef:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxZGVlNmI3ZTVhYTM2ODkwZWJhYjE4Y2Y5N2VkNjNhM2Y0YTYyYzJmMjZmYTIxMTk5NzdjZWJhMzNiZTRiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk3OTYxZmMxMWMwZmQ5YjRmOTJjZTdjZmVlNjI4ODg2NjQxN2RjODA2MWM1NmZlYTc1M2UxNDE4ZDcyNTM4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EyMjI5ZmMwYjYyMzkyNGYzZGIwYTkyNWVjNTNjOGM0ZTNmYzQzMzQ3M2M1ODM5ZTU2OThmMGVlZWYzOWQyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg2ZGYwOTk1N2E2YWNkMWNhNzk3OGFkMzk4YmZmY2IwYzhlMmZhMTIyYzQ5NDYyNzNhZDlmM2M5OTIyNDZmOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_10bba8870410483a9b56fe9729403b2b",
+      "statement": "The README maps each recipe to the ArchitectureUnitTests rule(s) it fixes in its Recipes table and gives a before/after example per recipe.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L23-L40",
+          "version": "repo-lines-v1:sha256:3ad7ec8e0cda862c39c89c4c6595ca50daf6a8d218786d079d1927888c09ba43:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmJiYjgwMjEwM2NiZTI5ODZlZjhjOWEwN2FmYzkzMGYzMzJiODUxZTA5ODU5YzRhMWE1NjBlZTA0YWM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOGExYzY2ZmJjZjg1M2VhNWVjNWQyODIzMjU0ZGU4MmM5ODFjMTE4NWU4NGJhYmVhYTQzYmVmYWYwZmY2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNDI2MmFhOTllNDY4ODUxMWQ5NmY5NmVjMzcyOTBlYWExNTM0YzRiYmQ3Y2JiOWRiZWY1YTRmZTNjZDllMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjYmMyNGRlMzczZjJjMWNjYmY5YmZlMzg5MzhjZDEzMjRmOTgyZGU2NDIyYzY0YTM5ODk4OGE3MTVlMmE1YmMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}

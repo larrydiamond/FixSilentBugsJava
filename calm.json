@@ -1,0 +1,280 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "nodes": [
+    {
+      "unique-id": "maintainer",
+      "node-type": "actor",
+      "name": "Library maintainer",
+      "description": "Adds and refines recipes, keeps them in step with the ArchitectureUnitTests rules they fix, and builds and publishes the library."
+    },
+    {
+      "unique-id": "developer",
+      "node-type": "actor",
+      "name": "Consumer developer",
+      "description": "Runs the recipes against their own codebase, previews the changes with a dry run, applies them, and reviews any calls the recipes mark instead of changing."
+    },
+    {
+      "unique-id": "consumer-codebase",
+      "node-type": "system",
+      "name": "Consumer codebase",
+      "description": "A Java project with silent bugs: JUnit 5 tests that never run, Spring proxy annotations that are ignored, or Optional-returning methods that return null. Built with Gradle or Maven."
+    },
+    {
+      "unique-id": "openrewrite-build-plugin",
+      "node-type": "system",
+      "name": "OpenRewrite build plugin",
+      "description": "The OpenRewrite Gradle plugin (org.openrewrite.rewrite) or Maven plugin (rewrite-maven-plugin) in the consumer's build. It loads this library as a recipe artifact, parses the consumer's sources and runs the active recipe, either as a dry run that writes a patch or as a run that rewrites the files."
+    },
+    {
+      "unique-id": "fix-silent-bugs-library",
+      "node-type": "system",
+      "name": "Fix Silent Bugs recipe library",
+      "description": "Java library (com.ldiamond:fixsilentbugsjava) of OpenRewrite recipes that automatically fix the silent bugs reported by ArchitectureUnitTests. Compiled to Java 17 bytecode so it runs on Java 17 and later."
+    },
+    {
+      "unique-id": "composite-recipes",
+      "node-type": "service",
+      "name": "Composite recipes",
+      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs everything, FixSilentJUnit5Bugs and FixSilentSpringProxyBugs run one group. They are the names consumers activate."
+    },
+    {
+      "unique-id": "junit5-recipes",
+      "node-type": "service",
+      "name": "JUnit 5 recipes",
+      "description": "JUnit5TestsCantBeStatic and JUnit5TestsCantBePrivate make test methods that JUnit Jupiter silently skips into methods it runs."
+    },
+    {
+      "unique-id": "spring-proxy-recipes",
+      "node-type": "service",
+      "name": "Spring proxy recipes",
+      "description": "AsyncMethodsMustBePublic, SpringProxiedMethodsMustNotBePrivateFinalOrStatic and SpringProxiedMethodsShouldNotBeCalledInsideSameClass make @Transactional, @Async, @Cacheable and similar annotations take effect, by making methods overridable and routing self-calls through the bean's proxy. Changes that cannot be made safely are marked for review instead."
+    },
+    {
+      "unique-id": "optional-null-recipe",
+      "node-type": "service",
+      "name": "Optional null recipe",
+      "description": "OptionalMethodsShouldNotReturnNull replaces return null with Optional.empty() in methods that return Optional and removes the @Nullable that advertised it."
+    },
+    {
+      "unique-id": "openrewrite-framework",
+      "node-type": "system",
+      "name": "OpenRewrite",
+      "description": "Open-source automated refactoring framework (org.openrewrite:rewrite-java and its Java-version parsers). The library's runtime dependency: it provides the lossless syntax tree, type attribution, visitors and templates the recipes are written with."
+    },
+    {
+      "unique-id": "architecture-unit-tests",
+      "node-type": "system",
+      "name": "ArchitectureUnitTests",
+      "description": "The companion library (com.ldiamond:architectureunittests) whose ArchUnit rules detect the silent bugs these recipes fix. There is no code dependency: each recipe is named after the rules it fixes and mirrors their annotation lists."
+    },
+    {
+      "unique-id": "local-maven-repository",
+      "node-type": "data-asset",
+      "name": "Local Maven repository",
+      "description": "The ~/.m2 repository on the consumer's machine. The library is not on Maven Central yet, so it is installed here with publishToMavenLocal and resolved from here by the consumer's build."
+    },
+    {
+      "unique-id": "maven-central",
+      "node-type": "system",
+      "name": "Maven Central",
+      "description": "Public Maven repository that the library's build, CI and the consumer's build resolve OpenRewrite and other dependencies from."
+    },
+    {
+      "unique-id": "github-actions-ci",
+      "node-type": "system",
+      "name": "GitHub Actions CI",
+      "description": "The build workflow, run on pushes to main and on pull requests: builds with JDK 17, runs the recipe tests, JaCoCo coverage and PIT mutation testing with minimum scores, then sends analysis to SonarQube Cloud."
+    },
+    {
+      "unique-id": "sonarqube-cloud",
+      "node-type": "system",
+      "name": "SonarQube Cloud",
+      "description": "Hosted static analysis service (project larrydiamond_FixSilentBugsJava) that receives code quality and coverage analysis from the CI build."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "library-composed-of-recipes",
+      "description": "The library's recipes, grouped as consumers see them.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "fix-silent-bugs-library",
+          "nodes": [
+            "composite-recipes",
+            "junit5-recipes",
+            "spring-proxy-recipes",
+            "optional-null-recipe"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "composite-runs-junit5-recipes",
+      "description": "FixSilentBugs and FixSilentJUnit5Bugs run the JUnit 5 recipes.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "junit5-recipes" }
+        }
+      }
+    },
+    {
+      "unique-id": "composite-runs-spring-proxy-recipes",
+      "description": "FixSilentBugs and FixSilentSpringProxyBugs run the Spring proxy recipes.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "spring-proxy-recipes" }
+        }
+      }
+    },
+    {
+      "unique-id": "composite-runs-optional-null-recipe",
+      "description": "FixSilentBugs runs the Optional null recipe.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "optional-null-recipe" }
+        }
+      }
+    },
+    {
+      "unique-id": "library-built-on-openrewrite",
+      "description": "Every recipe is an OpenRewrite Recipe whose visitors read and rewrite the OpenRewrite Java syntax tree.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "fix-silent-bugs-library" },
+          "destination": { "node": "openrewrite-framework" }
+        }
+      }
+    },
+    {
+      "unique-id": "library-mirrors-architecture-rules",
+      "description": "The recipes fix the violations that ArchitectureUnitTests rules report. A rule change there, such as a new proxied annotation, needs the matching change here.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "fix-silent-bugs-library" },
+          "destination": { "node": "architecture-unit-tests" }
+        }
+      }
+    },
+    {
+      "unique-id": "library-installed-to-local-repository",
+      "description": "publishToMavenLocal installs the library's jar and POM into the local Maven repository.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "fix-silent-bugs-library" },
+          "destination": { "node": "local-maven-repository" }
+        }
+      }
+    },
+    {
+      "unique-id": "plugin-resolves-library",
+      "description": "The build plugin resolves the library from the local Maven repository as a recipe artifact.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "openrewrite-build-plugin" },
+          "destination": { "node": "local-maven-repository" }
+        }
+      }
+    },
+    {
+      "unique-id": "plugin-resolves-from-maven-central",
+      "description": "The build plugin downloads OpenRewrite and the library's other dependencies from Maven Central.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "openrewrite-build-plugin" },
+          "destination": { "node": "maven-central" }
+        }
+      }
+    },
+    {
+      "unique-id": "plugin-runs-composite-recipes",
+      "description": "The build plugin runs the recipe the consumer activates, usually com.ldiamond.fixsilentbugs.FixSilentBugs, in process.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "openrewrite-build-plugin" },
+          "destination": { "node": "composite-recipes" }
+        }
+      }
+    },
+    {
+      "unique-id": "plugin-rewrites-consumer-codebase",
+      "description": "The build plugin parses the consumer's Java sources and either writes a patch (dry run) or rewrites the files in place.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "openrewrite-build-plugin" },
+          "destination": { "node": "consumer-codebase" }
+        }
+      }
+    },
+    {
+      "unique-id": "consumer-detects-with-architecture-unit-tests",
+      "description": "The consumer's test suite can run ArchitectureUnitTests to find the silent bugs, and to confirm they are gone after the recipes run.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "consumer-codebase" },
+          "destination": { "node": "architecture-unit-tests" }
+        }
+      }
+    },
+    {
+      "unique-id": "ci-builds-library",
+      "description": "CI builds and tests the library on every push to main and every pull request.",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "github-actions-ci" },
+          "destination": { "node": "fix-silent-bugs-library" }
+        }
+      }
+    },
+    {
+      "unique-id": "ci-resolves-from-maven-central",
+      "description": "CI downloads Gradle plugins and dependencies from Maven Central, cached between runs by the Gradle setup action.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "github-actions-ci" },
+          "destination": { "node": "maven-central" }
+        }
+      }
+    },
+    {
+      "unique-id": "ci-sends-analysis-to-sonarqube-cloud",
+      "description": "The CI build uploads static analysis and coverage results to SonarQube Cloud.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "github-actions-ci" },
+          "destination": { "node": "sonarqube-cloud" }
+        }
+      }
+    },
+    {
+      "unique-id": "maintainer-interacts",
+      "description": "The maintainer develops, tests and publishes the library.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "maintainer",
+          "nodes": [
+            "fix-silent-bugs-library"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "developer-interacts",
+      "description": "The developer configures the build plugin, runs it against their codebase and reviews the result.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "developer",
+          "nodes": [
+            "openrewrite-build-plugin",
+            "consumer-codebase"
+          ]
+        }
+      }
+    }
+  ]
+}

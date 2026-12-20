@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:1634c28409a7e41061737538161183ee6cf7d21b540b0a59c694d9c32c9566c4",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/architecture/shared-helpers.md": {
+      "pageVersion": "sha256:f9584d7a8fef32d51fb02aa1b559715f0be02258ae0b58683bf1af9cb6b7b515",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/operations/build-and-ci.md": {
+      "pageVersion": "sha256:27c8f5141e7f45c5428ff2296d368e3abb6980fdd2b34bd6a79d9d838207b94e",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:e43c39726de8c027ca6db3dc0874c2dbb4b0fc151ea6f910f0bf37977964a92b",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/recipes/junit5-recipes.md": {
+      "pageVersion": "sha256:afcec8e8a31107893b8cea561bd6a9f408c1a9be9ed7c3595497c244aeeb730e",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/recipes/optional-null-recipe.md": {
+      "pageVersion": "sha256:090fe07468d9ebc7274175cd74b2aba3c010dd9329f04a71335368a0332464a4",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/recipes/spring-proxy-visibility-recipes.md": {
+      "pageVersion": "sha256:00c3825b6591b44c83fb5fc8df3d6876201a0e5899f6e056fec376bfcd874c26",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/recipes/spring-self-invocation-recipe.md": {
+      "pageVersion": "sha256:e073bb87671e5337ed426a7f03caca046cbb7c189cba011ea2bfabc8c80e7ee3",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/testing/recipe-tests.md": {
+      "pageVersion": "sha256:4e1ef593feca00933949dc83828c7899a2fe91c7520739855891a39afd82ee1d",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    },
+    "/openwiki/workflows/adding-a-recipe.md": {
+      "pageVersion": "sha256:122e1108705f5b20b251d91ec7ffe6871979c658bed2b1023bed6868279b2407",
+      "completedBy": "claude-code",
+      "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6",
+      "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
+      "sourceFingerprint": "sha256:19506ecfd4d547da09b89ac0faf7baa4d990c4a4f6937eca7c5d3a80968f9e9d"
+    }
+  }
+}

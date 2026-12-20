@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:00c3825b6591b44c83fb5fc8df3d6876201a0e5899f6e056fec376bfcd874c26",
+  "claims": [
+    {
+      "id": "claim_03f09ec52e304ad59977a55403ce6b06",
+      "statement": "AsyncMethodsMustBePublic makes every non-public @Async method public, except methods declared in interfaces.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/AsyncMethodsMustBePublic.java#L38-L56",
+          "version": "repo-lines-v1:sha256:3165fde61a16c9e3dcc12061606895c3bf44a28626676763ca41a99ad6cccc25:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0NmQ1OTJkMDlkOTUzNDAxNDVjMTI4ZTQ5ODRhYTdmZGZjNmYwMzE0NDgwNmY4MjM4NzEwNDlmZDFiYzhlODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bffec8703224405ab6cd121732973874",
+      "statement": "AsyncMethodsMustBePublic keeps other modifiers, so a private final @Async method becomes public final.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L18-L76",
+          "version": "repo-lines-v1:sha256:0d4ed7c3b544f199740dd623f9ec274641e04644a6c3b0be76204ba4469e9040:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMTkyN2MzYThiMzBjMTU3YWIxODYzZmY5ZDI3YWI0ZTg1N2E3ZDdhOGJkMzQwYWU2Y2VkNmU0ODYxMDljOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMTkyN2MzYThiMzBjMTU3YWIxODYzZmY5ZDI3YWI0ZTg1N2E3ZDdhOGJkMzQwYWU2Y2VkNmU0ODYxMDljOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2NDcwMzA0YjBlYjBmMDYxOTY4NmY2MDZlNDliOTRmNGZjN2I2YTRjZjFhODRjYjUzNWE3MjczMjU2NTQ5M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5YTg3YTM5ZWZiZDhiZWJlNzFjYjZmNDVhMGQ0MDdjMDM3OGU5MDAxZGQwMTVlMDMwOTdiYzBmODMxNTNiYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1680ddb6e64c424693c0b1c84485ffcf",
+      "statement": "SpringProxiedMethodsMustNotBePrivateFinalOrStatic removes final, marks static methods with a SearchResult instead of changing them, and makes private methods public, for methods carrying any MUST_BE_OVERRIDABLE annotation.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsMustNotBePrivateFinalOrStatic.java#L43-L69",
+          "version": "repo-lines-v1:sha256:a44a5e9bb137bd93210699b4b9f53cf1ad288e3db85449ff58a8ff88c39163a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNmJkZTUyZDQyNjk1YjI1ODQ1NWU1NDI5NzUzYzcyYzBiYzA5NGUzMTJjYjhkNWI0MzM1ODMxMDg5MDRjZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6d54eb534f3479e81ce09d1544f56cc",
+      "statement": "Protected proxied methods and private final methods without proxied annotations are left unchanged by the proxied-method recipe.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L77-L134",
+          "version": "repo-lines-v1:sha256:1db00207a5b4b4cab9c0f6235c20c036a9352d256e651bf0465992137d9460ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NTUwYTliNTM2MDQ3NzM4NzFmN2JmMzJkZTEzMTc0ZDQyZjc0NDA3MjljZDdhMmVmYzA2MjYzM2QwZTliNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMzFiN2Q5NmZkNzliOGZkZmVlMzI1OWU2ZmI5ZTEzYWY2MTUwYmI5ZjdhNTY4MjBiYmNmOWZkYjRjNTJlNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7449d64f82194f89b1a0768810e4afa0",
+      "statement": "The static-method marker message tells the developer to convert the method to an instance method by hand and update its callers.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L136-L162",
+          "version": "repo-lines-v1:sha256:0fe7c6469fff07bb6bb688b8cc53e43b144fe0b27e005d61d93c450421ec3e4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDgyOGEwMzdhYzFjODE1MzViMWQ1NTAwODMyMzIzYmZiYjg2NmEzYTNmODdlN2E2OGMxM2EyYmFlNTZmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MTNmNDQ1YmZiOGY3MmExZDlkNTdhNTg3NTg2MTQ1MmQxNzcyYjIwMzNjNjJmMTY5MjRiOTZlM2ExMzY4ODYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}

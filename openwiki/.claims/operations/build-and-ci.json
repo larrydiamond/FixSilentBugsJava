@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:27c8f5141e7f45c5428ff2296d368e3abb6980fdd2b34bd6a79d9d838207b94e",
+  "claims": [
+    {
+      "id": "claim_168bb980e43749bc9f4df51b99c00787",
+      "statement": "The library is compiled with a Java 17 toolchain, and the foojay resolver plugin lets Gradle download that JDK when it is missing.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L17-L23",
+          "version": "repo-lines-v1:sha256:132239d98365d17e86e21c3c75ebd73cc92d48450245aee7c41830b9d4c5c6df:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFmN2RmNjU2ZTVjNjViYjg5OTQ5ZGY3YjhjNDVlZmY2MzI1NjQ2ZGU2MWNmZDhjNDEyZDQ5OTMxOTc2YjA1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgzMmZlMGM1YWMxMmQ4ZmZiZDQ4OWI3NGNhMTgyN2RhZjJmM2E5Y2ZhZDQzYmI3ZmYxNWUzNWI1NjAyZDY1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU1ZDAwNjFkNGZjMzI2YmJhOTdhZTI4NjdjYmE5NTliYWM3ZDdkZGJhMzAzNmQ0NmNiNDhlNGQ5ZGIxY2FiYyJ9"
+        },
+        {
+          "resource": "repo://settings.gradle.kts#L1-L3",
+          "version": "repo-lines-v1:sha256:ae83898b63fbebe7d006e6c4dbf3baecc58bfd3c66e62a3894f3a9a11aa2ce8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhjM2ViMzM1ZTU0MGIzMWQwYTgzOGJkZTE2YzVhM2NmMjQ0YzFiODAyZTFiZmRlNTZkZDAxY2NjODY1NjBkZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_46e973c3e33b4fd8971357dbffa2961a",
+      "statement": "The recipes depend on rewrite-java through the OpenRewrite recipe BOM and ship the Java 17, 21 and 25 parsers as runtime dependencies; annotation jars used by tests are testRuntimeOnly so they never reach the recipe runtime classpath.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L25-L47",
+          "version": "repo-lines-v1:sha256:cb3504555a104eff09d08f31f2b9a71557d666a0c91f11d7b577847371ae9faa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYTMxNDVhZWUwZGEwNTkyNGQzYWQwYjFlZWI0YWRlNzc2MWI2NjdkOGE5NjE0NmRlZWYzOWFiZDFjZTQ4Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1YjA2YmZiYTk1ZGI5MDljZDIyYjg3OGQ3YjhkYmY1Y2Y4NmIzYjg4ZDcwNzllMWQ2MjE0MWUwM2ZmYjM0ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NjFjNjA0M2NlMjZhOTQ4ZDgzNTU0MzJhNjA0YjY1MGIyNjU1OWYyNjFiZGQyOWNkODE4ZjlhYTdkYTQwMjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_574639c301a543dbb498fe974facafac",
+      "statement": "PIT mutation testing is part of check and therefore build, and fails the build below 73% mutation score, 85% line coverage or 82% test strength.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L70-L90",
+          "version": "repo-lines-v1:sha256:dcfaca955b034c60eee2ad53df39e723829b48c087c134755b8ffecf1a22c92f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYzllMDAyN2FlYmRjYzA5ODQyODU1NTQ0ZDc4NGE4Y2UyNTc0Y2FhMWM5ZWI3ZGJhMGFkMmJiZDZjN2EwNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b35d11c519f04e32990885d1b3217997",
+      "statement": "Test execution is followed by a JaCoCo XML report, which SonarQube uses for coverage.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L58-L68",
+          "version": "repo-lines-v1:sha256:b759253685f3aba3909e06b107fa6d760e29d7c28750f6a358031f2a25d07916:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTkzOGM2MjZiMjNmNDkxOTM5YjBjNzA5ZmYzYmU3MGMyNzdlYzBiYTNiNjY3ZjMyMWIwZTFkNTA4ZDdlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkN2QyMjc1NjVhOGEwZjNjNzM2MjM4MjMxMTUxMGM4MDNhNGJjZWQxMGZkMTE3MTA0YWQxZGRkNjRlMTc1MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMjJmNzY2ODMyYjk5ZTg2ZjU4ODY2YWY3MWZhZjlmMjFjNzU1NDcwNWVkYzljY2NlYmE4MGQwZGFiNTZiNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc24942473f24fa7b046642758fee3b2",
+      "statement": "SonarQube analysis targets project larrydiamond_FixSilentBugsJava in organization larrydiamond-github and suppresses rule java:S2699 only for src/test/java because tests assert through RewriteTest.rewriteRun.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L92-L105",
+          "version": "repo-lines-v1:sha256:07ce032abd77a4c9dea63ac72bfa74de4bcb3aca3c538c8064554eadbbd4b8c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNGQyMzEzY2M1OWQyOTdkMDgwMmEwNTQwODU1ZTc0Yzk0NWMyZTFmZWE5NWJmZTc2NmRmMTQyNDZiYjRiYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0NzQ2YjAzMTlmYzAxOGYxYjkyN2NhNzk4M2YzZTViMmJlODUxMGY3MWNmM2IwZGVlYTZmZGEwM2RkOGRhNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZjQxMmNjN2Q3MjRmN2QxYjRkMGU3MzAwNDU5MWE3NTllMzU3YjI5NGJjM2VjNzY3Y2IxNWEyYzZjNDU5YjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b1dbf3d050343fa92b64f348b510500",
+      "statement": "The publication has no remote repository configured; it carries sources and javadoc jars and an Apache 2.0 POM.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L107-L124",
+          "version": "repo-lines-v1:sha256:c22dda2325301e3a08fec2d24f6472f800626bff8483d4082954e72e87274a75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYzAzOGZjNTQyNjc0YWM0ZjU5OWZkMTlhYWNiYjQ0MGU5MmQxN2E4YTlmYTg3MzE2ZWQ2ODBkMTM1Y2EyNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://build.gradle.kts#L21-L22",
+          "version": "repo-lines-v1:sha256:388547b6dfdc8b3f59221be2abfb9cf948600b35502a9ec0e0b00d43ef69f1a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJkMWI2NzFkODZiZmNkYWZlOWI3MjAzYjY5NGMwYWQ3YWJlNDM3OWM0NjU2NzVmNGVmY2M1MzQyYmM2NGE3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA1ZDlkYjY4NTM1YTVhMjkxNjI2NDg3YTU3ZTM3MWVhMTQwYjIxMGQwNDMyYzI5OWI0N2EwNjI3ZjdjODBkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZjYzQ5OGU5YzgzM2FhNDU5YTE4MjczMGIyNWNjOTI2M2Y4YzIyY2I5MGZlNzRhYjRjMjc3NzRhNGI2NDFlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZhYzljNGViYjBmZTMyMzNkYWJiMjg1ZGRmYTNlNTY0YTJiMThiOGQ1MWVlN2RhOWQ0MTQ1OTRjMDk1YjA5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9a7f6421a744d5c884fda9cf774a716",
+      "statement": "The CI workflow runs on pushes to main and pull requests, uses JDK 17, and runs ./gradlew build sonar with the SONAR_TOKEN secret.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build.yml#L1-L32",
+          "version": "repo-lines-v1:sha256:e9e2101f89576f49b9b9161acf2627fc2559a064ee53c7f47d40d48b3734f393:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiODA0OTYzNjFhZmRiZDA1YWUzMGE4YzY2OTBkNzQyNzVmMjliZmEzNjIzOGM0MThkMDQzNzNhZWViYWRjN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjMmZhOTA5ODNmZDg4MWQ2NGEyNzY5OGFkNGQ1NGVlMzMwMzM2NDc0ZjU5MjRjNjFiMmJhMWJhMjE1ZDBmOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3d38e1e2b5d427984f28b24705db3fd",
+      "statement": "setup-gradle is pinned to v5.0.2 because v6 adds proprietary caching terms.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build.yml#L21-L22",
+          "version": "repo-lines-v1:sha256:f6349ce7b275cc624d04d990e4232fb964e938445b6fe7f501bd8e1a8e248d7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBmOWJmN2ZmZjAzMDYzNDY4ZDA0ZjFhYTQ2MzU3MDU2Y2QwMjM4MTYyNDNkNWNiNDNiZjFiYmRlMGNlNWUwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMwNDE4ZGYxZDQ2MDIyMjVlNDQxZTg0OWEyODE2MDFjNjdhN2YwY2E2ZmVkYjVjODMzNDMwNDUzM2UzZTM1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGRmZWE3ZDQ5ZjVkYzVkOTI3YTIwZWMyYjJhZDYyNjlmMWZkZmI2MTdjN2E1NDAwY2MzYzkzNmVlMDQzZTNlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjMyZTdlZmI0YzIwNDA4NmQ5OTZjNTkxZGQxMmJkODg3MWU2MjM2ZmRlYjdkYTA3OWI0MmQ3YWQzZTkwNDc4NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}

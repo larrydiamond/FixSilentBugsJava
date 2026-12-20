@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e43c39726de8c027ca6db3dc0874c2dbb4b0fc151ea6f910f0bf37977964a92b",
+  "claims": [
+    {
+      "id": "claim_6b75e7a834224bcdb69ffe33c81c0133",
+      "statement": "Consumers activate com.ldiamond.fixsilentbugs.FixSilentBugs or one of the group recipes FixSilentJUnit5Bugs and FixSilentSpringProxyBugs.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L45",
+          "version": "repo-lines-v1:sha256:0238948fe6d863a28c2e822bed019738528829a5d73d35ee2ff9dc7c2a45172c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxY2M5OWZiZGUxNThmODg2ZTk0MmQwZGU2OWMwOWJlMTk1N2ZmMDE3YjI5MmU0NWYyYjg4N2VlNWE0ZDNiYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_70f0c53c841a462e95cb9828caec8a36",
+      "statement": "./gradlew build runs the recipe tests, the JaCoCo report and PIT mutation testing.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L58-L90",
+          "version": "repo-lines-v1:sha256:074c3e2a0808c6ce7b50a78552dddb4caf6ef9312a08fa87bffb5eee1b3324d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTkzOGM2MjZiMjNmNDkxOTM5YjBjNzA5ZmYzYmU3MGMyNzdlYzBiYTNiNjY3ZjMyMWIwZTFkNTA4ZDdlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkN2QyMjc1NjVhOGEwZjNjNzM2MjM4MjMxMTUxMGM4MDNhNGJjZWQxMGZkMTE3MTA0YWQxZGRkNjRlMTc1MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d29361f267b42a5a5f665cc0254eebb",
+      "statement": "The library is published with maven-publish and no remote repository, so it is installed with publishToMavenLocal.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L107-L124",
+          "version": "repo-lines-v1:sha256:c22dda2325301e3a08fec2d24f6472f800626bff8483d4082954e72e87274a75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYzAzOGZjNTQyNjc0YWM0ZjU5OWZkMTlhYWNiYjQ0MGU5MmQxN2E4YTlmYTg3MzE2ZWQ2ODBkMTM1Y2EyNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a17220d28a242db80e5e83bfab56e5f",
+      "statement": "AGENTS.md requires calm.json to be kept in step with architecture changes and validated with the CALM CLI.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L25",
+          "version": "repo-lines-v1:sha256:7d463bb48f73832d19e596c17a8c288395ad8c9e8ada80acfd67e22f9aacf0e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MDFhYTg0OTUyYjFlNDMwMmU1MDQ3YzJjNDI4NDkyMTg1NGE0ZmNmOWM2ZmIxZThjYWQzNmZlNGZkOGVmZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYzNiYWEwNmM5Yzc2MmViNmM0OWQ0NzEzM2RkOWNlYThkNThhYTE4ZTUwZjMwOGYzNjk5YzgyMjY1NjMxNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMWJjNWJjNGEyMzdmNTc4ZTZhZjRhNDE1ZDA2NDdmOTkxMGIwM2IzNjRlMWUyN2MxZjFkYmFhNzQzZDAzYmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-20T20:21:57.629Z"
+  }
+}
