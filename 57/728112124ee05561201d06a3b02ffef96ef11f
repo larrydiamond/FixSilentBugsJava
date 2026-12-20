@@ -1,0 +1,26 @@
+src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java
+  s_e10a1c23b595ea::t_80876ce5f4097c 82-95,147,154,247,255-258,261-262,298-299,305-311,314-315,349
+build.gradle.kts
+  s_e10a1c23b595ea::t_10724390b776a9 40-42
+  s_e10a1c23b595ea::t_e2d7a318eeb2c9 1-7,23-27,89-93
+  s_e10a1c23b595ea::t_2ad2442404f4da 12,38-39,45,47-50,53-58
+  s_e10a1c23b595ea::t_01b1d26f2c07df 28
+src/main/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNull.java
+  s_e10a1c23b595ea::t_80876ce5f4097c 85-86,92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "57728112124ee05561201d06a3b02ffef96ef11f",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
