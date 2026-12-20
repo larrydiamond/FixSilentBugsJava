@@ -1,10 +1,3 @@
-buildscript {
-    // Lock the plugins' own dependencies too: gradle/verification-metadata.xml and the lock files keep builds reproducible
-    configurations.classpath {
-        resolutionStrategy.activateDependencyLocking()
-    }
-}
-
 plugins {
     `java-library`
     `maven-publish`
@@ -18,12 +11,6 @@ description = "OpenRewrite recipes that fix the silent bugs detected by com.ldia
 
 repositories {
     mavenCentral()
-}
-
-// After changing a dependency, refresh gradle.lockfile and gradle/verification-metadata.xml with
-// ./gradlew --write-verification-metadata sha256 --write-locks dependencies buildEnvironment build
-dependencyLocking {
-    lockAllConfigurations()
 }
 
 java {
