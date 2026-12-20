@@ -3,6 +3,7 @@ plugins {
     `maven-publish`
     jacoco
     alias(libs.plugins.sonarqube)
+    alias(libs.plugins.pitest)
 }
 
 group = "com.ldiamond"
@@ -64,6 +65,28 @@ tasks.jacocoTestReport {
     reports {
         xml.required = true
     }
+}
+
+// Mutation testing checks that the tests catch changes to the code, not only that they run it.
+// Runs as part of `check`, and so `build`; on its own: ./gradlew pitest  (report in build/reports/pitest)
+pitest {
+    pitestVersion = libs.versions.pitest.core
+    junit5PluginVersion = libs.versions.pitest.junit5
+    targetClasses = setOf("com.ldiamond.fixsilentbugs.*")
+    targetTests = setOf("com.ldiamond.fixsilentbugs.*")
+    threads = Runtime.getRuntime().availableProcessors()
+    outputFormats = setOf("HTML", "XML")
+    timestampedReports = false
+    exportLineCoverage = true
+    // Fail below these floors (percent), a few points under the current figures:
+    // mutation score 77%, line coverage 89%, test strength 86%. Raise them as the tests improve.
+    mutationThreshold = 73
+    coverageThreshold = 85
+    testStrengthThreshold = 82
+}
+
+tasks.check {
+    dependsOn(tasks.pitest)
 }
 
 sonar {

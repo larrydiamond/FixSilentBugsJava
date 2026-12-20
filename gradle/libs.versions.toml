@@ -6,6 +6,9 @@ spring = "7.1.1"
 jakarta-annotation = "3.0.0"
 jsr305 = "3.0.2"
 sonarqube = "7.6.0.18749"
+pitest-plugin = "1.19.0"
+pitest-core = "1.31.0"
+pitest-junit5 = "1.2.3"
 
 [libraries]
 rewrite-recipe-bom = { module = "org.openrewrite.recipe:rewrite-recipe-bom", version.ref = "rewrite-recipe-bom" }
@@ -26,3 +29,4 @@ jsr305 = { module = "com.google.code.findbugs:jsr305", version.ref = "jsr305" }
 
 [plugins]
 sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }
+pitest = { id = "info.solidsoft.pitest", version.ref = "pitest-plugin" }
