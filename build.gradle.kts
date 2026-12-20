@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.ldiamond"
-version = "0.1.0-SNAPSHOT"
+version = "1.0.0"
 description = "OpenRewrite recipes that fix the silent bugs detected by com.ldiamond:architectureunittests"
 
 repositories {
