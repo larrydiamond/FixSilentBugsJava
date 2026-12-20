@@ -1,0 +1,20 @@
+.github/workflows/build.yml
+  s_e10a1c23b595ea::t_3669255f0aac47 13,17,24
+  s_e10a1c23b595ea::t_c9dd32cb0af7d8 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d9fd5ebf48a2204d5082b56c5c62960ce39f52bf",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
