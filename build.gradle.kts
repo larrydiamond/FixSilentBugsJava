@@ -1,8 +1,15 @@
+buildscript {
+    // Lock the plugins' own dependencies too: gradle/verification-metadata.xml and the lock files keep builds reproducible
+    configurations.classpath {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 plugins {
     `java-library`
     `maven-publish`
     jacoco
-    id("org.sonarqube") version "7.6.0.18749"
+    alias(libs.plugins.sonarqube)
 }
 
 group = "com.ldiamond"
@@ -11,6 +18,12 @@ description = "OpenRewrite recipes that fix the silent bugs detected by com.ldia
 
 repositories {
     mavenCentral()
+}
+
+// After changing a dependency, refresh gradle.lockfile and gradle/verification-metadata.xml with
+// ./gradlew --write-verification-metadata sha256 --write-locks dependencies buildEnvironment build
+dependencyLocking {
+    lockAllConfigurations()
 }
 
 java {
@@ -22,27 +35,27 @@ java {
 }
 
 dependencies {
-    implementation(platform("org.openrewrite.recipe:rewrite-recipe-bom:3.37.0"))
-    implementation("org.openrewrite:rewrite-java")
-    runtimeOnly("org.openrewrite:rewrite-java-17")
-    runtimeOnly("org.openrewrite:rewrite-java-21")
-    runtimeOnly("org.openrewrite:rewrite-java-25")
+    implementation(platform(libs.rewrite.recipe.bom))
+    implementation(libs.rewrite.java)
+    runtimeOnly(libs.rewrite.java17)
+    runtimeOnly(libs.rewrite.java21)
+    runtimeOnly(libs.rewrite.java25)
 
     // Recipes are annotated with JSpecify nullness annotations
-    compileOnly("org.jspecify:jspecify:1.0.0")
+    compileOnly(libs.jspecify)
 
-    testImplementation("org.openrewrite:rewrite-test")
-    testImplementation(platform("org.junit:junit-bom:6.1.3"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(libs.rewrite.test)
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     // Types referenced by the code under test in the recipe tests: put on the parser classpath, never on the recipe's runtime classpath
-    testRuntimeOnly("org.springframework:spring-context:7.1.1")
-    testRuntimeOnly("org.springframework:spring-tx:7.1.1")
-    testRuntimeOnly("org.springframework:spring-web:7.1.1")
-    testRuntimeOnly("org.jspecify:jspecify:1.0.0")
-    testRuntimeOnly("jakarta.annotation:jakarta.annotation-api:3.0.0")
-    testRuntimeOnly("com.google.code.findbugs:jsr305:3.0.2")
+    testRuntimeOnly(libs.spring.context)
+    testRuntimeOnly(libs.spring.tx)
+    testRuntimeOnly(libs.spring.web)
+    testRuntimeOnly(libs.jspecify)
+    testRuntimeOnly(libs.jakarta.annotation.api)
+    testRuntimeOnly(libs.jsr305)
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -73,6 +86,11 @@ sonar {
         property("sonar.projectName", "FixSilentBugsJava")
         property("sonar.sourceEncoding", "UTF-8")
         property("sonar.scm.disabled", "true")
+        // Every test asserts through OpenRewrite's RewriteTest.rewriteRun, which fails the test when the recipe output
+        // differs from the expected source. Sonar does not know that method, so it reports each test as having no assertion.
+        property("sonar.issue.ignore.multicriteria", "rewriteRunAsserts")
+        property("sonar.issue.ignore.multicriteria.rewriteRunAsserts.ruleKey", "java:S2699")
+        property("sonar.issue.ignore.multicriteria.rewriteRunAsserts.resourceKey", "src/test/java/**/*")
     }
 }
 

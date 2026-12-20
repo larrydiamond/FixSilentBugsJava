@@ -79,16 +79,20 @@ public class SpringProxiedMethodsShouldNotBeCalledInsideSameClass extends Recipe
 
     // Minimal sources so templates can attribute the annotations without Spring on the recipe's classpath
     private static final String[] STUBS = {
-            "package org.springframework.beans.factory.annotation;\n" +
-            "import java.lang.annotation.*;\n" +
-            "@Target({ElementType.CONSTRUCTOR, ElementType.METHOD, ElementType.PARAMETER, ElementType.FIELD, ElementType.ANNOTATION_TYPE})\n" +
-            "@Retention(RetentionPolicy.RUNTIME)\n" +
-            "public @interface Autowired { boolean required() default true; }",
-            "package org.springframework.context.annotation;\n" +
-            "import java.lang.annotation.*;\n" +
-            "@Target({ElementType.TYPE, ElementType.METHOD, ElementType.CONSTRUCTOR, ElementType.PARAMETER, ElementType.FIELD})\n" +
-            "@Retention(RetentionPolicy.RUNTIME)\n" +
-            "public @interface Lazy { boolean value() default true; }"
+            """
+            package org.springframework.beans.factory.annotation;
+            import java.lang.annotation.*;
+            @Target({ElementType.CONSTRUCTOR, ElementType.METHOD, ElementType.PARAMETER, ElementType.FIELD, ElementType.ANNOTATION_TYPE})
+            @Retention(RetentionPolicy.RUNTIME)
+            public @interface Autowired { boolean required() default true; }
+            """,
+            """
+            package org.springframework.context.annotation;
+            import java.lang.annotation.*;
+            @Target({ElementType.TYPE, ElementType.METHOD, ElementType.CONSTRUCTOR, ElementType.PARAMETER, ElementType.FIELD})
+            @Retention(RetentionPolicy.RUNTIME)
+            public @interface Lazy { boolean value() default true; }
+            """
     };
 
     @Override
@@ -140,14 +144,14 @@ public class SpringProxiedMethodsShouldNotBeCalledInsideSameClass extends Recipe
                 String selfName = findInjectedSelfField(cd, classType);
                 if (selfName == null) {
                     selfName = uniqueName(cd);
-                    cd = addSelfReference(cd, selfName, ctx);
+                    cd = addSelfReference(cd, selfName);
                 }
                 JavaType.Variable selfType = fieldType(cd, selfName);
                 return (J.ClassDeclaration) new SelfCallVisitor(classType, Mode.REWRITE, selfName, selfType, hasSelfCalls)
                         .visitNonNull(cd, ctx, getCursor().getParentOrThrow());
             }
 
-            private J.ClassDeclaration addSelfReference(J.ClassDeclaration cd, String name, ExecutionContext ctx) {
+            private J.ClassDeclaration addSelfReference(J.ClassDeclaration cd, String name) {
                 String typeText = cd.getSimpleName() + typeArguments(cd);
                 String setter = "set" + Character.toUpperCase(name.charAt(0)) + name.substring(1);
                 JavaParser.Builder<?, ?> parser = JavaParser.fromJavaVersion().dependsOn(STUBS);
@@ -240,7 +244,7 @@ public class SpringProxiedMethodsShouldNotBeCalledInsideSameClass extends Recipe
                 return false;
             }
             if (mi.getSelect() != null
-                && !(mi.getSelect() instanceof J.Identifier && "this".equals(((J.Identifier) mi.getSelect()).getSimpleName()))) {
+                && !(mi.getSelect() instanceof J.Identifier select && "this".equals(select.getSimpleName()))) {
                 return false;
             }
             if (!hasAnnotation(target.getAnnotations(), SpringProxiedAnnotations.SELF_INVOCATION)) {
@@ -248,25 +252,15 @@ public class SpringProxiedMethodsShouldNotBeCalledInsideSameClass extends Recipe
             }
             // Only from instance methods of this class: anonymous and nested classes, constructors and lifecycle callbacks are excluded
             J.MethodDeclaration caller = getCursor().firstEnclosing(J.MethodDeclaration.class);
-            if (caller == null || caller.getMethodType() == null || caller.isConstructor()
-                || caller.hasModifier(J.Modifier.Type.Static)
-                || !TypeUtils.isOfClassType(caller.getMethodType().getDeclaringType(), classType.getFullyQualifiedName())
-                || MethodModifiers.hasAnyAnnotation(caller, LIFECYCLE_ANNOTATIONS)) {
-                return false;
-            }
-            return true;
+            return caller != null && caller.getMethodType() != null && !caller.isConstructor()
+                   && !caller.hasModifier(J.Modifier.Type.Static)
+                   && TypeUtils.isOfClassType(caller.getMethodType().getDeclaringType(), classType.getFullyQualifiedName())
+                   && !MethodModifiers.hasAnyAnnotation(caller, LIFECYCLE_ANNOTATIONS);
         }
-    }
 
-    private static boolean hasAnnotation(List<JavaType.FullyQualified> annotations, List<String> wanted) {
-        for (JavaType.FullyQualified annotation : annotations) {
-            for (String type : wanted) {
-                if (TypeUtils.isOfClassType(annotation, type)) {
-                    return true;
-                }
-            }
+        private static boolean hasAnnotation(List<JavaType.FullyQualified> annotations, List<String> wanted) {
+            return annotations.stream().anyMatch(annotation -> wanted.stream().anyMatch(type -> TypeUtils.isOfClassType(annotation, type)));
         }
-        return false;
     }
 
     /*
@@ -301,29 +295,24 @@ public class SpringProxiedMethodsShouldNotBeCalledInsideSameClass extends Recipe
      */
     private static @Nullable String findInjectedSelfField(J.ClassDeclaration cd, JavaType.FullyQualified classType) {
         for (Statement statement : cd.getBody().getStatements()) {
-            if (!(statement instanceof J.VariableDeclarations)) {
-                continue;
-            }
-            J.VariableDeclarations field = (J.VariableDeclarations) statement;
-            if (field.hasModifier(J.Modifier.Type.Static) || field.getVariables().size() != 1
-                || !TypeUtils.isOfClassType(field.getType(), classType.getFullyQualifiedName())) {
-                continue;
-            }
-            for (J.Annotation annotation : field.getLeadingAnnotations()) {
-                for (String injection : INJECTION_ANNOTATIONS) {
-                    if (TypeUtils.isOfClassType(annotation.getType(), injection)) {
-                        return field.getVariables().get(0).getSimpleName();
-                    }
-                }
+            if (statement instanceof J.VariableDeclarations field && isInjectedSelfField(field, classType)) {
+                return field.getVariables().get(0).getSimpleName();
             }
         }
         return null;
     }
 
+    private static boolean isInjectedSelfField(J.VariableDeclarations field, JavaType.FullyQualified classType) {
+        return !field.hasModifier(J.Modifier.Type.Static) && field.getVariables().size() == 1
+               && TypeUtils.isOfClassType(field.getType(), classType.getFullyQualifiedName())
+               && field.getLeadingAnnotations().stream().anyMatch(annotation -> INJECTION_ANNOTATIONS.stream()
+                       .anyMatch(injection -> TypeUtils.isOfClassType(annotation.getType(), injection)));
+    }
+
     private static JavaType.@Nullable Variable fieldType(J.ClassDeclaration cd, String name) {
         for (Statement statement : cd.getBody().getStatements()) {
-            if (statement instanceof J.VariableDeclarations) {
-                for (J.VariableDeclarations.NamedVariable variable : ((J.VariableDeclarations) statement).getVariables()) {
+            if (statement instanceof J.VariableDeclarations field) {
+                for (J.VariableDeclarations.NamedVariable variable : field.getVariables()) {
                     if (variable.getSimpleName().equals(name)) {
                         return variable.getVariableType();
                     }
@@ -357,7 +346,7 @@ public class SpringProxiedMethodsShouldNotBeCalledInsideSameClass extends Recipe
             return "";
         }
         return typeParameters.stream()
-                .map(tp -> tp.getName() instanceof J.Identifier ? ((J.Identifier) tp.getName()).getSimpleName() : tp.getName().toString().trim())
+                .map(tp -> tp.getName() instanceof J.Identifier name ? name.getSimpleName() : tp.getName().toString().trim())
                 .collect(Collectors.joining(", ", "<", ">"));
     }
 }

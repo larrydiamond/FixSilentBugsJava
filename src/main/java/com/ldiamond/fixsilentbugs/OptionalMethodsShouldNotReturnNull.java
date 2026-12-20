@@ -82,14 +82,14 @@ public class OptionalMethodsShouldNotReturnNull extends Recipe {
             public J.Return visitReturn(J.Return aReturn, ExecutionContext ctx) {
                 J.Return r = super.visitReturn(aReturn, ctx);
                 Expression expression = r.getExpression();
-                if (!(expression instanceof J.Literal) || ((J.Literal) expression).getValue() != null
-                    || ((J.Literal) expression).getType() != JavaType.Primitive.Null) {
+                if (!(expression instanceof J.Literal literal) || literal.getValue() != null
+                    || literal.getType() != JavaType.Primitive.Null) {
                     return r;
                 }
                 // The return belongs to the nearest method or lambda: a null returned from a lambda is the lambda's business
                 Object owner = getCursor().dropParentUntil(p -> p instanceof J.MethodDeclaration || p instanceof J.Lambda
                                                                  || p instanceof J.ClassDeclaration || p == Cursor.ROOT_VALUE).getValue();
-                if (!(owner instanceof J.MethodDeclaration) || !returnsOptional((J.MethodDeclaration) owner)) {
+                if (!(owner instanceof J.MethodDeclaration method) || !returnsOptional(method)) {
                     return r;
                 }
                 maybeAddImport(OPTIONAL);
