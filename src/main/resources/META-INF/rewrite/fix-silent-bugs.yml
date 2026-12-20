@@ -1,0 +1,45 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.FixSilentBugs
+displayName: Fix silent bugs detected by ArchitectureUnitTests
+description: >-
+  Fixes code that compiles and runs but silently does the wrong thing, as reported by the
+  com.ldiamond:architectureunittests rules: JUnit 5 tests that never run, Spring proxy annotations
+  that are ignored, and Optional-returning methods that return null.
+tags:
+  - architectureunittests
+  - bugs
+recipeList:
+  - com.ldiamond.fixsilentbugs.FixSilentJUnit5Bugs
+  - com.ldiamond.fixsilentbugs.FixSilentSpringProxyBugs
+  - com.ldiamond.fixsilentbugs.OptionalMethodsShouldNotReturnNull
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.FixSilentJUnit5Bugs
+displayName: Make JUnit 5 run the tests it silently skips
+description: >-
+  JUnit Jupiter silently skips test methods that are static or private. Fixes ArchitectureUnitTests
+  rules JUNIT5_TESTS_CANT_BE_STATIC and JUNIT5_TESTS_CANT_BE_PRIVATE.
+tags:
+  - architectureunittests
+  - junit
+  - testing
+recipeList:
+  - com.ldiamond.fixsilentbugs.JUnit5TestsCantBeStatic
+  - com.ldiamond.fixsilentbugs.JUnit5TestsCantBePrivate
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.FixSilentSpringProxyBugs
+displayName: Make Spring proxy annotations take effect
+description: >-
+  Spring applies @Transactional, @Async, @Cacheable, @PreAuthorize and similar annotations through a
+  proxy, and silently ignores them when the proxy is bypassed. Fixes ArchitectureUnitTests rules
+  METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC, SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC
+  and SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS.
+tags:
+  - architectureunittests
+  - spring
+recipeList:
+  - com.ldiamond.fixsilentbugs.AsyncMethodsMustBePublic
+  - com.ldiamond.fixsilentbugs.SpringProxiedMethodsMustNotBePrivateFinalOrStatic
+  - com.ldiamond.fixsilentbugs.SpringProxiedMethodsShouldNotBeCalledInsideSameClass
