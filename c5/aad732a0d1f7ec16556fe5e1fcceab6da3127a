@@ -1,0 +1,66 @@
+src/main/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNull.java
+  s_e10a1c23b595ea::t_26720abb577ab2 1-108
+src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsMustNotBePrivateFinalOrStatic.java
+  s_e10a1c23b595ea::t_bdda5b0ce39ae0 44
+  s_e10a1c23b595ea::t_0141d673326a92 1-43,45-69
+src/main/java/com/ldiamond/fixsilentbugs/JUnit5TestsCantBePrivate.java
+  s_e10a1c23b595ea::t_95434c47c8cf80 1-49
+settings.gradle.kts
+  s_e10a1c23b595ea::t_7c73eafe70eacb 1-4
+  s_e10a1c23b595ea::t_e692369cab31d7 5
+src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java
+  s_e10a1c23b595ea::t_2434b2efd42496 1-12,14-21,23-129,131-135,137-145,147-169,189-192,202-203,205-208,211,213-224,226-227,229-237,239-359,361-363
+  s_e10a1c23b595ea::t_23c5375bc8b8c8 22,170-188
+  s_e10a1c23b595ea::t_7a4d1e2d22de41 13,238,360
+  s_e10a1c23b595ea::t_f9015026f46092 130,136,146,193-201,204,209-210,212,225,228
+src/main/java/com/ldiamond/fixsilentbugs/JUnit5TestMethods.java
+  s_e10a1c23b595ea::t_95434c47c8cf80 1-29
+src/main/java/com/ldiamond/fixsilentbugs/JUnit5TestsCantBeStatic.java
+  s_e10a1c23b595ea::t_95434c47c8cf80 1-49
+src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java
+  s_e10a1c23b595ea::t_b9b195c156b1b7 3,78
+  s_e10a1c23b595ea::t_bdda5b0ce39ae0 32-36
+  s_e10a1c23b595ea::t_bdf5c030b3f322 1-2,4-31,37-77,79-139
+gradlew
+  s_e10a1c23b595ea::t_e692369cab31d7 1-248
+src/test/java/com/ldiamond/fixsilentbugs/JUnit5TestsTest.java
+  s_e10a1c23b595ea::t_544ff3aa1f0973 1-163
+gradle/wrapper/gradle-wrapper.properties
+  s_e10a1c23b595ea::t_e692369cab31d7 1-9
+src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedAnnotations.java
+  s_e10a1c23b595ea::t_0141d673326a92 1-55
+src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java
+  s_e10a1c23b595ea::t_7064b034227975 1-139,141-207
+  s_e10a1c23b595ea::t_d72742d7294794 140
+src/main/java/com/ldiamond/fixsilentbugs/AsyncMethodsMustBePublic.java
+  s_e10a1c23b595ea::t_95434c47c8cf80 1-57
+src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java
+  s_e10a1c23b595ea::t_dfda51a115f7ac 408,425
+  s_e10a1c23b595ea::t_3d0fa6f3b4f6c2 1-407,409-424,426-459,461-483,485-496
+  s_e10a1c23b595ea::t_23c5375bc8b8c8 460,484
+gradlew.bat
+  s_e10a1c23b595ea::t_e692369cab31d7 1-82
+build.gradle.kts
+  s_e10a1c23b595ea::t_e692369cab31d7 1-3,6-24,26-41,43-58,77-96
+  s_e10a1c23b595ea::t_3d0fa6f3b4f6c2 42
+  s_e10a1c23b595ea::t_c97ff7e5424e77 25
+  s_e10a1c23b595ea::t_241ddc70f8249d 4-5,59-76
+src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
+  s_e10a1c23b595ea::t_544ff3aa1f0973 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5aad732a0d1f7ec16556fe5e1fcceab6da3127a",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
