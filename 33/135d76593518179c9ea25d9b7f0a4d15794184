@@ -1,0 +1,20 @@
+gradle/libs.versions.toml
+  s_e10a1c23b595ea::t_91b63f573bea40 13-15
+  s_e10a1c23b595ea::t_2ad2442404f4da 1-12,16-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "33135d76593518179c9ea25d9b7f0a4d15794184",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
