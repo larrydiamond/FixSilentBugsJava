@@ -1,6 +1,7 @@
 plugins {
     `java-library`
     `maven-publish`
+    signing
     jacoco
     alias(libs.plugins.sonarqube)
     alias(libs.plugins.pitest)
@@ -112,13 +113,60 @@ publishing {
                 name = "Fix Silent Bugs Java"
                 description = project.description
                 url = "https://github.com/larrydiamond/FixSilentBugsJava"
+                inceptionYear = "2026"
                 licenses {
                     license {
                         name = "The Apache License, Version 2.0"
                         url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
                     }
                 }
+                developers {
+                    developer {
+                        id = "ldiamond"
+                        name = "Larry Diamond"
+                        email = "ldiamond@ldiamond.com"
+                    }
+                }
+                scm {
+                    connection = "scm:git:git://github.com/larrydiamond/FixSilentBugsJava.git"
+                    developerConnection = "scm:git:ssh://github.com:larrydiamond/FixSilentBugsJava.git"
+                    url = "https://github.com/larrydiamond/FixSilentBugsJava"
+                }
             }
         }
     }
+    repositories {
+        // A Maven repository layout on disk, zipped by centralBundle for upload to the Central Portal
+        maven {
+            name = "centralStaging"
+            url = uri(layout.buildDirectory.dir("central-staging"))
+        }
+    }
+}
+
+// Central requires every file to be signed. Signs with the local gpg command and its default key;
+// set signing.gnupg.keyName in ~/.gradle/gradle.properties to pick another key.
+signing {
+    useGpgCmd()
+    sign(publishing.publications["mavenJava"])
+}
+
+val cleanCentralStaging by tasks.registering(Delete::class) {
+    delete(layout.buildDirectory.dir("central-staging"))
+}
+
+tasks.named("publishMavenJavaPublicationToCentralStagingRepository") {
+    dependsOn(cleanCentralStaging)
+}
+
+// The bundle to upload at https://central.sonatype.com/publishing/deployments ("Publish Component"):
+//   ./gradlew centralBundle   ->   build/distributions/fixsilentbugsjava-<version>-bundle.zip
+val centralBundle by tasks.registering(Zip::class) {
+    group = "publishing"
+    description = "Builds the signed Maven Central Portal upload bundle"
+    dependsOn("publishMavenJavaPublicationToCentralStagingRepository")
+    from(layout.buildDirectory.dir("central-staging"))
+    exclude("**/maven-metadata*")
+    archiveFileName = "${project.name}-${project.version}-bundle.zip"
+    destinationDirectory = layout.buildDirectory.dir("distributions")
 }
