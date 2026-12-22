@@ -1,11 +1,11 @@
 ---
 type: architecture
 title: Architecture overview
-description: How the FixSilentBugsJava recipe library is organized into imperative OpenRewrite recipes, declarative composite recipes and shared helpers, and how it relates to the ArchitectureUnitTests and transtator rules it reimplements.
+description: How the FixSilentBugsJava recipe library is organized into imperative OpenRewrite recipes, declarative composite recipes and shared helpers, and how it relates to the ArchitectureUnitTests rules and code cleanup rules it implements.
 tags: [architecture, openrewrite, recipes, overview]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-22T00:02:10.492Z
+    at: 2026-12-22T01:47:45.056Z
 sources:
   - id: openwiki-source-5332caa67e8393f94a11deae
     resource: repo://calm.json
@@ -27,21 +27,22 @@ sources:
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
 ---
 
 # Architecture overview
 
 FixSilentBugsJava (`com.ldiamond:fixsilentbugsjava`) is a library of [OpenRewrite](https://docs.openrewrite.org) recipes.
-The recipes come from two rule sources by the same author:
+The recipes implement two sets of rules:
 
-- [ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), whose ArchUnit rules detect silent bugs:
-  JUnit 5 tests that never run, Spring proxy annotations that are ignored, `Optional` methods that return null.
-- [transtator](https://github.com/larrydiamond/transtator), an earlier JavaParser-based source fixer. Only its rules that
-  OpenRewrite lacked were reimplemented here; the README lists the existing OpenRewrite recipes that cover the rest.
+- The rules of [ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), the companion library whose
+  ArchUnit rules detect silent bugs: JUnit 5 tests that never run, Spring proxy annotations that are ignored, `Optional`
+  methods that return null.
+- Code cleanup rules: unsafe sharing between threads, error logs that lose the exception, and field modifiers. Only the
+  ones OpenRewrite lacked are implemented here; the README lists the existing OpenRewrite recipes that cover the rest.
 
 The library has no runtime of its own; an OpenRewrite build plugin in the consumer's build loads it and runs the recipes over
-the consumer's sources. `calm.json` at the repository root models these systems in FINOS CALM, including both rule sources.
+the consumer's sources. `calm.json` at the repository root models these systems in FINOS CALM, with ArchitectureUnitTests as the one external rule source.
 
 ## Layers
 
@@ -70,17 +71,16 @@ method made overridable first is then reached through the proxy.
 | Spring proxy visibility | `AsyncMethodsMustBePublic`, `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | `FixSilentSpringProxyBugs` | [Spring proxy visibility recipes](../recipes/spring-proxy-visibility-recipes.md) |
 | Spring self-invocation | `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | `FixSilentSpringProxyBugs` | [Spring self-invocation recipe](../recipes/spring-self-invocation-recipe.md) |
 | Optional | `OptionalMethodsShouldNotReturnNull` | `FixSilentBugs` | [Optional null recipe](../recipes/optional-null-recipe.md) |
-| Concurrency (transtator) | `DoubleCheckedLockingFieldsMustBeVolatile`, `StaticFormatsAndCalendarsMustBeThreadLocal` | `FixSilentConcurrencyBugs` | [Concurrency recipes](../recipes/concurrency-recipes.md) |
-| Logging (transtator) | `CatchBlockErrorLogsMustIncludeException` (bug fix), `RemovePrintStackTraceOfLoggedException` (cleanup) | `FixSilentBugs` / `CodeCleanups` | [Logging recipes](../recipes/logging-recipes.md) |
-| Field modifiers (transtator) | `FinalFieldsWithConstantValuesShouldBeStatic`, `PublicStaticFieldsShouldBeFinal` | `CodeCleanups` | [Field modifier recipes](../recipes/field-modifier-recipes.md) |
+| Concurrency (code cleanup) | `DoubleCheckedLockingFieldsMustBeVolatile`, `StaticFormatsAndCalendarsMustBeThreadLocal` | `FixSilentConcurrencyBugs` | [Concurrency recipes](../recipes/concurrency-recipes.md) |
+| Logging (code cleanup) | `CatchBlockErrorLogsMustIncludeException` (bug fix), `RemovePrintStackTraceOfLoggedException` (cleanup) | `FixSilentBugs` / `CodeCleanups` | [Logging recipes](../recipes/logging-recipes.md) |
+| Field modifiers (code cleanup) | `FinalFieldsWithConstantValuesShouldBeStatic`, `PublicStaticFieldsShouldBeFinal` | `CodeCleanups` | [Field modifier recipes](../recipes/field-modifier-recipes.md) |
 
 ## Common recipe shape
 
 Most imperative recipes follow the same pattern:
 
 1. `getDisplayName`/`getDescription` explain the bug. ArchitectureUnitTests recipes return the rule keys they fix from
-   `getTags`; transtator recipes name the transtator rule they reimplement in the description and tag a topic such as
-   `concurrency` or `logging`.
+   `getTags`; code cleanup recipes tag a topic such as `concurrency` or `logging`.
 2. `getVisitor` wraps a `JavaIsoVisitor` in a precondition (`UsesType` or `UsesMethod`, combined with `Preconditions.or`
    where several types qualify), so a source file is only visited when it references the relevant API. The double-checked
    locking and field modifier recipes have no precondition, because the code they look for uses no particular type.
@@ -93,15 +93,15 @@ Most imperative recipes follow the same pattern:
 `PublicStaticFieldsShouldBeFinal` is the one `ScanningRecipe`: it reads every source file before editing any, because a
 public field can be assigned from anywhere in the repository.
 
-## Relationship to the rule sources
+## Relationship to ArchitectureUnitTests
 
-There is no code dependency on either rule source. For ArchitectureUnitTests, this library mirrors the rule definitions: the
+There is no code dependency on ArchitectureUnitTests. This library mirrors the rule definitions: the
 annotation lists in `SpringProxiedAnnotations` copy the lists in the corresponding `ArchitectureRule` entries, so a change to
 one of those rules needs the matching change here. Rules that describe design choices rather than silent bugs (layering,
 naming, legacy collections, JPA coupling) are deliberately not fixed; the README lists them.
 
-For transtator, the recipes keep each rule's intent but not always its fix: double-checked locking gets `volatile` instead of
-a `synchronized` method, and static formatters get a `ThreadLocal` instead of losing `static`. The family pages explain why.
+The code cleanup recipes choose the fix that is safe in the most code: double-checked locking gets `volatile` rather than a
+`synchronized` method, and static formatters get a `ThreadLocal` rather than losing `static`. The family pages explain why.
 
 ## Related pages
 

@@ -12,8 +12,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Reimplements the second half of the transtator rule {@code PrivateFinalStaticToo}.
- * <p>
  * A {@code public static} field that is not {@code final} is a global variable any code can overwrite, from any thread, with
  * no way to see who did it. When nothing in the sources assigns it after its initializer, making it {@code final} removes that
  * risk without changing behavior.
@@ -29,7 +27,7 @@ public class PublicStaticFieldsShouldBeFinal extends ScanningRecipe<Set<String>>
     public String getDescription() {
         return "Adds `final` to `public static` fields that have an initializer and that no source file in the repository assigns. " +
                "Annotated and `volatile` fields are left alone. Code outside the repository, such as the users of a published library, " +
-               "can no longer assign the field. Reimplements the transtator rule `PrivateFinalStaticToo`.";
+               "can no longer assign the field.";
     }
 
     @Override

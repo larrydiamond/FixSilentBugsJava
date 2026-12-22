@@ -22,8 +22,6 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Reimplements the transtator rule {@code ExceptionLogging}.
- * <p>
  * {@code log.error("Payment failed")} in a catch block records that something went wrong but throws away the exception, so the
  * log has no stack trace and no cause, and the failure cannot be diagnosed. SLF4J and Log4j 2 both treat a {@code Throwable}
  * passed as the last argument as the exception to log, after filling any {@code {}} placeholders, so appending the caught
@@ -43,7 +41,7 @@ public class CatchBlockErrorLogsMustIncludeException extends Recipe {
     public String getDescription() {
         return "An SLF4J or Log4j 2 `error(..)` call in a catch block that does not pass the caught exception loses its stack trace " +
                "and cause. Appends the caught exception as the last argument, which both libraries log as the exception. " +
-               "Calls that already pass a `Throwable` are left alone. Reimplements the transtator rule `ExceptionLogging`.";
+               "Calls that already pass a `Throwable` are left alone.";
     }
 
     @Override

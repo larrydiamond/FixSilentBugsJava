@@ -3,9 +3,6 @@ type: testing
 title: Recipe tests and mutation testing
 description: How the recipes are tested with OpenRewrite's RewriteTest before/after harness, how the parser classpath is supplied, and the JaCoCo and PIT mutation-testing gates that run in every build.
 tags: [testing, rewrite-test, junit5, pitest, mutation-testing, jacoco]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-22T00:02:10.492Z
 sources:
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
@@ -21,7 +18,10 @@ sources:
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java
   - id: openwiki-source-2bef26374561a8277bb8349b
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java
-generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:47:45.056Z
 ---
 
 # Recipe tests and mutation testing
@@ -37,7 +37,7 @@ generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
 | `LoggingTest` | `CatchBlockErrorLogsMustIncludeException`, `RemovePrintStackTraceOfLoggedException` |
 | `FieldModifiersTest` | `FinalFieldsWithConstantValuesShouldBeStatic`, `PublicStaticFieldsShouldBeFinal`, the `CodeCleanups` composite |
 
-The transtator recipes start from transtator's own before-and-after examples and add the cases each recipe must leave alone.
+The code cleanup recipes start from a typical before-and-after example and add the cases each recipe must leave alone.
 A scanning recipe is tested with two `java(...)` sources in one `rewriteRun`, so the scan sees an assignment in the other file.
 
 ## How a recipe test works

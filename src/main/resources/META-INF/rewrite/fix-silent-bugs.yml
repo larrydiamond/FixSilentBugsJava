@@ -4,7 +4,7 @@ name: com.ldiamond.fixsilentbugs.FixSilentBugs
 displayName: Fix silent bugs detected by ArchitectureUnitTests
 description: >-
   Fixes code that compiles and runs but silently does the wrong thing, as reported by the
-  com.ldiamond:architectureunittests and transtator rules: JUnit 5 tests that never run, Spring proxy
+  com.ldiamond:architectureunittests rules and the code cleanup rules: JUnit 5 tests that never run, Spring proxy
   annotations that are ignored, Optional-returning methods that return null, objects shared unsafely
   between threads, and error logs that lose the exception.
 tags:
@@ -53,8 +53,7 @@ displayName: Stop sharing objects unsafely between threads
 description: >-
   Code that is correct on one thread can return wrong results under load without ever throwing.
   Makes double-checked locking fields volatile and gives each thread its own copy of static
-  Format and Calendar objects. Reimplements the transtator rules DoubleCheckedLockingFix and
-  NotThreadSafeNotStatic.
+  Format and Calendar objects.
 tags:
   - concurrency
 recipeList:
@@ -67,8 +66,7 @@ displayName: Logging and field declaration cleanups
 description: >-
   Cleanups rather than bug fixes, so not part of FixSilentBugs: removes printStackTrace() of an
   exception that is already logged, makes final fields with constant values static, and makes
-  public static fields final when nothing reassigns them. Reimplements the transtator rules
-  ExcessPrintStackTrace and PrivateFinalStaticToo.
+  public static fields final when nothing reassigns them.
 tags:
   - cleanup
 recipeList:

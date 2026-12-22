@@ -23,12 +23,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Reimplements the transtator rule {@code NotThreadSafeNotStatic}.
- * <p>
  * {@code SimpleDateFormat}, {@code DecimalFormat}, {@code MessageFormat} and every other {@code java.text.Format}, and
  * {@code Calendar}, keep their working state in fields. A static one is shared by every thread, so concurrent calls corrupt
- * each other and return wrong dates and numbers without any exception. Transtator removed {@code static}, which still shares
- * the object when the instance is a singleton such as a Spring bean; this recipe gives each thread its own copy instead.
+ * each other and return wrong dates and numbers without any exception. Removing {@code static} is not enough,
+ * because the object is still shared when the instance is a singleton such as a Spring bean; this recipe gives each thread its
+ * own copy instead.
  */
 public class StaticFormatsAndCalendarsMustBeThreadLocal extends Recipe {
 
@@ -45,7 +44,7 @@ public class StaticFormatsAndCalendarsMustBeThreadLocal extends Recipe {
         return "`SimpleDateFormat`, `DecimalFormat` and the other `java.text.Format` classes, and `Calendar`, are not thread-safe: " +
                "a static one shared between threads silently returns wrong results. Wraps a private static field of these types in " +
                "`ThreadLocal.withInitial(..)` and reads it with `.get()`, so each thread gets its own copy. Fields that are reassigned, " +
-               "annotated, or already guarded with `synchronized (field)` are left alone. Reimplements the transtator rule `NotThreadSafeNotStatic`.";
+               "annotated, or already guarded with `synchronized (field)` are left alone.";
     }
 
     @Override

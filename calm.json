@@ -5,7 +5,7 @@
       "unique-id": "maintainer",
       "node-type": "actor",
       "name": "Library maintainer",
-      "description": "Adds and refines recipes, keeps them in step with the ArchitectureUnitTests and transtator rules they fix, and builds and publishes the library."
+      "description": "Adds and refines recipes, keeps them in step with the ArchitectureUnitTests rules and code cleanup rules they fix, and builds and publishes the library."
     },
     {
       "unique-id": "developer",
@@ -29,7 +29,7 @@
       "unique-id": "fix-silent-bugs-library",
       "node-type": "system",
       "name": "Fix Silent Bugs recipe library",
-      "description": "Java library (com.ldiamond:fixsilentbugsjava) of OpenRewrite recipes that automatically fix the silent bugs reported by ArchitectureUnitTests, and the transtator rules that OpenRewrite does not already have. Compiled to Java 17 bytecode so it runs on Java 17 and later."
+      "description": "Java library (com.ldiamond:fixsilentbugsjava) of OpenRewrite recipes that automatically fix the silent bugs reported by ArchitectureUnitTests, and code cleanup rules that OpenRewrite does not already have. Compiled to Java 17 bytecode so it runs on Java 17 and later."
     },
     {
       "unique-id": "composite-recipes",
@@ -84,12 +84,6 @@
       "node-type": "system",
       "name": "ArchitectureUnitTests",
       "description": "The companion library (com.ldiamond:architectureunittests) whose ArchUnit rules detect the silent bugs these recipes fix. There is no code dependency: each recipe is named after the rules it fixes and mirrors their annotation lists."
-    },
-    {
-      "unique-id": "transtator",
-      "node-type": "system",
-      "name": "transtator",
-      "description": "An earlier source-to-source fixer by the same author (github.com/larrydiamond/transtator), built on JavaParser. Its rules that OpenRewrite lacked were reimplemented here as recipes; the rest are covered by existing OpenRewrite recipes, listed in the README. There is no code dependency."
     },
     {
       "unique-id": "local-maven-repository",
@@ -214,16 +208,6 @@
           "destination": { "node": "architecture-unit-tests" }
         }
       }
-    },
-    {
-      "unique-id": "library-reimplements-transtator-rules",
-      "relationship-type": {
-        "connects": {
-          "source": { "node": "fix-silent-bugs-library" },
-          "destination": { "node": "transtator" }
-        }
-      },
-      "description": "The concurrency, logging and field modifier recipes reimplement transtator rules as OpenRewrite recipes, each naming the rule it replaces."
     },
     {
       "unique-id": "library-installed-to-local-repository",

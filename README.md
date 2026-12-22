@@ -14,8 +14,8 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=coverage)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 
 [OpenRewrite](https://docs.openrewrite.org) recipes that automatically fix the silent bugs reported by
-[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), and the rules of
-[transtator](https://github.com/larrydiamond/transtator) that OpenRewrite does not already have.
+[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), and a set of code cleanup rules that
+OpenRewrite does not already have.
 
 A silent bug compiles, runs and passes code review, but quietly does the wrong thing: a test that JUnit never runs, a
 `@Transactional` that never opens a transaction, an `Optional` that is secretly null. ArchitectureUnitTests finds them;
@@ -36,17 +36,17 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy |
 | `OptionalMethodsShouldNotReturnNull` | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) |
 | **`FixSilentConcurrencyBugs`** (group) | | |
-| `DoubleCheckedLockingFieldsMustBeVolatile` | transtator `DoubleCheckedLockingFix` | Makes a field lazily initialized with double-checked locking `volatile` |
-| `StaticFormatsAndCalendarsMustBeThreadLocal` | transtator `NotThreadSafeNotStatic` | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` |
-| `CatchBlockErrorLogsMustIncludeException` | transtator `ExceptionLogging` | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out |
+| `DoubleCheckedLockingFieldsMustBeVolatile` | Code cleanup | Makes a field lazily initialized with double-checked locking `volatile` |
+| `StaticFormatsAndCalendarsMustBeThreadLocal` | Code cleanup | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` |
+| `CatchBlockErrorLogsMustIncludeException` | Code cleanup | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out |
 
 `CodeCleanups` is a separate group of cleanups rather than bug fixes, so `FixSilentBugs` does not run it:
 
 | Recipe | Fixes rule | What it does |
 |---|---|---|
-| `RemovePrintStackTraceOfLoggedException` | transtator `ExcessPrintStackTrace` | Removes `e.printStackTrace()` when the same block already passes `e` to a logger |
-| `FinalFieldsWithConstantValuesShouldBeStatic` | transtator `PrivateFinalStaticToo` | Makes `final` instance fields holding a constant `static` |
-| `PublicStaticFieldsShouldBeFinal` | transtator `PrivateFinalStaticToo` | Makes `public static` fields `final` when nothing in the repository reassigns them |
+| `RemovePrintStackTraceOfLoggedException` | Code cleanup | Removes `e.printStackTrace()` when the same block already passes `e` to a logger |
+| `FinalFieldsWithConstantValuesShouldBeStatic` | Code cleanup | Makes `final` instance fields holding a constant `static` |
+| `PublicStaticFieldsShouldBeFinal` | Code cleanup | Makes `public static` fields `final` when nothing in the repository reassigns them |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
@@ -271,8 +271,8 @@ public class Registry {
 }
 ```
 
-transtator made the whole method `synchronized` instead. `volatile` is the standard fix: it is correct, keeps the
-lock-free read once the field is set, and leaves the locking as written.
+Making the whole method `synchronized` also works, but takes the lock on every call. `volatile` is the standard fix: it
+is correct, keeps the lock-free read once the field is set, and leaves the locking as written.
 
 ### `StaticFormatsAndCalendarsMustBeThreadLocal`
 
@@ -300,8 +300,8 @@ public class Report {
 }
 ```
 
-transtator removed `static` instead, which still shares the object between threads when there is one instance of the
-class, such as a Spring bean. Fields that are reassigned, annotated, not private, or already guarded with
+Removing `static` is not enough: the object is still shared between threads when there is one instance of the class,
+such as a Spring bean. Fields that are reassigned, annotated, not private, or already guarded with
 `synchronized (format)` are left alone. For new code, `java.time.format.DateTimeFormatter` is immutable and thread-safe.
 
 ### `CatchBlockErrorLogsMustIncludeException`
@@ -390,19 +390,19 @@ public class Defaults {
 The recipe checks every source file in the repository first, and leaves alone any field that one of them assigns. Code
 outside the repository, such as the users of a published library, can no longer assign the field.
 
-## transtator rules that OpenRewrite already fixes
+## Code cleanup rules that OpenRewrite already fixes
 
-These transtator rules already have an OpenRewrite recipe, so this project does not repeat them:
+These code cleanup rules already have an OpenRewrite recipe, so this project does not repeat them:
 
-| transtator rule | OpenRewrite recipe | Module |
+| Code cleanup rule | OpenRewrite recipe | Module |
 |---|---|---|
-| `AssertTrueEquals` | `org.openrewrite.java.testing.cleanup.AssertTrueEqualsToAssertEquals` | `rewrite-testing-frameworks` |
-| `IsEmptyCollections` | `org.openrewrite.staticanalysis.IsEmptyCallOnCollections` | `rewrite-static-analysis` |
-| `StringCompare` | `org.openrewrite.staticanalysis.ReferentialEqualityToObjectEquals` | `rewrite-static-analysis` |
-| `StringEquals` | `org.openrewrite.staticanalysis.EqualsAvoidsNull` | `rewrite-static-analysis` |
-| `StringConstructorFix` | `tech.picnic.errorprone.refasterrules.StringRulesRecipes$StringIdentityRecipe` | `rewrite-third-party` |
-| `SecureRandom` | `org.openrewrite.java.security.SecureRandom` | `rewrite-java-security` (Moderne Proprietary License) |
-| `SpringTransactionalPublic` | `SpringProxiedMethodsMustNotBePrivateFinalOrStatic`, in this project | |
+| `assertTrue(a.equals(b))` instead of `assertEquals(a, b)` | `org.openrewrite.java.testing.cleanup.AssertTrueEqualsToAssertEquals` | `rewrite-testing-frameworks` |
+| `collection.size() == 0` instead of `collection.isEmpty()` | `org.openrewrite.staticanalysis.IsEmptyCallOnCollections` | `rewrite-static-analysis` |
+| Strings compared with `==` | `org.openrewrite.staticanalysis.ReferentialEqualityToObjectEquals` | `rewrite-static-analysis` |
+| `variable.equals("literal")`, which throws when the variable is null | `org.openrewrite.staticanalysis.EqualsAvoidsNull` | `rewrite-static-analysis` |
+| Redundant `new String(s)` | `tech.picnic.errorprone.refasterrules.StringRulesRecipes$StringIdentityRecipe` | `rewrite-third-party` |
+| `java.util.Random` used where `SecureRandom` is needed | `org.openrewrite.java.security.SecureRandom` | `rewrite-java-security` (Moderne Proprietary License) |
+| `@Transactional` on a method that is not `public` | `SpringProxiedMethodsMustNotBePrivateFinalOrStatic`, in this project | |
 
 ## Usage
 

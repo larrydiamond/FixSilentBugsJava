@@ -3,9 +3,6 @@ type: workflow
 title: Adding or changing a recipe
 description: Step-by-step workflow for adding a recipe that fixes a new ArchitectureUnitTests rule, or changing an existing one, covering the recipe class, composite YAML, tests, README and the calm.json decision.
 tags: [workflow, recipes, contributing, calm]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-22T00:02:10.492Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -15,19 +12,22 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:47:45.056Z
 ---
 
 # Adding or changing a recipe
 
 Use this when ArchitectureUnitTests gains a rule that reports a silent bug, when one of its existing rules changes, or
-when porting a rule from another fixer such as transtator.
+when adding a code cleanup rule.
 
 ## 1. Decide whether the rule should have a recipe, and where
 
 First check that OpenRewrite does not already have the recipe: search the `recipes.csv` catalog in the recipe modules the
 BOM pins (rewrite-static-analysis, rewrite-testing-frameworks, rewrite-logging-frameworks, rewrite-third-party). The
-README's "transtator rules that OpenRewrite already fixes" table records rules that were skipped for that reason.
+README's "Code cleanup rules that OpenRewrite already fixes" table records rules that were skipped for that reason.
 
 A recipe that fixes code which compiles and runs but silently does the wrong thing, with one safe mechanical fix, belongs
 in `FixSilentBugs`. A recipe that only tidies code, such as removing a duplicate stack trace or tightening field
@@ -39,8 +39,8 @@ as the static-method and non-bean cases do.
 
 Add a public `Recipe` subclass in `com.ldiamond.fixsilentbugs`, following the [common shape](../architecture/overview.md#common-recipe-shape):
 
-- `getDisplayName` with no trailing period, and `getDescription` explaining the bug, ending with "Fixes
-  ArchitectureUnitTests rule `RULE_KEY`." or "Reimplements the transtator rule `RuleName`."
+- `getDisplayName` with no trailing period, and `getDescription` explaining the bug, ending, for an
+  ArchitectureUnitTests rule, with "Fixes ArchitectureUnitTests rule `RULE_KEY`."
 - `getTags` returning the ArchitectureUnitTests rule key(s), or a topic such as `concurrency` or `logging` for other rules.
 - `getVisitor` gated by `Preconditions.check(new UsesType<>(...))` or `UsesMethod`, when the pattern involves a specific API.
 - If the decision for one file depends on other files (for example, whether any file assigns a public field), extend
@@ -85,7 +85,7 @@ new code with weak tests can pull the mutation score below the floor.
 
 Per `AGENTS.md`, adding or editing a single recipe inside an existing group doesn't change the architecture model. Update
 `calm.json` when you add or rename a recipe group or family (each family is a `service` node composed into
-`fix-silent-bugs-library` and connected from `composite-recipes`), add a rule source (as `transtator` was added), add an external system (a new runtime dependency or
+`fix-silent-bugs-library` and connected from `composite-recipes`), add an external system (a new runtime dependency or
 publication target), or change how the pieces connect. Then validate it:
 
 ```

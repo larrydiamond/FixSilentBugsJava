@@ -12,8 +12,6 @@ import org.openrewrite.java.tree.JavaType;
 import org.openrewrite.java.tree.TypeUtils;
 
 /**
- * Reimplements the first half of the transtator rule {@code PrivateFinalStaticToo}.
- * <p>
  * A {@code final} instance field initialized with a constant holds the same value in every instance, so each object carries
  * a copy it does not need. Making it {@code static} keeps one copy and makes it a compile-time constant. Every existing use,
  * including {@code this.FIELD} and {@code other.FIELD}, still compiles.
@@ -29,8 +27,7 @@ public class FinalFieldsWithConstantValuesShouldBeStatic extends Recipe {
     public String getDescription() {
         return "Adds `static` to `final` instance fields of a primitive or `String` type whose initializer is a constant expression, " +
                "such as `private final int MAX_RETRIES = 3;`, since every instance holds the same value. Fields with annotations, " +
-               "and fields of `Serializable` classes, whose serialized form would change, are left alone. " +
-               "Reimplements the transtator rule `PrivateFinalStaticToo`.";
+               "and fields of `Serializable` classes, whose serialized form would change, are left alone.";
     }
 
     @Override

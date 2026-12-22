@@ -1,11 +1,8 @@
 ---
 type: recipe-family
 title: Field modifier recipes
-description: FinalFieldsWithConstantValuesShouldBeStatic and the scanning recipe PublicStaticFieldsShouldBeFinal, which reimplement transtator's PrivateFinalStaticToo as two cleanups in the CodeCleanups composite; their constant and assignment analysis, exclusions, and the API compatibility caveat.
-tags: [recipes, fields, modifiers, transtator, cleanup, scanning-recipe]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-22T00:02:10.492Z
+description: FinalFieldsWithConstantValuesShouldBeStatic and the scanning recipe PublicStaticFieldsShouldBeFinal, two code cleanup recipes in the CodeCleanups composite; their constant and assignment analysis, exclusions, and the API compatibility caveat.
+tags: [recipes, fields, modifiers, code-cleanup, cleanup, scanning-recipe]
 sources:
   - id: openwiki-source-e580a67123f0cbe4fa6dfbdd
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/FinalFieldsWithConstantValuesShouldBeStatic.java
@@ -13,18 +10,21 @@ sources:
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/PublicStaticFieldsShouldBeFinal.java
   - id: openwiki-source-70f49c2a21d606ac4b6badd5
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/FieldModifiersTest.java
-generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:47:45.056Z
 ---
 
 # Field modifier recipes
 
-transtator's `PrivateFinalStaticToo` did two unrelated things: add `static` to `private`/`public final` instance fields, and add
-`final` to `public static` fields. Here they are two recipes, both in the `CodeCleanups` composite and not in `FixSilentBugs`,
+Two related code cleanup rules tighten field modifiers: add `static` to `final` instance fields that hold a constant, and add
+`final` to `public static` fields. They are two separate recipes, both in the `CodeCleanups` composite and not in `FixSilentBugs`,
 because neither fixes code that silently misbehaves. Both add their modifier with `FieldModifiers.add`, so it lands in
 conventional order.
 
-transtator applied both changes to every matching field. That breaks compilation whenever the field is set in a constructor
-or reassigned elsewhere, so both recipes here only act when the change is provably safe.
+Applying either change to every matching field would break compilation whenever the field is set in a constructor or
+reassigned elsewhere, so both recipes only act when the change is provably safe.
 
 ## FinalFieldsWithConstantValuesShouldBeStatic
 
@@ -68,7 +68,7 @@ field. That is a source and binary incompatible change for them, which the recip
 
 `FieldModifiersTest` covers both recipes:
 
-- **Positive cases:** the transtator example, several variables in one declaration, and the supported operators.
+- **Positive cases:** a basic constant field, several variables in one declaration, and the supported operators.
 - **Cases left alone:** fields set in the constructor, non-literal initializers, a `null` initializer, a mixed declaration,
   annotated fields, already-static fields, `Serializable` classes and interfaces.
 - **Scanning recipe:** a second source file assigns one field, and that field is left non-final. Increment and compound

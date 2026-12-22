@@ -22,8 +22,6 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Reimplements the transtator rule {@code ExcessPrintStackTrace}.
- * <p>
  * Once an exception has been handed to a logger, a following {@code e.printStackTrace()} writes the same stack trace a second
  * time, to standard error, outside the logging configuration: unformatted, without timestamps or request context, and often
  * into a container log nobody reads. OpenRewrite's {@code PrintStackTraceToLogError} turns {@code printStackTrace()} into a
@@ -48,8 +46,7 @@ public class RemovePrintStackTraceOfLoggedException extends Recipe {
     @Override
     public String getDescription() {
         return "Removes `e.printStackTrace()` when the same block passes `e` to an SLF4J, Log4j 2, Commons Logging, " +
-               "`java.util.logging` or `System.Logger` call, which already records the stack trace. " +
-               "Reimplements the transtator rule `ExcessPrintStackTrace`.";
+               "`java.util.logging` or `System.Logger` call, which already records the stack trace.";
     }
 
     @Override

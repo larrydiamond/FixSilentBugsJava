@@ -17,8 +17,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Reimplements the transtator rule {@code DoubleCheckedLockingFix}.
- * <p>
  * Double-checked locking reads the field once outside the lock. Without {@code volatile}, the Java memory model lets another
  * thread see the field set before the object it points to is fully constructed, so that thread uses a half-built object.
  * Declaring the field {@code volatile} makes the idiom correct, keeps its lock-free fast path and leaves the locking as written.
@@ -34,7 +32,7 @@ public class DoubleCheckedLockingFieldsMustBeVolatile extends Recipe {
     public String getDescription() {
         return "Double-checked locking (`if (field == null) { synchronized (lock) { if (field == null) { field = ...; } } }`) " +
                "is broken unless the field is `volatile`: another thread can see the field set before the object is fully constructed. " +
-               "Adds `volatile` to fields of the same class initialized this way. Reimplements the transtator rule `DoubleCheckedLockingFix`.";
+               "Adds `volatile` to fields of the same class initialized this way.";
     }
 
     @Override

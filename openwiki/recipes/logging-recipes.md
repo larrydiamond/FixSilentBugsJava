@@ -2,10 +2,7 @@
 type: recipe-family
 title: Logging recipes
 description: CatchBlockErrorLogsMustIncludeException, a silent bug fix in FixSilentBugs, and RemovePrintStackTraceOfLoggedException, a cleanup in CodeCleanups; which logging APIs they recognise, where they stop, and how they relate to OpenRewrite's CompleteExceptionLogging and PrintStackTraceToLogError.
-tags: [recipes, logging, slf4j, log4j, transtator, exceptions]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-22T00:02:10.492Z
+tags: [recipes, logging, slf4j, log4j, code-cleanup, exceptions]
 sources:
   - id: openwiki-source-50431486230e3a31e1ebc434
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CatchBlockErrorLogsMustIncludeException.java
@@ -15,12 +12,15 @@ sources:
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
   - id: openwiki-source-79dc077c7ac0837167fc2b37
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/LoggingTest.java
-generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:47:45.056Z
 ---
 
 # Logging recipes
 
-These recipes reimplement the transtator rules `ExceptionLogging` and `ExcessPrintStackTrace`. They belong to different
+These recipes implement two of the code cleanup rules. They belong to different
 composites: losing the exception is a silent bug, so `CatchBlockErrorLogsMustIncludeException` runs in `FixSilentBugs`; a
 duplicate stack trace is only noise, so `RemovePrintStackTraceOfLoggedException` runs in `CodeCleanups`.
 
@@ -77,7 +77,7 @@ unlogged `printStackTrace()` calls for `PrintStackTraceToLogError` to convert.
 
 `LoggingTest` puts `slf4j-api` and `log4j-api` on the parser classpath. Its tests cover:
 
-- **SLF4J:** the transtator example, the `getMessage()` and placeholder cases, and a log call nested inside an `if`.
+- **SLF4J:** a plain message with no exception, the `getMessage()` and placeholder cases, and a log call nested inside an `if`.
 - **Log4j 2:** a multi-catch.
 - **Error logs left alone:** a log outside the catch block, an existing `Throwable` argument, a wrapped cause, `warn`, a
   lambda, an anonymous class and `finally`.

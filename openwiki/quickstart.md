@@ -3,9 +3,6 @@ type: quickstart
 title: Quickstart
 description: Orientation for the FixSilentBugsJava OpenRewrite recipe library, covering what it fixes, how to build, run and package it, and which wiki page to read for each kind of task.
 tags: [quickstart, overview, openrewrite, navigation]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-22T00:02:10.492Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -13,14 +10,17 @@ sources:
     resource: repo://build.gradle.kts
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
+generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T01:47:45.056Z
 ---
 
 # Quickstart
 
 FixSilentBugsJava (`com.ldiamond:fixsilentbugsjava`) is a library of OpenRewrite recipes. They automatically fix the silent
-bugs reported by [ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), and the
-[transtator](https://github.com/larrydiamond/transtator) rules that OpenRewrite did not already have. A silent bug is in code
+bugs reported by [ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), and the code
+cleanup rules that OpenRewrite did not already have. A silent bug is in code
 that compiles and runs but quietly does the wrong thing:
 
 - JUnit 5 tests that never run;
@@ -29,7 +29,7 @@ that compiles and runs but quietly does the wrong thing:
 - objects shared unsafely between threads (double-checked locking, static `SimpleDateFormat`);
 - error logs in a catch block that lose the exception.
 
-A separate group of cleanups, from transtator, removes duplicate `printStackTrace()` calls and tightens field modifiers.
+A separate group of code cleanups removes duplicate `printStackTrace()` calls and tightens field modifiers.
 
 ## Build and run
 

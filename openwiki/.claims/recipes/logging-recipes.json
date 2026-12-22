@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:87268001c8551a1445509b11db46f1b42c6c3c38fee00ab3c6549f42c312cd4f",
+  "pageVersion": "sha256:c1d1aebb33f04340bd964cc92ccc14db87e9af102ca6249f97674690ececc0cd",
   "claims": [
     {
       "id": "claim_f59086d2e5524440ac2e380bc17ce48b",
       "statement": "CatchBlockErrorLogsMustIncludeException appends the caught exception as the last argument of SLF4J or Log4j 2 Logger.error calls that pass no Throwable argument.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/CatchBlockErrorLogsMustIncludeException.java#L32-L85",
-          "version": "repo-lines-v1:sha256:c6114801fcf28000fe8f261ba92ad6dc9524f899f57a9ee259cb07416bcd08fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMTQ4M2ExYzY3MjZlOGU3MTI2YjlkZjAwYTlmMWMzNDFhYTA4YzZmOWM1MWJlZDgzYTBlZjU5ZTQ3MTA5NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZDA3NTdkZmVjNGEwYzk5MTJkNWZiMWU5NDA1OWQ0NTljOGFjODAyOTIzMzIxOTUwODgyNmE3MWNhMDQyYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZTA5MmNmMjEzYWU0OTc0ODY2NTk3NmRhN2MwYmUyYzUzOWM3N2IzY2U5ZDMwZDFiZTVhYzQyYzZmOWMyZDQifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/CatchBlockErrorLogsMustIncludeException.java#L30-L83",
+          "version": "repo-lines-v1:sha256:890ea84abb198018cb969b0896c3905f65f56419c4c2343f002f58221dbedef9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMTQ4M2ExYzY3MjZlOGU3MTI2YjlkZjAwYTlmMWMzNDFhYTA4YzZmOWM1MWJlZDgzYTBlZjU5ZTQ3MTA5NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZDA3NTdkZmVjNGEwYzk5MTJkNWZiMWU5NDA1OWQ0NTljOGFjODAyOTIzMzIxOTUwODgyNmE3MWNhMDQyYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZTA5MmNmMjEzYWU0OTc0ODY2NTk3NmRhN2MwYmUyYzUzOWM3N2IzY2U5ZDMwZDFiZTVhYzQyYzZmOWMyZDQifQ"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "statement": "The error call must be directly within a catch block: the search for the enclosing catch stops at a lambda, class declaration, method declaration or anonymous class.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/CatchBlockErrorLogsMustIncludeException.java#L87-L104",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/CatchBlockErrorLogsMustIncludeException.java#L85-L102",
           "version": "repo-lines-v1:sha256:275d6bb03c05c9ef2cec79167363c17bc9b3ddde0c952be942231e6ec7ebc43d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMWU5NmNkMjQ0NWU3NjRjOTg3YmVjOGQ2MDM1OTZjMTNlNjY1YTMzMDU1MTA2MzFhMWFkZjI4OWU2OTJkZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
@@ -31,8 +31,8 @@
       "statement": "RemovePrintStackTraceOfLoggedException removes name.printStackTrace() statements from a block that also passes the same Throwable variable as the last argument to an SLF4J, Log4j 2, Commons Logging, java.util.logging or System.Logger call.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RemovePrintStackTraceOfLoggedException.java#L32-L115",
-          "version": "repo-lines-v1:sha256:45f9b946c96c7d6f23cdec3f2a6967df41e82f9d4b579088e2ab97ea80461654:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMzVmZjA5OTRlMzA1OGFhY2I5MGY5Nzg3MzI1MzBlYTg0YjYwNTZiOTBmNGY2ZWYzMThlODQ4MDc5YjYyNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZjQxMDQ3ZGFiYjM2YTZlODk5Yzc2ZWUyYzVjZmYzMzVmNDgxMDMyYTI0MWIzYjBlOTM5YTBjMjE4NTFiMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RemovePrintStackTraceOfLoggedException.java#L30-L113",
+          "version": "repo-lines-v1:sha256:a44ad8c0ef8d5e39de67666d9dd44110d293e9002b665c0e886d17c81162d4e2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMzVmZjA5OTRlMzA1OGFhY2I5MGY5Nzg3MzI1MzBlYTg0YjYwNTZiOTBmNGY2ZWYzMThlODQ4MDc5YjYyNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZjQxMDQ3ZGFiYjM2YTZlODk5Yzc2ZWUyYzVjZmYzMzVmNDgxMDMyYTI0MWIzYjBlOTM5YTBjMjE4NTFiMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -45,14 +45,14 @@
           "version": "repo-lines-v1:sha256:4ea2722e6904c0d8f1969464de5e9062102046aca130d1282e2ae718be70434f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYwZGY4OWQxYjgyNGRmMzAxN2VlOWQzOTYyMjI2ODk3NTRmNTdkZDEwODNhZmIzZTY3MjlhNGQxYTI5MDIzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY1MWM0NzJiM2RiYjgwZWVlZDBmZmZlY2Q0MmZlOTM1MGJjODUwNjczZTA4MGM3YzMwZWE0Njk1ZDUxZTY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjZGJjM2QwNzNmNzdmMzIxOTkwZDUwYzNjYTg0MDYzM2VkNjRjMTNiZTNlYjk5NTBhMjY3ZDA2MDNlYzc0MSJ9"
         },
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L64-L77",
-          "version": "repo-lines-v1:sha256:06fd6e46b79f4beaed9ad69954ba30ca62546c6a04c1cdf11ad76d199229fcc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmY2MzNDRmYTk0ZDdlMTA5MjFjMDZhNDhiZWU4ZDg3ZWMzZmMzYjA2NDAyNWQ0YmJmNDU5YjYxMWZmY2M1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjM0NThjMjM3ZDAwNWU0N2NmMzU5MWU2NDlkMmJkOWI1Yzk1YTQ1YzQ0YmZlYjMwOWM1OTA5Mjg3MDU3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L63-L75",
+          "version": "repo-lines-v1:sha256:9b8117289709300e7ed31f215f2a39f229b4ace63c9fa9192fa7ef77ad8f5de5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmY2MzNDRmYTk0ZDdlMTA5MjFjMDZhNDhiZWU4ZDg3ZWMzZmMzYjA2NDAyNWQ0YmJmNDU5YjYxMWZmY2M1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjM0NThjMjM3ZDAwNWU0N2NmMzU5MWU2NDlkMmJkOWI1Yzk1YTQ1YzQ0YmZlYjMwOWM1OTA5Mjg3MDU3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T00:02:10.492Z"
+    "at": "2026-12-22T01:47:45.056Z"
   }
 }

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:08aca4098daef03cc242cf46b407a30bc0069151a34a2998e13126dead955094",
+  "pageVersion": "sha256:414721111f4460391020653b3f1c14d203603e2b8e76ac7cc93e3d6ddfeef795",
   "claims": [
     {
       "id": "claim_d2ba022405794e9ab4dbb8f9d1944424",
       "statement": "FinalFieldsWithConstantValuesShouldBeStatic adds static to a non-static final field of primitive or String type, without annotations, whose every variable is initialized with a literal-only constant expression.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FinalFieldsWithConstantValuesShouldBeStatic.java#L37-L86",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FinalFieldsWithConstantValuesShouldBeStatic.java#L34-L83",
           "version": "repo-lines-v1:sha256:8eb01c14735afb41e78c1c7bf4570583dd6041378eda62a24af6a199161322e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjZDEyNWM2ZDQyN2UxNjMwNjAzNDM4N2M2ZTMyOTNmZmNhZmMxMmI1ZDU1ODdlYWE1MTQ1NzE1NjBmMTllYWYifQ"
         }
       ]
@@ -17,7 +17,7 @@
       "statement": "FinalFieldsWithConstantValuesShouldBeStatic only applies to fields declared directly in a class or enum body whose class is not Serializable.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FinalFieldsWithConstantValuesShouldBeStatic.java#L88-L100",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FinalFieldsWithConstantValuesShouldBeStatic.java#L85-L97",
           "version": "repo-lines-v1:sha256:76aaa4101190d9ca52163cb5d1460a7bd7e61a394b46b09669e129539b3061e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMWU5NmNkMjQ0NWU3NjRjOTg3YmVjOGQ2MDM1OTZjMTNlNjY1YTMzMDU1MTA2MzFhMWFkZjI4OWU2OTJkZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
@@ -27,7 +27,7 @@
       "statement": "PublicStaticFieldsShouldBeFinal first scans every source file and records fields that are targets of assignments, compound assignments or increment/decrement operators.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/PublicStaticFieldsShouldBeFinal.java#L40-L73",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/PublicStaticFieldsShouldBeFinal.java#L38-L71",
           "version": "repo-lines-v1:sha256:1912d5680bec3c8e2daf035e99d9d3dfb846d476125fcc5f5cf7b230d0f50a98:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWM2MDU5YjBiY2UxODIyMjMxMjhiMTMzMjU5MjA5MmVjZDIxZDg2NWU5NTUwM2JiYzhlOGI0MmZiOTU2YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YTQyNDZmZDljYTMyOGMzN2FlMTJkMDk2N2JhODA4NzkyNDliNTRhZTE2YWRlMDFjY2RhYzU0Y2M2MzAwYjMifQ"
         }
       ]
@@ -37,7 +37,7 @@
       "statement": "PublicStaticFieldsShouldBeFinal adds final only to public static, non-final, non-volatile, unannotated class or enum fields whose every variable has an initializer and was never recorded as assigned.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/PublicStaticFieldsShouldBeFinal.java#L75-L110",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/PublicStaticFieldsShouldBeFinal.java#L73-L108",
           "version": "repo-lines-v1:sha256:72b90a1ace82e0969bafcfbdee850af827f5a48e6de45768cb3748952ad75c4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MDg4M2RjYzQ1NWNiNGUwODk3NDkxNzMwZmVhYmQzOWM3MTRhYTRmYTUzZTc4MzA1YThkN2ViMWQyZjYxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -55,6 +55,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T00:02:10.492Z"
+    "at": "2026-12-22T01:47:45.056Z"
   }
 }
