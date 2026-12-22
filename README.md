@@ -458,3 +458,19 @@ Requires Java 17 or newer. Gradle downloads a JDK 17 toolchain if none is instal
 ```
 ./gradlew build
 ```
+
+## Contributing
+
+We welcome contributions from the community to enhance the functionality and usability of this library. If you have any suggestions, bug reports, or feature requests, please open an issue or submit a pull request on GitHub.
+
+## License
+
+This library is licensed under the Apache 2.0 License. See the [LICENSE](LICENSE) file for details.
+
+We have done this intentionally to ease use of this project
+
+## Contact
+
+For any inquiries or support, feel free to contact us at ldiamond AT ldiamond DOT com.   
+
+This project is not owned by Moderne (the owner of OpenRewrite) nor do we own Moderne.   They don't yet know we exist.   No ownership relationship or management relationship exists.
