@@ -21,6 +21,45 @@ A silent bug compiles, runs and passes code review, but quietly does the wrong t
 `@Transactional` that never opens a transaction, an `Optional` that is secretly null. ArchitectureUnitTests finds them;
 these recipes fix them.
 
+## Usage
+
+The library is published to Maven Central as `com.ldiamond:fixsilentbugsjava`.
+
+### Gradle
+
+```kotlin
+plugins {
+    id("org.openrewrite.rewrite") version "latest.release"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    rewrite("com.ldiamond:fixsilentbugsjava:1.0.0")
+}
+
+rewrite {
+    activeRecipe("com.ldiamond.fixsilentbugs.FixSilentBugs")
+}
+```
+
+Then run `./gradlew rewriteDryRun` to preview the changes, or `./gradlew rewriteRun` to apply them.
+
+### Maven
+
+```
+mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
+  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:1.0.0 \
+  -Drewrite.activeRecipes=com.ldiamond.fixsilentbugs.FixSilentBugs
+```
+
+Use `dryRun` instead of `run` to preview.
+
+To try changes that are not released yet, run `./gradlew publishToMavenLocal` in this repository and add `mavenLocal()` to
+your build's repositories.
+
 ## Recipes
 
 Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group or a single recipe.
@@ -403,45 +442,6 @@ These code cleanup rules already have an OpenRewrite recipe, so this project doe
 | Redundant `new String(s)` | `tech.picnic.errorprone.refasterrules.StringRulesRecipes$StringIdentityRecipe` | `rewrite-third-party` |
 | `java.util.Random` used where `SecureRandom` is needed | `org.openrewrite.java.security.SecureRandom` | `rewrite-java-security` (Moderne Proprietary License) |
 | `@Transactional` on a method that is not `public` | `SpringProxiedMethodsMustNotBePrivateFinalOrStatic`, in this project | |
-
-## Usage
-
-The library is published to Maven Central as `com.ldiamond:fixsilentbugsjava`.
-
-### Gradle
-
-```kotlin
-plugins {
-    id("org.openrewrite.rewrite") version "latest.release"
-}
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    rewrite("com.ldiamond:fixsilentbugsjava:1.0.0")
-}
-
-rewrite {
-    activeRecipe("com.ldiamond.fixsilentbugs.FixSilentBugs")
-}
-```
-
-Then run `./gradlew rewriteDryRun` to preview the changes, or `./gradlew rewriteRun` to apply them.
-
-### Maven
-
-```
-mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
-  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:1.0.0 \
-  -Drewrite.activeRecipes=com.ldiamond.fixsilentbugs.FixSilentBugs
-```
-
-Use `dryRun` instead of `run` to preview.
-
-To try changes that are not released yet, run `./gradlew publishToMavenLocal` in this repository and add `mavenLocal()` to
-your build's repositories.
 
 ## Rules that are not fixed automatically
 
