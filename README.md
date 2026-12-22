@@ -467,7 +467,7 @@ We welcome contributions from the community to enhance the functionality and usa
 
 This library is licensed under the Apache 2.0 License. See the [LICENSE](LICENSE) file for details.
 
-We have done this intentionally to ease use of this project
+We have done this intentionally to ease use of this project.
 
 ## Contact
 
