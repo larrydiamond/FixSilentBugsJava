@@ -406,11 +406,7 @@ These code cleanup rules already have an OpenRewrite recipe, so this project doe
 
 ## Usage
 
-The library is not published yet. Install it into your local Maven repository first:
-
-```
-./gradlew publishToMavenLocal
-```
+The library is published to Maven Central as `com.ldiamond:fixsilentbugsjava`.
 
 ### Gradle
 
@@ -420,7 +416,6 @@ plugins {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
 }
 
@@ -444,6 +439,9 @@ mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
 ```
 
 Use `dryRun` instead of `run` to preview.
+
+To try changes that are not released yet, run `./gradlew publishToMavenLocal` in this repository and add `mavenLocal()` to
+your build's repositories.
 
 ## Rules that are not fixed automatically
 

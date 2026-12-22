@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6728417d61b55a945d2830238620adb20457e32bf4c9b17be2c4d1108d86a4d6",
+  "pageVersion": "sha256:fd512a433e6fde889430efaec0954598f82423723adb3843cd0091ba8353fb60",
   "claims": [
     {
       "id": "claim_168bb980e43749bc9f4df51b99c00787",
@@ -105,10 +105,20 @@
           "version": "repo-lines-v1:sha256:2ef846bb9c832b9df971c166f69e6849d62dfa6479947ca4605c17e42068476b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ0ODY5ZTlhYzE3NzZiOGU1MGFhNTFhN2EzN2M5YTYzMmJmYTkwZWIzNDQxODEzZWNkOGIzYTQ5MmRjNDUxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkxMTZkYTM4YjkxMmNhN2RlZDI3M2M1ZTBhODhjZjdlMDQwZDU5NGE5YzBhZjMxZWJkNzkyMmNhMTNlZmQ4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRiMWNjYTE2MTJiMWIyZGM1MGNhY2QyMDZkZmJlZTZiZWE4NDlmZjkxOGE2OGE4N2NiYjQ0YzIxMWI3NGViZiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_02a38249d946463581211c77e538e82e",
+      "statement": "The library is published on Maven Central as com.ldiamond:fixsilentbugsjava; publishToMavenLocal is only for trying unreleased changes in a consumer build that adds mavenLocal().",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L407-L444",
+          "version": "repo-lines-v1:sha256:1f3b093eb627c0944fa6e20ed11e1e82d124e34b885a62264466ef0f2fa45425:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMmJmODIwNzg0MzY0NmQ4MDFjZWFhMjI4YmVlNzNiYjdiNmVhYWIyNWFkMzkyMjM3MDI0ZTYzYTIwNmJjYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTYxZDIxMjJiZjVkODRmMjZiMDVkYmY4MjNmMGJkMjdhYmEzNmIxZTQ1NTUzMWM3Y2NiMjViOGMxNWM4Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiZTVlYTYxYzY4NTU2NTU2YjQzMzc1MDNiNGNmMWMzYTllMzgyMmJiZjNlM2UyMGNjMzk1NjYxZjExOWQ5ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNTE1YWMxNTZjMWVmZTIyZjAxZGI3ZDljZjMxMjg3MDJlZmZlNjJkOTc3NjJjN2RjNDQyMmZiZDhlMTUwYjkifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T00:02:10.492Z"
+    "at": "2026-12-22T23:08:43.125Z"
   }
 }

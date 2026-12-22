@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a55f64301125b115a8d7584228f4007400dea8fcda17a8172be54abc8931bece",
+  "pageVersion": "sha256:b855673fb1109f80de8201eaea5f64e85b55c4cee0626b0655012d5c121a5da0",
   "claims": [
     {
       "id": "claim_3bc328b5a94d4ac89dfd127624820da8",
@@ -118,13 +118,13 @@
       "evidence": [
         {
           "resource": "repo://calm.json",
-          "version": "repo-file-v1:sha256:f21afe90391bedbf007380c14095472e5889d74a511d63c11ed3eabdf677de33"
+          "version": "repo-file-v1:sha256:d6352b0a322f3560bdea896f21d668a55e564cdc0a4cf38dca2c51dce85dacf1"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T01:47:45.056Z"
+    "at": "2026-12-22T23:08:43.125Z"
   }
 }

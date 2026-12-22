@@ -3,17 +3,19 @@ type: operations
 title: Build, CI and quality analysis
 description: How the Gradle build compiles, tests, gates and publishes the recipe library, and how the GitHub Actions workflow runs it and reports to SonarQube Cloud.
 tags: [build, gradle, ci, github-actions, sonarqube, publishing]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-22T00:02:10.492Z
 sources:
   - id: openwiki-source-7a80b79a6fb3618cbfab08a2
     resource: repo://.github/workflows/build.yml
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
   - id: openwiki-source-e620d7484b72a53c7fa812cd
     resource: repo://settings.gradle.kts
-generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
+generated: { by: "claude-code", at: "2026-12-22T23:08:43.125Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-22T23:08:43.125Z
 ---
 
 # Build, CI and quality analysis
@@ -51,8 +53,9 @@ See [Recipe tests and mutation testing](../testing/recipe-tests.md).
 `maven-publish` defines one publication, `mavenJava`, with sources and javadoc jars. Its POM carries everything Maven Central
 requires: name, description, URL, the Apache 2.0 licence, developer and SCM details.
 
-The library is not on Maven Central yet. Consumers install it with `./gradlew publishToMavenLocal`. For the first upload the
-build prepares a Central Portal bundle rather than publishing directly:
+The library is published on Maven Central as `com.ldiamond:fixsilentbugsjava`, and consumers resolve it from there.
+`./gradlew publishToMavenLocal` installs a build into `~/.m2` for trying unreleased changes in a consumer build that adds
+`mavenLocal()`. For a release the build prepares a Central Portal bundle rather than publishing directly:
 
 1. The only remote repository, `centralStaging`, is a directory, `build/central-staging`, which is deleted before each
    publish so an old version never ends up in the bundle.

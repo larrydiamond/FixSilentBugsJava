@@ -10,10 +10,10 @@ sources:
     resource: repo://build.gradle.kts
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+generated: { by: "claude-code", at: "2026-12-22T23:08:43.125Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-22T01:47:45.056Z
+    at: 2026-12-22T23:08:43.125Z
 ---
 
 # Quickstart
@@ -37,7 +37,7 @@ A separate group of code cleanups removes duplicate `printStackTrace()` calls an
 ./gradlew build                 # compile, recipe tests, JaCoCo, PIT mutation testing (~2 minutes)
 ./gradlew test                  # recipe tests only
 ./gradlew pitest                # mutation testing only, report in build/reports/pitest/
-./gradlew publishToMavenLocal   # install for use by another project (not on Maven Central yet)
+./gradlew publishToMavenLocal   # install an unreleased build for another project (releases are on Maven Central)
 ./gradlew centralBundle         # signed Maven Central Portal upload zip; needs a local GPG key
 ```
 

@@ -89,13 +89,13 @@
       "unique-id": "local-maven-repository",
       "node-type": "data-asset",
       "name": "Local Maven repository",
-      "description": "The ~/.m2 repository on the consumer's machine. The library is not on Maven Central yet, so it is installed here with publishToMavenLocal and resolved from here by the consumer's build."
+      "description": "The ~/.m2 repository on a developer's machine. publishToMavenLocal installs the library here so unreleased changes can be tried in a consumer build that adds mavenLocal()."
     },
     {
       "unique-id": "maven-central",
       "node-type": "system",
       "name": "Maven Central",
-      "description": "Public Maven repository that the library's build, CI and the consumer's build resolve OpenRewrite and other dependencies from, and that the library is prepared to be published to through the Sonatype Central Portal under the verified com.ldiamond namespace."
+      "description": "Public Maven repository that the library's build, CI and the consumer's build resolve OpenRewrite and other dependencies from, and where the library is published as com.ldiamond:fixsilentbugsjava through the Sonatype Central Portal, under the verified com.ldiamond namespace."
     },
     {
       "unique-id": "github-actions-ci",
@@ -227,15 +227,16 @@
           "destination": { "node": "maven-central" }
         }
       },
-      "description": "The centralBundle Gradle task signs the jar, sources, javadoc and POM with the maintainer's GPG key and zips them in Maven repository layout; the maintainer uploads the zip to the Central Portal by hand. Central requires every file to be signed, so the build has no remote repository or credentials of its own."
+      "description": "The centralBundle Gradle task signs the jar, sources, javadoc and POM with the maintainer's GPG key and zips them in Maven repository layout; the maintainer uploads the zip to the Central Portal by hand, which publishes it to Maven Central. Central requires every file to be signed, so the build has no remote repository or credentials of its own."
     },
     {
       "unique-id": "plugin-resolves-library",
-      "description": "The build plugin resolves the library from the local Maven repository as a recipe artifact.",
+      "description": "The build plugin resolves the library from Maven Central as a recipe artifact.",
+      "protocol": "HTTPS",
       "relationship-type": {
         "connects": {
           "source": { "node": "openrewrite-build-plugin" },
-          "destination": { "node": "local-maven-repository" }
+          "destination": { "node": "maven-central" }
         }
       }
     },
