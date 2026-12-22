@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f9584d7a8fef32d51fb02aa1b559715f0be02258ae0b58683bf1af9cb6b7b515",
+  "pageVersion": "sha256:eaf35cb45261d3a3d5ed38b5c993461aaf11846f9873ad42c056e85d97363fe9",
   "claims": [
     {
       "id": "claim_8c4c1f6f3f67477c9239a732d274d8ef",
@@ -65,10 +65,50 @@
           "version": "repo-lines-v1:sha256:4e891c245fbe6de1f25de8f5ca4daf2623eda1e0eba2c9f74f3d0ad0d9b4083e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMjI4YTg5MmJiOWZiMjFhNDE2MWQzODYwMGIyY2FhOGI1MDdlMWZmYjU3NGFhNzEwZDJjNjE1MjNhNzg3YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1ZGE0MTc0ZDM3Zjc5MThlMWQ1YWVjZjY5NzJmNzA2YzUwMmVhNzdkMDUzZjBmMjc0NWEyNGYzYTA0YTkxNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyN2JiOWY0MDc1NWZkMTllZmE2OGI5NWNmM2E1MGRkMzQzNzNiNWIxYmRmNzFkODQ1ZjZhM2YxZjAwMjRkODgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_48346c177be0479b86009d0fcabded6a",
+      "statement": "FieldModifiers.add inserts a field modifier at its conventional JLS position and gives it the old leading whitespace when it becomes the first element.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FieldModifiers.java#L22-L61",
+          "version": "repo-lines-v1:sha256:877d7ed5edd0a55eaf2a63fb706474174e92da37541b9666e4b19498cd7d308f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ZGEzMTA1NWU2OWVhOGZkNWNmODg2MDhhYTRlMzc2ZmQxMWE5NGYwZTIyNTc2NTE3NmI5NzkxMGUyNTBlNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNmNlNmZiMzkxNjNlZTllNzRmMTFiNmQ5MWIxNzJiNTdlY2Y0ZDk2NTI0NDlmODk2ZDA3ODgyYzUwN2FmZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f28aebc42cb442a2bf9500602f8925c0",
+      "statement": "FieldModifiers.fieldOf returns the attributed field for an identifier or field access, and null when the variable's owner is not a class, such as a local variable.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FieldModifiers.java#L79-L93",
+          "version": "repo-lines-v1:sha256:8e6331ae8fb971cfb833005990c9e1845130ce3e56324e06ae6a681a2109a2ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMWU5NmNkMjQ0NWU3NjRjOTg3YmVjOGQ2MDM1OTZjMTNlNjY1YTMzMDU1MTA2MzFhMWFkZjI4OWU2OTJkZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlZTk4YjAxNTM2NjQwOTI4MGU3YzdmNTVhMmNiYmFiMTFkZjViZDI5OWUyNjhiMTBiNjNlYjg3N2NjZjMzNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a706af0d16244d37b7d3dd5f36b8ae94",
+      "statement": "FieldModifiers.key identifies a field across files as its owner's fully qualified name followed by # and the field name.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FieldModifiers.java#L95-L104",
+          "version": "repo-lines-v1:sha256:14a368a3190f7d1fafa6cd9549fdf4ce346db82d2c4de247179ac530bbfba377:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NjY3MDlmMjgwYjJkZGEzMzk3NDQwOGMzODNiZjMwOGIyZTcxOGM3YTc2YmVjY2Y4MjhjNjUxYjZlNWYxZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1YzRiNDc5ZWI4YWQ5YzM4MTVkZTNmMjAwOGZmZWFhZDdhMGJhMDkwOTg1NThmZWU4NzRlMWQ0MWUxZjM5NTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b7c73ce3caa47279d70aee97fbc372d",
+      "statement": "FieldModifiers.hasAnnotations is true when the declaration or any of its modifiers carries an annotation.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FieldModifiers.java#L64-L77",
+          "version": "repo-lines-v1:sha256:548a438f64f442c7261cf639b230d9ee8038caf8cdab39c0f6a7903c85ba62c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYmY0MzU5MDljYWI1NjA2YTcwMjAzY2VhNGVkZTFiM2UyNzdhZjI3NWVjOTc1OGRjZWU5ZDY4ZTExZDI5MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MDA4YjllMWY2Y2Y0OTI0ZjdjMDBjNWUwNTEzZDY5Yzg3NzBhOTRlYmEwN2E4OTFlYzU1OGJhM2Q5NzUwYzcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-20T20:21:57.629Z"
+    "at": "2026-12-22T00:02:10.492Z"
   }
 }

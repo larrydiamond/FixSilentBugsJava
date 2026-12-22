@@ -5,7 +5,7 @@
       "unique-id": "maintainer",
       "node-type": "actor",
       "name": "Library maintainer",
-      "description": "Adds and refines recipes, keeps them in step with the ArchitectureUnitTests rules they fix, and builds and publishes the library."
+      "description": "Adds and refines recipes, keeps them in step with the ArchitectureUnitTests and transtator rules they fix, and builds and publishes the library."
     },
     {
       "unique-id": "developer",
@@ -17,7 +17,7 @@
       "unique-id": "consumer-codebase",
       "node-type": "system",
       "name": "Consumer codebase",
-      "description": "A Java project with silent bugs: JUnit 5 tests that never run, Spring proxy annotations that are ignored, or Optional-returning methods that return null. Built with Gradle or Maven."
+      "description": "A Java project with silent bugs: JUnit 5 tests that never run, Spring proxy annotations that are ignored, Optional-returning methods that return null, objects shared unsafely between threads, or error logs that lose the exception. Built with Gradle or Maven."
     },
     {
       "unique-id": "openrewrite-build-plugin",
@@ -29,13 +29,13 @@
       "unique-id": "fix-silent-bugs-library",
       "node-type": "system",
       "name": "Fix Silent Bugs recipe library",
-      "description": "Java library (com.ldiamond:fixsilentbugsjava) of OpenRewrite recipes that automatically fix the silent bugs reported by ArchitectureUnitTests. Compiled to Java 17 bytecode so it runs on Java 17 and later."
+      "description": "Java library (com.ldiamond:fixsilentbugsjava) of OpenRewrite recipes that automatically fix the silent bugs reported by ArchitectureUnitTests, and the transtator rules that OpenRewrite does not already have. Compiled to Java 17 bytecode so it runs on Java 17 and later."
     },
     {
       "unique-id": "composite-recipes",
       "node-type": "service",
       "name": "Composite recipes",
-      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs everything, FixSilentJUnit5Bugs and FixSilentSpringProxyBugs run one group. They are the names consumers activate."
+      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs every bug fix, FixSilentJUnit5Bugs, FixSilentSpringProxyBugs and FixSilentConcurrencyBugs run one group, and CodeCleanups runs the cleanups that are not bug fixes. They are the names consumers activate."
     },
     {
       "unique-id": "junit5-recipes",
@@ -56,6 +56,24 @@
       "description": "OptionalMethodsShouldNotReturnNull replaces return null with Optional.empty() in methods that return Optional and removes the @Nullable that advertised it."
     },
     {
+      "unique-id": "concurrency-recipes",
+      "node-type": "service",
+      "name": "Concurrency recipes",
+      "description": "DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal fix code that is correct on one thread but returns wrong results under concurrent load: double-checked locking without volatile, and static Format and Calendar objects shared between threads."
+    },
+    {
+      "unique-id": "logging-recipes",
+      "node-type": "service",
+      "name": "Logging recipes",
+      "description": "CatchBlockErrorLogsMustIncludeException adds the caught exception to error logs that leave it out, a silent bug fix; RemovePrintStackTraceOfLoggedException removes printStackTrace() of an exception that is already logged, a cleanup."
+    },
+    {
+      "unique-id": "field-modifier-recipes",
+      "node-type": "service",
+      "name": "Field modifier recipes",
+      "description": "FinalFieldsWithConstantValuesShouldBeStatic and PublicStaticFieldsShouldBeFinal tighten field declarations. Cleanups rather than bug fixes. PublicStaticFieldsShouldBeFinal is a scanning recipe: it reads every source file before changing any, because any of them could assign a public field."
+    },
+    {
       "unique-id": "openrewrite-framework",
       "node-type": "system",
       "name": "OpenRewrite",
@@ -68,6 +86,12 @@
       "description": "The companion library (com.ldiamond:architectureunittests) whose ArchUnit rules detect the silent bugs these recipes fix. There is no code dependency: each recipe is named after the rules it fixes and mirrors their annotation lists."
     },
     {
+      "unique-id": "transtator",
+      "node-type": "system",
+      "name": "transtator",
+      "description": "An earlier source-to-source fixer by the same author (github.com/larrydiamond/transtator), built on JavaParser. Its rules that OpenRewrite lacked were reimplemented here as recipes; the rest are covered by existing OpenRewrite recipes, listed in the README. There is no code dependency."
+    },
+    {
       "unique-id": "local-maven-repository",
       "node-type": "data-asset",
       "name": "Local Maven repository",
@@ -77,7 +101,7 @@
       "unique-id": "maven-central",
       "node-type": "system",
       "name": "Maven Central",
-      "description": "Public Maven repository that the library's build, CI and the consumer's build resolve OpenRewrite and other dependencies from."
+      "description": "Public Maven repository that the library's build, CI and the consumer's build resolve OpenRewrite and other dependencies from, and that the library is prepared to be published to through the Sonatype Central Portal under the verified com.ldiamond namespace."
     },
     {
       "unique-id": "github-actions-ci",
@@ -103,7 +127,10 @@
             "composite-recipes",
             "junit5-recipes",
             "spring-proxy-recipes",
-            "optional-null-recipe"
+            "optional-null-recipe",
+            "concurrency-recipes",
+            "logging-recipes",
+            "field-modifier-recipes"
           ]
         }
       }
@@ -139,6 +166,36 @@
       }
     },
     {
+      "unique-id": "composite-runs-concurrency-recipes",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "concurrency-recipes" }
+        }
+      },
+      "description": "FixSilentBugs and FixSilentConcurrencyBugs run the concurrency recipes."
+    },
+    {
+      "unique-id": "composite-runs-logging-recipes",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "logging-recipes" }
+        }
+      },
+      "description": "FixSilentBugs runs CatchBlockErrorLogsMustIncludeException; CodeCleanups runs RemovePrintStackTraceOfLoggedException."
+    },
+    {
+      "unique-id": "composite-runs-field-modifier-recipes",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "field-modifier-recipes" }
+        }
+      },
+      "description": "CodeCleanups runs the field modifier recipes."
+    },
+    {
       "unique-id": "library-built-on-openrewrite",
       "description": "Every recipe is an OpenRewrite Recipe whose visitors read and rewrite the OpenRewrite Java syntax tree.",
       "relationship-type": {
@@ -159,6 +216,16 @@
       }
     },
     {
+      "unique-id": "library-reimplements-transtator-rules",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "fix-silent-bugs-library" },
+          "destination": { "node": "transtator" }
+        }
+      },
+      "description": "The concurrency, logging and field modifier recipes reimplement transtator rules as OpenRewrite recipes, each naming the rule it replaces."
+    },
+    {
       "unique-id": "library-installed-to-local-repository",
       "description": "publishToMavenLocal installs the library's jar and POM into the local Maven repository.",
       "relationship-type": {
@@ -167,6 +234,16 @@
           "destination": { "node": "local-maven-repository" }
         }
       }
+    },
+    {
+      "unique-id": "library-bundled-for-maven-central",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "fix-silent-bugs-library" },
+          "destination": { "node": "maven-central" }
+        }
+      },
+      "description": "The centralBundle Gradle task signs the jar, sources, javadoc and POM with the maintainer's GPG key and zips them in Maven repository layout; the maintainer uploads the zip to the Central Portal by hand. Central requires every file to be signed, so the build has no remote repository or credentials of its own."
     },
     {
       "unique-id": "plugin-resolves-library",

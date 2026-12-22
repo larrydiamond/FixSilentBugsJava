@@ -45,6 +45,8 @@ dependencies {
     testRuntimeOnly(libs.jspecify)
     testRuntimeOnly(libs.jakarta.annotation.api)
     testRuntimeOnly(libs.jsr305)
+    testRuntimeOnly(libs.slf4j.api)
+    testRuntimeOnly(libs.log4j.api)
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -80,10 +82,10 @@ pitest {
     timestampedReports = false
     exportLineCoverage = true
     // Fail below these floors (percent), a few points under the current figures:
-    // mutation score 77%, line coverage 89%, test strength 86%. Raise them as the tests improve.
-    mutationThreshold = 73
-    coverageThreshold = 85
-    testStrengthThreshold = 82
+    // mutation score 81%, line coverage 92%, test strength 87%. Raise them as the tests improve.
+    mutationThreshold = 77
+    coverageThreshold = 88
+    testStrengthThreshold = 83
 }
 
 tasks.check {

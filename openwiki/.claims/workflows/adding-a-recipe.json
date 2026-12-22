@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:122e1108705f5b20b251d91ec7ffe6871979c658bed2b1023bed6868279b2407",
+  "pageVersion": "sha256:948ccbb9ce26a3700a7e7df568ccc5ed0353f5f81e60fb1bc062229910ae4825",
   "claims": [
     {
       "id": "claim_208a73d7f1a240409224bf81d9c9ea4b",
-      "statement": "New recipes become reachable to consumers by being listed in a composite recipe in fix-silent-bugs.yml, whose top-level FixSilentBugs includes the group recipes.",
+      "statement": "New recipes become reachable to consumers by being listed in a composite recipe in fix-silent-bugs.yml: bug-fix groups are listed under the top-level FixSilentBugs, while CodeCleanups is a separate composite FixSilentBugs does not include.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L45",
-          "version": "repo-lines-v1:sha256:0238948fe6d863a28c2e822bed019738528829a5d73d35ee2ff9dc7c2a45172c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxY2M5OWZiZGUxNThmODg2ZTk0MmQwZGU2OWMwOWJlMTk1N2ZmMDE3YjI5MmU0NWYyYjg4N2VlNWE0ZDNiYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L77",
+          "version": "repo-lines-v1:sha256:d9238dea847506bb0675cf62e93402192141df3ade1c1d373760426689e5dd2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmY2MzNDRmYTk0ZDdlMTA5MjFjMDZhNDhiZWU4ZDg3ZWMzZmMzYjA2NDAyNWQ0YmJmNDU5YjYxMWZmY2M1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -24,17 +24,37 @@
     },
     {
       "id": "claim_10bba8870410483a9b56fe9729403b2b",
-      "statement": "The README maps each recipe to the ArchitectureUnitTests rule(s) it fixes in its Recipes table and gives a before/after example per recipe.",
+      "statement": "The README maps each recipe to the ArchitectureUnitTests or transtator rule it fixes in two Recipes tables, one for bug fixes and one for CodeCleanups, and gives a before/after example per recipe.",
       "evidence": [
         {
-          "resource": "repo://README.md#L23-L40",
-          "version": "repo-lines-v1:sha256:3ad7ec8e0cda862c39c89c4c6595ca50daf6a8d218786d079d1927888c09ba43:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmJiYjgwMjEwM2NiZTI5ODZlZjhjOWEwN2FmYzkzMGYzMzJiODUxZTA5ODU5YzRhMWE1NjBlZTA0YWM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOGExYzY2ZmJjZjg1M2VhNWVjNWQyODIzMjU0ZGU4MmM5ODFjMTE4NWU4NGJhYmVhYTQzYmVmYWYwZmY2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNDI2MmFhOTllNDY4ODUxMWQ5NmY5NmVjMzcyOTBlYWExNTM0YzRiYmQ3Y2JiOWRiZWY1YTRmZTNjZDllMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjYmMyNGRlMzczZjJjMWNjYmY5YmZlMzg5MzhjZDEzMjRmOTgyZGU2NDIyYzY0YTM5ODk4OGE3MTVlMmE1YmMifQ"
+          "resource": "repo://README.md#L24-L53",
+          "version": "repo-lines-v1:sha256:20d3df07f372ca24d23b6da9d6a80210e649227b459a2c7f9b7acd0a904409c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmJiYjgwMjEwM2NiZTI5ODZlZjhjOWEwN2FmYzkzMGYzMzJiODUxZTA5ODU5YzRhMWE1NjBlZTA0YWM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOGExYzY2ZmJjZjg1M2VhNWVjNWQyODIzMjU0ZGU4MmM5ODFjMTE4NWU4NGJhYmVhYTQzYmVmYWYwZmY2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNDI2MmFhOTllNDY4ODUxMWQ5NmY5NmVjMzcyOTBlYWExNTM0YzRiYmQ3Y2JiOWRiZWY1YTRmZTNjZDllMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjYmMyNGRlMzczZjJjMWNjYmY5YmZlMzg5MzhjZDEzMjRmOTgyZGU2NDIyYzY0YTM5ODk4OGE3MTVlMmE1YmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcd050fbef51458096e53a2c90d0eb04",
+      "statement": "The README lists the transtator rules that existing OpenRewrite recipes already fix, which is why they have no recipe here.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L393-L406",
+          "version": "repo-lines-v1:sha256:fd3d01e9ddc80b75952aa8d6073994b57267381f1d8bf97519bde3acd1a73735:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNjJhMjRkNDJlZTYxMTllZjAzMTljODIzN2Q4NDg4ZTVhZTk5NGE3Yzk1ZGQ4ZmYzYjgzZjZmMmViNjNmZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNDM0YjM3Mzc2NzNlOGU4OTM2OGRmOGIzYzcwMzAyMTMyZTU1NWUxZDg4YzZlYTc3MmI5MDU1M2MzOWUwNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyOTA4YzQzNmU5ZjI0MzhmMjg3OTBjNDYxNGM5YTIyMTMzMDlkNTFjMzA1ZGI2MzMyN2M4ZDFkZWFhZTYwYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4ff2cd6a54f4b2fbbc83f6c1d3f7ce3",
+      "statement": "In calm.json each recipe family is a service node composed into fix-silent-bugs-library and connected from composite-recipes.",
+      "evidence": [
+        {
+          "resource": "repo://calm.json",
+          "version": "repo-file-v1:sha256:3fe7257b591f95a5eb7715e938a112f21f13779f5b8bde184ef7587d57085fd5"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-20T20:21:57.629Z"
+    "at": "2026-12-22T00:02:10.492Z"
   }
 }

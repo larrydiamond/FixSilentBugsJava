@@ -5,17 +5,23 @@ description: How the recipes are tested with OpenRewrite's RewriteTest before/af
 tags: [testing, rewrite-test, junit5, pitest, mutation-testing, jacoco]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-20T20:21:57.629Z
+    at: 2026-12-22T00:02:10.492Z
 sources:
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
+  - id: openwiki-source-53773fd00fa7cea27a2b5e2e
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/ConcurrencyTest.java
+  - id: openwiki-source-70f49c2a21d606ac4b6badd5
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/FieldModifiersTest.java
   - id: openwiki-source-454bea83a75cb2995659521f
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/JUnit5TestsTest.java
+  - id: openwiki-source-79dc077c7ac0837167fc2b37
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/LoggingTest.java
   - id: openwiki-source-f3c74631132429fc19fdc6ae
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java
   - id: openwiki-source-2bef26374561a8277bb8349b
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java
-generated: { by: "claude-code", at: "2026-12-20T20:21:57.629Z" }
+generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
 ---
 
 # Recipe tests and mutation testing
@@ -27,6 +33,12 @@ generated: { by: "claude-code", at: "2026-12-20T20:21:57.629Z" }
 | `JUnit5TestsTest` | `JUnit5TestsCantBeStatic`, `JUnit5TestsCantBePrivate`, the `FixSilentJUnit5Bugs` composite |
 | `SpringProxyTest` | `AsyncMethodsMustBePublic`, `SpringProxiedMethodsMustNotBePrivateFinalOrStatic`, `SpringProxiedMethodsShouldNotBeCalledInsideSameClass`, the `FixSilentSpringProxyBugs` composite |
 | `OptionalMethodsShouldNotReturnNullTest` | `OptionalMethodsShouldNotReturnNull`, and the recipe running through the top-level `FixSilentBugs` composite |
+| `ConcurrencyTest` | `DoubleCheckedLockingFieldsMustBeVolatile`, `StaticFormatsAndCalendarsMustBeThreadLocal`, the `FixSilentConcurrencyBugs` composite |
+| `LoggingTest` | `CatchBlockErrorLogsMustIncludeException`, `RemovePrintStackTraceOfLoggedException` |
+| `FieldModifiersTest` | `FinalFieldsWithConstantValuesShouldBeStatic`, `PublicStaticFieldsShouldBeFinal`, the `CodeCleanups` composite |
+
+The transtator recipes start from transtator's own before-and-after examples and add the cases each recipe must leave alone.
+A scanning recipe is tested with two `java(...)` sources in one `rewriteRun`, so the scan sees an assignment in the other file.
 
 ## How a recipe test works
 
@@ -50,7 +62,9 @@ Composite recipes are tested with `spec.recipeFromResources("com.ldiamond.fixsil
 
 ## Parser classpath
 
-Sample sources reference JUnit, Spring, Jakarta, JSR-305 and JSpecify annotations. The test parser resolves them by
+Sample sources reference JUnit, Spring, Jakarta, JSR-305 and JSpecify annotations, and the SLF4J and Log4j 2 logger APIs
+(`LoggingTest` uses `classpath("slf4j-api", "log4j-api")`). JDK types such as `SimpleDateFormat` and `java.util.logging`
+need no entry. The test parser resolves them by
 artifact name from the test runtime classpath, for example `JavaParser.fromJavaVersion().classpath("spring-context", ...)`
 in each class's `defaults`. Those jars are `testRuntimeOnly` dependencies in `build.gradle.kts`. A new sample that uses
 another library needs both a `testRuntimeOnly` dependency and its artifact name in the parser classpath; without them the
@@ -63,8 +77,8 @@ still correct, result.
 
 - **JaCoCo:** the XML report is produced after every test run for SonarQube.
 - **PIT:** runs as part of `check`, so every `./gradlew build` and every CI run includes it. It mutates the recipe classes
-  and reruns the tests; a mutation the tests don't catch "survives". The build fails below 73% mutation score, 85% line
-  coverage or 82% test strength. Reports go to `build/reports/pitest/`. Most surviving and uncovered mutations are in
+  and reruns the tests; a mutation the tests don't catch "survives". The build fails below 77% mutation score, 88% line
+  coverage or 83% test strength, a few points under the measured 81%, 92% and 87%. Reports go to `build/reports/pitest/`. Most surviving and uncovered mutations are in
   `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` and `MethodModifiers`, which are the best places to add tests
   before raising the floors.
 

@@ -4,8 +4,9 @@ name: com.ldiamond.fixsilentbugs.FixSilentBugs
 displayName: Fix silent bugs detected by ArchitectureUnitTests
 description: >-
   Fixes code that compiles and runs but silently does the wrong thing, as reported by the
-  com.ldiamond:architectureunittests rules: JUnit 5 tests that never run, Spring proxy annotations
-  that are ignored, and Optional-returning methods that return null.
+  com.ldiamond:architectureunittests and transtator rules: JUnit 5 tests that never run, Spring proxy
+  annotations that are ignored, Optional-returning methods that return null, objects shared unsafely
+  between threads, and error logs that lose the exception.
 tags:
   - architectureunittests
   - bugs
@@ -13,6 +14,8 @@ recipeList:
   - com.ldiamond.fixsilentbugs.FixSilentJUnit5Bugs
   - com.ldiamond.fixsilentbugs.FixSilentSpringProxyBugs
   - com.ldiamond.fixsilentbugs.OptionalMethodsShouldNotReturnNull
+  - com.ldiamond.fixsilentbugs.FixSilentConcurrencyBugs
+  - com.ldiamond.fixsilentbugs.CatchBlockErrorLogsMustIncludeException
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.FixSilentJUnit5Bugs
@@ -43,3 +46,32 @@ recipeList:
   - com.ldiamond.fixsilentbugs.AsyncMethodsMustBePublic
   - com.ldiamond.fixsilentbugs.SpringProxiedMethodsMustNotBePrivateFinalOrStatic
   - com.ldiamond.fixsilentbugs.SpringProxiedMethodsShouldNotBeCalledInsideSameClass
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.FixSilentConcurrencyBugs
+displayName: Stop sharing objects unsafely between threads
+description: >-
+  Code that is correct on one thread can return wrong results under load without ever throwing.
+  Makes double-checked locking fields volatile and gives each thread its own copy of static
+  Format and Calendar objects. Reimplements the transtator rules DoubleCheckedLockingFix and
+  NotThreadSafeNotStatic.
+tags:
+  - concurrency
+recipeList:
+  - com.ldiamond.fixsilentbugs.DoubleCheckedLockingFieldsMustBeVolatile
+  - com.ldiamond.fixsilentbugs.StaticFormatsAndCalendarsMustBeThreadLocal
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.CodeCleanups
+displayName: Logging and field declaration cleanups
+description: >-
+  Cleanups rather than bug fixes, so not part of FixSilentBugs: removes printStackTrace() of an
+  exception that is already logged, makes final fields with constant values static, and makes
+  public static fields final when nothing reassigns them. Reimplements the transtator rules
+  ExcessPrintStackTrace and PrivateFinalStaticToo.
+tags:
+  - cleanup
+recipeList:
+  - com.ldiamond.fixsilentbugs.RemovePrintStackTraceOfLoggedException
+  - com.ldiamond.fixsilentbugs.FinalFieldsWithConstantValuesShouldBeStatic
+  - com.ldiamond.fixsilentbugs.PublicStaticFieldsShouldBeFinal

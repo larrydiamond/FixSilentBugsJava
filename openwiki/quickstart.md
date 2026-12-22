@@ -1,11 +1,11 @@
 ---
 type: quickstart
 title: Quickstart
-description: Orientation for the FixSilentBugsJava OpenRewrite recipe library, covering what it fixes, how to build and run it, and which wiki page to read for each kind of task.
+description: Orientation for the FixSilentBugsJava OpenRewrite recipe library, covering what it fixes, how to build, run and package it, and which wiki page to read for each kind of task.
 tags: [quickstart, overview, openrewrite, navigation]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-20T20:21:57.629Z
+    at: 2026-12-22T00:02:10.492Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -13,30 +13,40 @@ sources:
     resource: repo://build.gradle.kts
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-20T20:21:57.629Z" }
+generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
 ---
 
 # Quickstart
 
-FixSilentBugsJava (`com.ldiamond:fixsilentbugsjava`) is a library of OpenRewrite recipes that automatically fix the silent
-bugs reported by [ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests). These are bugs in code that
-compiles and runs but quietly does the wrong thing:
+FixSilentBugsJava (`com.ldiamond:fixsilentbugsjava`) is a library of OpenRewrite recipes. They automatically fix the silent
+bugs reported by [ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), and the
+[transtator](https://github.com/larrydiamond/transtator) rules that OpenRewrite did not already have. A silent bug is in code
+that compiles and runs but quietly does the wrong thing:
 
 - JUnit 5 tests that never run;
 - Spring proxy annotations (`@Transactional`, `@Async`, `@Cacheable`…) that are ignored;
-- `Optional` methods that return null.
+- `Optional` methods that return null;
+- objects shared unsafely between threads (double-checked locking, static `SimpleDateFormat`);
+- error logs in a catch block that lose the exception.
+
+A separate group of cleanups, from transtator, removes duplicate `printStackTrace()` calls and tightens field modifiers.
 
 ## Build and run
 
 ```
-./gradlew build                 # compile, recipe tests, JaCoCo, PIT mutation testing (~1 minute)
+./gradlew build                 # compile, recipe tests, JaCoCo, PIT mutation testing (~2 minutes)
 ./gradlew test                  # recipe tests only
 ./gradlew pitest                # mutation testing only, report in build/reports/pitest/
 ./gradlew publishToMavenLocal   # install for use by another project (not on Maven Central yet)
+./gradlew centralBundle         # signed Maven Central Portal upload zip; needs a local GPG key
 ```
 
-A consumer project activates `com.ldiamond.fixsilentbugs.FixSilentBugs`, or one of the groups `FixSilentJUnit5Bugs` and
-`FixSilentSpringProxyBugs`, with the OpenRewrite Gradle or Maven plugin. The README has the exact configuration.
+A consumer project activates recipes with the OpenRewrite Gradle or Maven plugin; the README has the exact configuration.
+The recipes to activate are:
+
+- **`com.ldiamond.fixsilentbugs.FixSilentBugs`** runs every bug fix.
+- **One group:** `FixSilentJUnit5Bugs`, `FixSilentSpringProxyBugs` or `FixSilentConcurrencyBugs`.
+- **`CodeCleanups`** runs the cleanups. `FixSilentBugs` does not include it.
 
 ## Where things are
 
@@ -54,11 +64,14 @@ A consumer project activates `com.ldiamond.fixsilentbugs.FixSilentBugs`, or one 
 | If you need to… | Read |
 |---|---|
 | Understand how the library fits together | [Architecture overview](architecture/overview.md) |
-| Change how modifiers are edited, or which annotations are in scope | [Shared helpers](architecture/shared-helpers.md) |
+| Change how method or field modifiers are edited, how fields are identified, or which annotations are in scope | [Shared helpers](architecture/shared-helpers.md) |
 | Work on the static/private test-method fixes | [JUnit 5 recipes](recipes/junit5-recipes.md) |
 | Work on `@Async` visibility or private/final/static proxied methods | [Spring proxy visibility recipes](recipes/spring-proxy-visibility-recipes.md) |
 | Work on routing self-calls through the proxy | [Spring self-invocation recipe](recipes/spring-self-invocation-recipe.md) |
 | Work on `return null` in `Optional` methods | [Optional null recipe](recipes/optional-null-recipe.md) |
-| Add a recipe for a new ArchitectureUnitTests rule | [Adding or changing a recipe](workflows/adding-a-recipe.md) |
+| Work on double-checked locking or thread-unsafe static formatters | [Concurrency recipes](recipes/concurrency-recipes.md) |
+| Work on exceptions missing from error logs, or duplicate `printStackTrace()` | [Logging recipes](recipes/logging-recipes.md) |
+| Work on `static`/`final` field cleanups, or the scanning recipe | [Field modifier recipes](recipes/field-modifier-recipes.md) |
+| Add a recipe for a new rule, or port one from another fixer | [Adding or changing a recipe](workflows/adding-a-recipe.md) |
 | Write or debug a recipe test, or raise the mutation floors | [Recipe tests and mutation testing](testing/recipe-tests.md) |
-| Change the build, CI, SonarQube or publishing | [Build, CI and quality analysis](operations/build-and-ci.md) |
+| Change the build, CI, SonarQube, signing or the Maven Central bundle | [Build, CI and quality analysis](operations/build-and-ci.md) |

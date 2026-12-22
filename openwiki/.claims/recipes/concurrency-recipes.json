@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9f0a4f7ccff4d73b1f799ab417cc97bbb7886f948eff94cef2a50ab48f672f5c",
+  "claims": [
+    {
+      "id": "claim_05b86fccfadb4a3e94048a353f3df919",
+      "statement": "DoubleCheckedLockingFieldsMustBeVolatile adds volatile to fields of the visited class that are null-checked in an else-less if whose only statement is a synchronized block containing a top-level if that null-checks the same field.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingFieldsMustBeVolatile.java#L46-L105",
+          "version": "repo-lines-v1:sha256:79f6f28500da837957be37f447fb2db01462c23054432aaac9b29d9f5a08e6d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiYjJkMjM2MzA2YWQzNzJlOWZjYjUyNzdkYWUxMTczOTY5ZTgxYzBhYWRmMzQ4ZGNjNTgxZjk4N2NlOGE0ZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5de72da84c74f40a1481b249d6a4ca6",
+      "statement": "DoubleCheckedLockingFieldsMustBeVolatile skips declarations that are already volatile or final.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingFieldsMustBeVolatile.java#L65-L75",
+          "version": "repo-lines-v1:sha256:95fcb62d5c014a7d42f631ea9716788ec2c3d6da1203c60d194af2f44c86163a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MTc1MTFjOGE4ZWZiMDUwNDUwNTIwZjY5Yjc4YjBiNGIzOTA2YTJmNmMwYjliYmI1MWY3Zjk0MGI4ZGNlM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MDg4M2RjYzQ1NWNiNGUwODk3NDkxNzMwZmVhYmQzOWM3MTRhYTRmYTUzZTc4MzA1YThkN2ViMWQyZjYxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNGJiZTI1NWZkMzM0YTU1MTY5Nzk1YTQzMTk4YTJlNjIxOTQ3ZjVlYjAwMTExZTVkMDE2NmNlNjExOTZjZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae3e5ce8a69747cab8f7548bc1e69102",
+      "statement": "The null check is recognised as field == null, null == field or this.field == null, including inside parentheses.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingFieldsMustBeVolatile.java#L118-L140",
+          "version": "repo-lines-v1:sha256:75695bd784fe43a92d5b76820661d7015cd55efd4ec111a4213516e4dbd60a4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMDUyM2YxZDliZWJmYTA4ZmE2NTI0MWQ4OTNjZjlhOGJkMGEyNGU5MjEwMWI2MzBlNGFhOGFhZGE5N2UyMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cb57295468f45328d260a6381848bd7",
+      "statement": "StaticFormatsAndCalendarsMustBeThreadLocal only converts private static single-variable fields with an initializer, no annotations, declared directly in a class body, whose type is assignable to java.text.Format or java.util.Calendar.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/StaticFormatsAndCalendarsMustBeThreadLocal.java#L103-L115",
+          "version": "repo-lines-v1:sha256:6aaad565a3943ae920e02d218a89e75c6bc2e60456ea11843a02b6882d2e09f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYTQ3ZmM0MWVkMTAwY2YyNDgwNzhhOTFhYWMzM2I5ZDIxZWExYzA2MjMwMGZkYWUyNGEzNjZiYjU5YzU3NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMmMxM2UxODM3NTg5MWQxZDJiNTRiNTUzNzY4NDA2ZmYzNTk1MzNjMmE5Zjk0MjM4Mjc4MGJmNzRlNTkxYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMGE0ZThlNzc4ZTA5MDY0OGY2YWEyY2UyMTNhNjY3MjA1ZTI0ZWNiYTdmODY3ZTU4MmE0N2NhNDFmNjQ0ZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3abaa553a9404fdc916a9b49082286bd",
+      "statement": "Fields assigned anywhere in the file or used as a synchronized lock are excluded from the ThreadLocal conversion.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/StaticFormatsAndCalendarsMustBeThreadLocal.java#L85-L101",
+          "version": "repo-lines-v1:sha256:f65bf5e7f9155cacd0b49585820d497f977b937a45115afb0b7a5fa06ff98562:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ODE3NTNlOWYzODdkZWE2Nzk5NjcyNDZmMzZhMzM1N2Y2MTAyNmU0YzMxZjFlZTcwOWM1MGVhNTUwZTgwYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyZTc5MDk1ZDUyNTZlYmM0MDZmNjdhYTk3YjM5MjVlZDEzNTA1OTZlNzA3MjNlM2MyY2I3ZmZiZjE4NzhkZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fead6b42d6c4d49a8dd7b1fe962e0f1",
+      "statement": "The converted declaration becomes ThreadLocal<Type> name = ThreadLocal.withInitial(() -> initializer) with the original modifiers, and every identifier or field-access read of it becomes name.get().",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/StaticFormatsAndCalendarsMustBeThreadLocal.java#L117-L172",
+          "version": "repo-lines-v1:sha256:b92579634f018c8bd7406aa8d1d6ff3333a62fca12f9c6e79d407edd1e6b45f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNzAyYjBjNzJlNTE5NWY5NzFjZjg2MTk2YzczZDBiOGZhZWNmMDhlYzVlMDg2MDg5MGIzOGVlM2E0NTIwMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyZjgzMGM1ZjgyYWY5YTVjMTU5Y2JmZTUzNDI0MjA4MjdlMzQ5Y2UxZDU1MTM2NzkyZjg4YjM3NmIzNzNhMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/ConcurrencyTest.java#L244-L302",
+          "version": "repo-lines-v1:sha256:d49c3b448764eadb6763864137b49a59c3b28d2e02af5cc98600ecb79ced1450:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMTkyN2MzYThiMzBjMTU3YWIxODYzZmY5ZDI3YWI0ZTg1N2E3ZDdhOGJkMzQwYWU2Y2VkNmU0ODYxMDljOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDgyOGEwMzdhYzFjODE1MzViMWQ1NTAwODMyMzIzYmZiYjg2NmEzYTNmODdlN2E2OGMxM2EyYmFlNTZmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3NjcyNzNiMGY4NDdmY2Q1N2ZjZDY4MmQ1NWQ0MDA3NDY5NmZjMGZlNmUwMGVmMGFlYmU1MDQwNTVkNzE0NzQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-22T00:02:10.492Z"
+  }
+}

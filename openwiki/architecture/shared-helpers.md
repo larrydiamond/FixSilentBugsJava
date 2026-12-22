@@ -1,24 +1,26 @@
 ---
 type: component
 title: "Shared helpers: modifiers and annotation lists"
-description: The package-private helpers every recipe builds on, MethodModifiers for formatting-preserving modifier edits, and JUnit5TestMethods and SpringProxiedAnnotations for the annotation lists that decide which methods a recipe touches.
+description: The package-private helpers every recipe builds on, MethodModifiers and FieldModifiers for formatting-preserving modifier edits and field identity, and JUnit5TestMethods and SpringProxiedAnnotations for the annotation lists that decide which methods a recipe touches.
 tags: [helpers, modifiers, annotations, formatting]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-20T20:21:57.629Z
+    at: 2026-12-22T00:02:10.492Z
 sources:
+  - id: openwiki-source-b432defe371e74be24834458
+    resource: repo://src/main/java/com/ldiamond/fixsilentbugs/FieldModifiers.java
   - id: openwiki-source-dc0f08e3659583411aa091ca
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/JUnit5TestMethods.java
   - id: openwiki-source-695652fcf188012b8d860921
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java
   - id: openwiki-source-3aaa04a237e99937b04605db
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedAnnotations.java
-generated: { by: "claude-code", at: "2026-12-20T20:21:57.629Z" }
+generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
 ---
 
 # Shared helpers: modifiers and annotation lists
 
-Three package-private classes hold the logic the recipes share. None is a recipe; consumers never see them.
+Four package-private classes hold the logic the recipes share. None is a recipe; consumers never see them.
 
 ## MethodModifiers
 
@@ -38,6 +40,21 @@ Invariants:
   returned unchanged instead.
 - `setAccess` is idempotent: if the method already has the requested access level it is returned as is, which keeps
   OpenRewrite's "changes in only one cycle" check satisfied.
+
+## FieldModifiers
+
+`FieldModifiers` does for field declarations (`J.VariableDeclarations`) what `MethodModifiers` does for methods, and also
+gives the field recipes a common way to identify a field.
+
+| Method | Behavior |
+|---|---|
+| `add(field, type)` | Inserts a modifier at its conventional position (`public protected private abstract static final transient volatile ...`), so `private final` becomes `private static final` and `private static` becomes `private static volatile`. When the new modifier goes first it takes over the old leading whitespace, from the first modifier or, when there is none, from the type. Returns the field unchanged if the modifier is already present |
+| `hasAnnotations(field)` | True when the declaration or any of its modifiers carries an annotation. The field recipes skip annotated fields, because a framework may set or read them reflectively |
+| `fieldOf(expression)` | The field an expression reads, for `name` or `this.name`/`Type.name`, using type attribution; null for local variables and parameters, whose owner is a method rather than a class |
+| `key(variable)` | `fully.qualified.Owner#name`, a string that identifies a field across files. Recipes collect these keys in a first pass (fields to convert, fields that are assigned) and compare them in a second |
+
+Keys rather than `JavaType.Variable` objects are compared because the same field is attributed separately in every file and
+on every reference, so object identity cannot be relied on.
 
 ## JUnit5TestMethods
 
@@ -63,3 +80,5 @@ When ArchitectureUnitTests adds an annotation to either rule, add it here too.
 - [Architecture overview](overview.md)
 - [JUnit 5 recipes](../recipes/junit5-recipes.md)
 - [Spring proxy visibility recipes](../recipes/spring-proxy-visibility-recipes.md)
+- [Concurrency recipes](../recipes/concurrency-recipes.md)
+- [Field modifier recipes](../recipes/field-modifier-recipes.md)

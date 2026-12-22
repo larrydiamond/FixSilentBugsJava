@@ -5,6 +5,8 @@ junit = "6.1.3"
 spring = "7.1.1"
 jakarta-annotation = "3.0.0"
 jsr305 = "3.0.2"
+slf4j = "2.0.20"
+log4j = "2.26.1"
 sonarqube = "7.6.0.18749"
 pitest-plugin = "1.19.0"
 pitest-core = "1.31.0"
@@ -26,6 +28,8 @@ spring-tx = { module = "org.springframework:spring-tx", version.ref = "spring" }
 spring-web = { module = "org.springframework:spring-web", version.ref = "spring" }
 jakarta-annotation-api = { module = "jakarta.annotation:jakarta.annotation-api", version.ref = "jakarta-annotation" }
 jsr305 = { module = "com.google.code.findbugs:jsr305", version.ref = "jsr305" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j" }
 
 [plugins]
 sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1634c28409a7e41061737538161183ee6cf7d21b540b0a59c694d9c32c9566c4",
+  "pageVersion": "sha256:7fcfb0a3a896d0f009aca8c1b0002339c622e7f21cb9aaa4332a386c8d10d7eb",
   "claims": [
     {
       "id": "claim_3bc328b5a94d4ac89dfd127624820da8",
-      "statement": "The top-level composite recipe FixSilentBugs runs FixSilentJUnit5Bugs, FixSilentSpringProxyBugs and OptionalMethodsShouldNotReturnNull.",
+      "statement": "The top-level composite recipe FixSilentBugs runs FixSilentJUnit5Bugs, FixSilentSpringProxyBugs, OptionalMethodsShouldNotReturnNull, FixSilentConcurrencyBugs and CatchBlockErrorLogsMustIncludeException.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L15",
-          "version": "repo-lines-v1:sha256:f2f1102a6cd6d44e8953e6751b1746e81046193b16cf01c8e5029d6605eac97d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzcyMGRkMjVlYTUzZTcyYTgzZDczN2JjZDJiODU3YzZhODA3Y2VjZWE2YWU0ZTc4YzVlM2I0NDM4NDQzZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxY2RiYzNkMDczZjc3ZjMyMTk5MGQ1MGMzY2E4NDA2MzNlZDY0YzEzYmUzZWI5OTUwYTI2N2QwNjAzZWM3NDEifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:cb0c95d8d71cdd1b14b6f76fd47920fc29bce2fa6334b08a94d299af74900a21:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMGRmODlkMWI4MjRkZjMwMTdlZTlkMzk2MjIyNjg5NzU0ZjU3ZGQxMDgzYWZiM2U2NzI5YTRkMWEyOTAyMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxY2RiYzNkMDczZjc3ZjMyMTk5MGQ1MGMzY2E4NDA2MzNlZDY0YzEzYmUzZWI5OTUwYTI2N2QwNjAzZWM3NDEifQ"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "statement": "FixSilentSpringProxyBugs runs the visibility recipes (AsyncMethodsMustBePublic, SpringProxiedMethodsMustNotBePrivateFinalOrStatic) before SpringProxiedMethodsShouldNotBeCalledInsideSameClass.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L31-L45",
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L34-L48",
           "version": "repo-lines-v1:sha256:462fe9188a5f2235a9f320a5b46d79367c1fbef26b2b5a5d5344ff1d2b85ee50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxY2M5OWZiZGUxNThmODg2ZTk0MmQwZGU2OWMwOWJlMTk1N2ZmMDE3YjI5MmU0NWYyYjg4N2VlNWE0ZDNiYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNDFlMDdlZWU2MWRhZDFmYzdiMzA0NzJiMjNiYzVlY2UxMmI1MDZkNGE4NTQ3MzFhMTgwNDA4MmU0ZmRmMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -67,10 +67,64 @@
           "version": "repo-lines-v1:sha256:c00c3d67039130a9dc02507035bc514bac7bf8d444385fe45c97e959ae7302fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAwYzNkNjcwMzkxMzBhOWRjMDI1MDcwMzViYzUxNGJhYzdiZjhkNDQ0Mzg1ZmU0NWM5N2U5NTlhZTczMDJmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAwYzNkNjcwMzkxMzBhOWRjMDI1MDcwMzViYzUxNGJhYzdiZjhkNDQ0Mzg1ZmU0NWM5N2U5NTlhZTczMDJmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMzYjBjMDkxOWRlNWMxYzdmNWRiMWM0MDhiNjFkZWNiZTRlNTEzMzU3MWU1NzVmMDYyZDViM2U1NjJlYTg3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI5NzM3OWIyMzRkMzAwMTJjM2IyNzk3ZDMzMmYzOWQ4YTBhYjI3ZjRmMWQwM2NjNGVjMTQ2OGU0MzJlOGVkYiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_cf367d800d0a41d39d6019f9fab00f3d",
+      "statement": "CodeCleanups is a separate composite outside FixSilentBugs that runs RemovePrintStackTraceOfLoggedException, FinalFieldsWithConstantValuesShouldBeStatic and PublicStaticFieldsShouldBeFinal, because they are cleanups rather than bug fixes.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L64-L77",
+          "version": "repo-lines-v1:sha256:06fd6e46b79f4beaed9ad69954ba30ca62546c6a04c1cdf11ad76d199229fcc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmY2MzNDRmYTk0ZDdlMTA5MjFjMDZhNDhiZWU4ZDg3ZWMzZmMzYjA2NDAyNWQ0YmJmNDU5YjYxMWZmY2M1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjM0NThjMjM3ZDAwNWU0N2NmMzU5MWU2NDlkMmJkOWI1Yzk1YTQ1YzQ0YmZlYjMwOWM1OTA5Mjg3MDU3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b79817917e8a43849b949384e5134b5b",
+      "statement": "FixSilentConcurrencyBugs runs DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal, reimplementing the transtator rules DoubleCheckedLockingFix and NotThreadSafeNotStatic.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L50-L62",
+          "version": "repo-lines-v1:sha256:bcf678686cb163db69a3f391025c01dd04f1f409901417b43ffb22369c4ba27d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYjliNGI5YzNlZjkyMzUwN2FiYzFiYzI2NWEyZjgwMzJlMzBjYWJhNWQwOWQ2ZDI4Y2VjMGJhZmU3MTFjMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMDViYzM1OGJhZGVjYzVhNjY0MGRkODU3Y2M3NzRhZDAxZGQxZmU4ZmI5NTFjMzI1ZWFhZmI4NDIwNTExMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2N2ZkYzg0YjA2ODQxMWJjMWY4ODE5NjdjNDgwZmIwZTc1YWRlY2JhNTkyYjhhODI1YTUyMzcxM2E2ZWQyNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcc6b227ce584acebcb3a26f25a00186",
+      "statement": "Recipes reimplementing transtator rules tag a topic such as concurrency or logging rather than an ArchitectureUnitTests rule key.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/CatchBlockErrorLogsMustIncludeException.java#L49-L52",
+          "version": "repo-lines-v1:sha256:6f6490e3d6a51abb6f628d2e0d46ad1c5c8f1a3a3b56a044b31b5de1cbf4d61b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMxMTQ1YWZhYjU2YWQ3ZTlmNTY0ODc3ZTlhMWIyZGFlZGI4ZmMxZmVmZDk4NGY5N2RiZGI0ZTE1YWE2Yjk5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTUwNTJkYTEzZTFiMWMxMmMxY2NmNzI0MzQ2MDNlZDFkNGQzMjE2ODgwZmMxMDZkYmU3MGRlZDg4OTc5MDljNSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingFieldsMustBeVolatile.java#L40-L43",
+          "version": "repo-lines-v1:sha256:b533d680a860f4933715e0f3962c714e248b6bba423ab21ab5d50a6bb2d82b1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQwMjEzZTA2OTk5NGJiZjkxYjc5NzU1MDk1YzA4YWQ1NzMzZTQ0YzMxNTUyMDQyZTdjNjZiMDk5MWNkNTExNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTUwNTJkYTEzZTFiMWMxMmMxY2NmNzI0MzQ2MDNlZDFkNGQzMjE2ODgwZmMxMDZkYmU3MGRlZDg4OTc5MDljNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa3ee5acf0a64ba89d8469a13168fa94",
+      "statement": "PublicStaticFieldsShouldBeFinal is the library's only ScanningRecipe.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/PublicStaticFieldsShouldBeFinal.java#L21-L21",
+          "version": "repo-lines-v1:sha256:546f07bf37e92581f15e7386be4381520b15b2d41c507d8939294a6821ca8c5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ2ZjA3YmYzN2U5MjU4MWYxNWU3Mzg2YmU0MzgxNTIwYjE1YjJkNDFjNTA3ZDg5MzkyOTRhNjgyMWNhOGM1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ2ZjA3YmYzN2U5MjU4MWYxNWU3Mzg2YmU0MzgxNTIwYjE1YjJkNDFjNTA3ZDg5MzkyOTRhNjgyMWNhOGM1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDllOGY2NzFlZWJkYmVhOGY2ZWM5NzJmZWYwOGE3ZjkyMTc0NmEwMGRjODE1NjYzMmM1MmM5ODA0ZGZjNzdkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU5MzFkMzkzMzU4MGZlMDA1ZTVhY2FlMzVjOWE2MGZlOTU4NjFiYzNkMzNlODVmZmEzYjdmZGJlOTRhMTU0NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a586882a7a34bcdb5844a74f1f32d22",
+      "statement": "calm.json models transtator as an external system that the library reimplements rules from, alongside ArchitectureUnitTests.",
+      "evidence": [
+        {
+          "resource": "repo://calm.json",
+          "version": "repo-file-v1:sha256:3fe7257b591f95a5eb7715e938a112f21f13779f5b8bde184ef7587d57085fd5"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-20T20:21:57.629Z"
+    "at": "2026-12-22T00:02:10.492Z"
   }
 }

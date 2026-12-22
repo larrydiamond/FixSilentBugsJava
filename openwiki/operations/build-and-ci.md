@@ -5,7 +5,7 @@ description: How the Gradle build compiles, tests, gates and publishes the recip
 tags: [build, gradle, ci, github-actions, sonarqube, publishing]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-20T20:21:57.629Z
+    at: 2026-12-22T00:02:10.492Z
 sources:
   - id: openwiki-source-7a80b79a6fb3618cbfab08a2
     resource: repo://.github/workflows/build.yml
@@ -13,7 +13,7 @@ sources:
     resource: repo://build.gradle.kts
   - id: openwiki-source-e620d7484b72a53c7fa812cd
     resource: repo://settings.gradle.kts
-generated: { by: "claude-code", at: "2026-12-20T20:21:57.629Z" }
+generated: { by: "claude-code", at: "2026-12-22T00:02:10.492Z" }
 ---
 
 # Build, CI and quality analysis
@@ -31,8 +31,8 @@ The build is a single-project Gradle Kotlin DSL build (`build.gradle.kts`) run t
   - The Java 17, 21 and 25 parsers are runtime dependencies, so the recipes can parse sources whichever of those JDKs the
     consumer's build runs on.
   - JSpecify is compile-only.
-  - Spring, Jakarta, JSR-305 and JSpecify jars are `testRuntimeOnly`. They exist only so the test parser can type-attribute
-    the sample sources, and must never reach the recipe's runtime classpath.
+  - Spring, Jakarta, JSR-305, JSpecify, SLF4J and Log4j 2 API jars are `testRuntimeOnly`. They exist only so the test
+    parser can type-attribute the sample sources, and must never reach the recipe's runtime classpath.
 - **Compiler:** `-Xlint:all` with processing and serial warnings excluded; the build is expected to compile warning-free.
 
 ### Quality gates in `build`
@@ -40,7 +40,7 @@ The build is a single-project Gradle Kotlin DSL build (`build.gradle.kts`) run t
 `./gradlew build` runs, in order of the `check` lifecycle:
 
 1. The recipe tests (`test`), followed by the JaCoCo XML report that SonarQube reads.
-2. PIT mutation testing (`pitest`), wired into `check`. The build fails below 73% mutation score, 85% line coverage or 82%
+2. PIT mutation testing (`pitest`), wired into `check`. The build fails below 77% mutation score, 88% line coverage or 83%
    test strength. The floors sit a few points under the measured figures and should be raised as tests improve. Reports go
    to `build/reports/pitest/`. This step makes a full build take about a minute.
 
@@ -48,9 +48,24 @@ See [Recipe tests and mutation testing](../testing/recipe-tests.md).
 
 ### Publishing
 
-`maven-publish` defines one publication with sources and javadoc jars and a POM carrying the Apache 2.0 licence. No remote
-repository is configured; the library is installed for consumers with `./gradlew publishToMavenLocal` and is not yet on
-Maven Central.
+`maven-publish` defines one publication, `mavenJava`, with sources and javadoc jars. Its POM carries everything Maven Central
+requires: name, description, URL, the Apache 2.0 licence, developer and SCM details.
+
+The library is not on Maven Central yet. Consumers install it with `./gradlew publishToMavenLocal`. For the first upload the
+build prepares a Central Portal bundle rather than publishing directly:
+
+1. The only remote repository, `centralStaging`, is a directory, `build/central-staging`, which is deleted before each
+   publish so an old version never ends up in the bundle.
+2. The `signing` plugin signs every file of the publication with the local `gpg` command and its default key
+   (`signing.gnupg.keyName` in `~/.gradle/gradle.properties` selects another). Central rejects unsigned files, so without a
+   secret key the task fails at `signMavenJavaPublication`.
+3. `./gradlew centralBundle` publishes to that directory and zips it, without `maven-metadata` files, into
+   `build/distributions/fixsilentbugsjava-<version>-bundle.zip`. Gradle writes the `.md5`, `.sha1`, `.sha256` and `.sha512`
+   checksums alongside each file.
+4. The maintainer uploads the zip at the Central Portal ("Publish Component") and publishes it there. The `com.ldiamond`
+   namespace is already verified, since ArchitectureUnitTests is published under it.
+
+The build holds no Central credentials, and CI does not publish. `./gradlew build` never signs, so it works without a key.
 
 ## GitHub Actions
 
