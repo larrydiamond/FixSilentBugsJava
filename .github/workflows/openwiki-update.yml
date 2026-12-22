@@ -28,7 +28,12 @@ jobs:
 
       - name: Install OpenWiki
         # mermaid + jsdom are optional; they add high-fidelity validation of Mermaid diagrams. Remove if your wiki has none.
-        run: npm install --global openwiki@0.8.0 mermaid@11.16.0 jsdom@29.1.1
+        # --ignore-scripts stops every dependency's install scripts from running on the runner. The one
+        # OpenWiki needs is better-sqlite3's, which fetches its native driver, so that package alone is rebuilt.
+        run: |
+          npm install --global --ignore-scripts openwiki@0.8.0 mermaid@11.16.0 jsdom@29.1.1
+          cd "$(npm root --global)/openwiki"
+          npm rebuild better-sqlite3
 
       - name: Run OpenWiki
         id: openwiki
