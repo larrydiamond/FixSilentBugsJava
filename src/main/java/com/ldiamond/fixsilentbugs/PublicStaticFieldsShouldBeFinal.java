@@ -43,25 +43,25 @@ public class PublicStaticFieldsShouldBeFinal extends ScanningRecipe<Set<String>>
         return new JavaIsoVisitor<>() {
             @Override
             public J.Assignment visitAssignment(J.Assignment assignment, ExecutionContext ctx) {
-                record(assignment.getVariable());
+                markAssigned(assignment.getVariable());
                 return super.visitAssignment(assignment, ctx);
             }
 
             @Override
             public J.AssignmentOperation visitAssignmentOperation(J.AssignmentOperation assignOp, ExecutionContext ctx) {
-                record(assignOp.getVariable());
+                markAssigned(assignOp.getVariable());
                 return super.visitAssignmentOperation(assignOp, ctx);
             }
 
             @Override
             public J.Unary visitUnary(J.Unary unary, ExecutionContext ctx) {
                 if (unary.getOperator().isModifying()) {
-                    record(unary.getExpression());
+                    markAssigned(unary.getExpression());
                 }
                 return super.visitUnary(unary, ctx);
             }
 
-            private void record(Expression target) {
+            private void markAssigned(Expression target) {
                 String key = FieldModifiers.key(FieldModifiers.fieldOf(target));
                 if (key != null) {
                     assigned.add(key);
