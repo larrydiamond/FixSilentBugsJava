@@ -72,9 +72,10 @@ public class FinalFieldsWithConstantValuesShouldBeStatic extends Recipe {
             return isConstant(inside);
         }
         if (expression instanceof J.Unary unary) {
-            return unary.getOperator() == J.Unary.Type.Negative || unary.getOperator() == J.Unary.Type.Positive ||
-                   unary.getOperator() == J.Unary.Type.Complement || unary.getOperator() == J.Unary.Type.Not
-                    ? isConstant(unary.getExpression()) : false;
+            J.Unary.Type operator = unary.getOperator();
+            return (operator == J.Unary.Type.Negative || operator == J.Unary.Type.Positive ||
+                    operator == J.Unary.Type.Complement || operator == J.Unary.Type.Not) &&
+                   isConstant(unary.getExpression());
         }
         if (expression instanceof J.Binary binary) {
             return isConstant(binary.getLeft()) && isConstant(binary.getRight());
