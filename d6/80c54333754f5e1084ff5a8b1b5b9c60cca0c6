@@ -1,0 +1,53 @@
+README.md
+  s_8c8a9ad37ddfa8::t_bfa8c2b1c28e57 83-93,384-577
+calm.json
+  s_8c8a9ad37ddfa8::t_f14c6d137b678a 38,70-75,133-134,199-208
+src/main/java/com/ldiamond/fixsilentbugs/BareDotShouldNotBeUsedAsRegex.java
+  s_8c8a9ad37ddfa8::t_a5a703eeb9984c 1-56
+src/main/java/com/ldiamond/fixsilentbugs/BigDecimalEqualsShouldBeCompareTo.java
+  s_8c8a9ad37ddfa8::t_20ba5141bba079 1-68
+src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java
+  s_8c8a9ad37ddfa8::t_26e7a8a54e94fe 1-90
+src/main/java/com/ldiamond/fixsilentbugs/CompareToShouldNotReturnIntegerMinValue.java
+  s_8c8a9ad37ddfa8::t_7a84db064982e0 1-74
+src/main/java/com/ldiamond/fixsilentbugs/CreatedExceptionsShouldBeThrown.java
+  s_8c8a9ad37ddfa8::t_f745056fea11c0 1-77
+src/main/java/com/ldiamond/fixsilentbugs/Enclosing.java
+  s_8c8a9ad37ddfa8::t_3efb99fc8edd16 1-52
+src/main/java/com/ldiamond/fixsilentbugs/HardCodedMathConstantsShouldUseMathFields.java
+  s_8c8a9ad37ddfa8::t_9fc804eee7761e 1-77
+src/main/java/com/ldiamond/fixsilentbugs/ImmutableCollectionFactoriesShouldNotHaveDuplicates.java
+  s_8c8a9ad37ddfa8::t_516f4fe91887f4 1-146
+src/main/java/com/ldiamond/fixsilentbugs/PipeAndFileSeparatorShouldBeQuotedInRegex.java
+  s_8c8a9ad37ddfa8::t_af0510387f4313 1-93
+src/main/java/com/ldiamond/fixsilentbugs/RandomIntegersShouldUseNextInt.java
+  s_8c8a9ad37ddfa8::t_65c5c354478536 1-94
+src/main/java/com/ldiamond/fixsilentbugs/RegexArguments.java
+  s_8c8a9ad37ddfa8::t_096966ba433fc6 1-38
+src/main/java/com/ldiamond/fixsilentbugs/ToStringShouldNotReturnNull.java
+  s_8c8a9ad37ddfa8::t_d113f12ed5ebd7 1-60
+src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
+  s_8c8a9ad37ddfa8::t_9d82374313cf88 9,19,65-88
+src/test/java/com/ldiamond/fixsilentbugs/ComparisonsTest.java
+  s_8c8a9ad37ddfa8::t_a4fd4f418fe059 1-258
+src/test/java/com/ldiamond/fixsilentbugs/RegexArgumentsTest.java
+  s_8c8a9ad37ddfa8::t_86dc20f81a7bc5 1-119
+src/test/java/com/ldiamond/fixsilentbugs/ValuesTest.java
+  s_8c8a9ad37ddfa8::t_a624f08eb1dd62 1-321
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d680c54333754f5e1084ff5a8b1b5b9c60cca0c6",
+  "prompts": {},
+  "sessions": {
+    "s_8c8a9ad37ddfa8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_8c8a9ad37ddfa8",
+        "model": "unknown"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
