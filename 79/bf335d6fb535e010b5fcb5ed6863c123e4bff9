@@ -1,0 +1,55 @@
+README.md
+  s_9c7894abbf38bc::t_78b4358fadd85d 105,116-125,869-884,986-1008
+calm.json
+  s_9c7894abbf38bc::t_2c6333918b5996 38,76-81,86,147-148,223-232
+src/main/java/com/ldiamond/fixsilentbugs/CaseInsensitiveRegexShouldUseUnicodeCase.java
+  s_9c7894abbf38bc::t_457f074979c490 1-96
+src/main/java/com/ldiamond/fixsilentbugs/DuplicateCharactersInRegexClassesShouldBeRemoved.java
+  s_9c7894abbf38bc::t_d08c02aa6d8ff9 1-69
+src/main/java/com/ldiamond/fixsilentbugs/EmptyRegexGroupsShouldBeRemoved.java
+  s_9c7894abbf38bc::t_fba64dac521d68 1-38
+src/main/java/com/ldiamond/fixsilentbugs/RedundantRegexAlternativesShouldBeRemoved.java
+  s_9c7894abbf38bc::t_1cbe300f040e8c 1-42
+src/main/java/com/ldiamond/fixsilentbugs/RedundantRegexQuantifiersShouldBeRemoved.java
+  s_9c7894abbf38bc::t_c0650ccdd1ff23 1-30
+src/main/java/com/ldiamond/fixsilentbugs/Regex.java
+  s_9c7894abbf38bc::t_5b2d478c8efda1 1-434
+src/main/java/com/ldiamond/fixsilentbugs/RegexLiterals.java
+  s_9c7894abbf38bc::t_cc410cd58075c2 1-191
+src/main/java/com/ldiamond/fixsilentbugs/RegexQuantifiersAndClassesShouldBeConcise.java
+  s_9c7894abbf38bc::t_87419a63c8d8b3 1-103
+src/main/java/com/ldiamond/fixsilentbugs/RegexSplicing.java
+  s_9c7894abbf38bc::t_20ca9122e91671 1-68
+src/main/java/com/ldiamond/fixsilentbugs/RepeatedRegexSpacesShouldUseQuantifier.java
+  s_9c7894abbf38bc::t_f4b24f5ae18bca 1-56
+src/main/java/com/ldiamond/fixsilentbugs/SingleCharacterAlternationsShouldBeClasses.java
+  s_9c7894abbf38bc::t_24f5bf59c76742 1-67
+src/main/java/com/ldiamond/fixsilentbugs/SingleCharacterClassesShouldBeReplaced.java
+  s_9c7894abbf38bc::t_d25841d3853313 1-39
+src/main/java/com/ldiamond/fixsilentbugs/SuperfluousNonCapturingGroupsShouldBeRemoved.java
+  s_9c7894abbf38bc::t_a75b23a5d2b764 1-45
+src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
+  s_9c7894abbf38bc::t_f9519c0f297929 89-90,105,114-115,124-149
+src/test/java/com/ldiamond/fixsilentbugs/RegexParserTest.java
+  s_9c7894abbf38bc::t_a81dd250a8bbca 1-149
+src/test/java/com/ldiamond/fixsilentbugs/RegexSimplificationsTest.java
+  s_9c7894abbf38bc::t_2d4d72d0c03e95 1-293
+src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
+  s_9c7894abbf38bc::t_d7265d9df3df19 43-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "79bf335d6fb535e010b5fcb5ed6863c123e4bff9",
+  "prompts": {},
+  "sessions": {
+    "s_9c7894abbf38bc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_9c7894abbf38bc",
+        "model": "unknown"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
