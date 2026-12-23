@@ -34,7 +34,13 @@ class SonarRecipeMetadataTest {
                 Arguments.of(new TransactionalMethodsShouldRollBackForCheckedExceptions(), "RSPEC-S8989"),
                 Arguments.of(new RemoveResponseBodyInRestController(), "RSPEC-S6837"),
                 Arguments.of(new BeanValidationConstraintsShouldNotBeOnStaticFields(), "RSPEC-S8954"),
-                Arguments.of(new TestMethodsShouldNotHaveCompetingAnnotations(), "RSPEC-S5967"));
+                Arguments.of(new TestMethodsShouldNotHaveCompetingAnnotations(), "RSPEC-S5967"),
+                Arguments.of(new VolatileCompoundOperationsShouldUseAtomics(), "RSPEC-S3078"),
+                Arguments.of(new DoubleCheckedLockingShouldAssignLast(), "RSPEC-S3064"),
+                Arguments.of(new OverridesOfSynchronizedMethodsShouldBeSynchronized(), "RSPEC-S3551"),
+                Arguments.of(new GettersAndSettersShouldBeSynchronizedInPairs(), "RSPEC-S2886"),
+                Arguments.of(new ReadObjectShouldNotBeSynchronized(), "RSPEC-S2675"),
+                Arguments.of(new ScheduledThreadPoolMaximumSizeShouldNotBeSet(), "RSPEC-S9132"));
     }
 
     @ParameterizedTest

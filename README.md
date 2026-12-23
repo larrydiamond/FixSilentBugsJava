@@ -84,6 +84,12 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | **`FixSilentConcurrencyBugs`** (group) | | |
 | `DoubleCheckedLockingFieldsMustBeVolatile` | Code cleanup | Makes a field lazily initialized with double-checked locking `volatile` |
 | `StaticFormatsAndCalendarsMustBeThreadLocal` | Code cleanup | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` |
+| `VolatileCompoundOperationsShouldUseAtomics` | Sonar `S3078` | Turns a private `volatile int` or `long` updated with `++`, `--`, `+=` or `-=` into an `AtomicInteger` or `AtomicLong` |
+| `DoubleCheckedLockingShouldAssignLast` | Sonar `S3064` | Builds the object in a local variable and assigns the double-checked field last |
+| `OverridesOfSynchronizedMethodsShouldBeSynchronized` | Sonar `S3551` | Makes overrides of `synchronized` methods `synchronized` |
+| `GettersAndSettersShouldBeSynchronizedInPairs` | Sonar `S2886` | Makes a getter `synchronized` when its setter is, and the other way round |
+| `ReadObjectShouldNotBeSynchronized` | Sonar `S2675` | Removes `synchronized` from `readObject`, where it has no effect |
+| `ScheduledThreadPoolMaximumSizeShouldNotBeSet` | Sonar `S9132` | Removes `setMaximumPoolSize(..)` calls on a `ScheduledThreadPoolExecutor`, which ignores them |
 | `CatchBlockErrorLogsMustIncludeException` | Code cleanup | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out |
 | **`FixSilentComparisonAndValueBugs`** (group) | | |
 | `CompareToResultsShouldNotBeCheckedForSpecificValues` | Sonar `S2200` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign |
@@ -476,6 +482,159 @@ public class Report {
 Removing `static` is not enough: the object is still shared between threads when there is one instance of the class,
 such as a Spring bean. Fields that are reassigned, annotated, not private, or already guarded with
 `synchronized (format)` are left alone. For new code, `java.time.format.DateTimeFormatter` is immutable and thread-safe.
+
+### `VolatileCompoundOperationsShouldUseAtomics`
+
+Before:
+
+```java
+private volatile int hits;
+
+void hit() {
+    hits++;   // read, then write: two threads can both add one and lose an update
+}
+
+int hits() {
+    return hits;
+}
+```
+
+After:
+
+```java
+private final AtomicInteger hits = new AtomicInteger();
+
+void hit() {
+    hits.getAndIncrement();
+}
+
+int hits() {
+    return hits.get();
+}
+```
+
+Only private fields are changed, so every use is in the class. A field used with `*=` or another operator that has no
+atomic equivalent, or assigned inside a larger expression, is left alone.
+
+### `DoubleCheckedLockingShouldAssignLast`
+
+Before:
+
+```java
+if (config == null) {
+    synchronized (this) {
+        if (config == null) {
+            config = new Config();
+            config.load();   // other threads can already see config, not yet loaded
+        }
+    }
+}
+```
+
+After:
+
+```java
+if (config == null) {
+    synchronized (this) {
+        if (config == null) {
+            Config configLocal = new Config();
+            configLocal.load();
+            config = configLocal;
+        }
+    }
+}
+```
+
+Blocks that return, throw, break or continue after the assignment, or assign the field again, are left alone. The
+field still needs to be `volatile`, which `DoubleCheckedLockingFieldsMustBeVolatile` adds.
+
+### `OverridesOfSynchronizedMethodsShouldBeSynchronized`
+
+Before:
+
+```java
+class SavingsAccount extends Account {
+    @Override
+    public void deposit(int amount) {   // Account.deposit is synchronized; this one isn't
+        balance += amount;
+    }
+}
+```
+
+After:
+
+```java
+class SavingsAccount extends Account {
+    @Override
+    public synchronized void deposit(int amount) {
+        balance += amount;
+    }
+}
+```
+
+### `GettersAndSettersShouldBeSynchronizedInPairs`
+
+Before:
+
+```java
+public synchronized void setName(String name) {
+    this.name = name;
+}
+
+public String getName() {   // can go on returning the old name after another thread set a new one
+    return name;
+}
+```
+
+After:
+
+```java
+public synchronized void setName(String name) {
+    this.name = name;
+}
+
+public synchronized String getName() {
+    return name;
+}
+```
+
+Only simple accessors count: a getter whose only statement is `return field;` and a setter whose only statement assigns
+its parameter to the field.
+
+### `ReadObjectShouldNotBeSynchronized`
+
+Before:
+
+```java
+private synchronized void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+    in.defaultReadObject();
+}
+```
+
+After:
+
+```java
+private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+    in.defaultReadObject();
+}
+```
+
+### `ScheduledThreadPoolMaximumSizeShouldNotBeSet`
+
+Before:
+
+```java
+ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(2);
+scheduler.setMaximumPoolSize(10);   // the pool never grows past 2
+```
+
+After:
+
+```java
+ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(2);
+```
+
+If the pool needs more threads, raise its core pool size instead.
 
 ### `CatchBlockErrorLogsMustIncludeException`
 

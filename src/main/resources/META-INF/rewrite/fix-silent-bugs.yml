@@ -62,13 +62,22 @@ name: com.ldiamond.fixsilentbugs.FixSilentConcurrencyBugs
 displayName: Stop sharing objects unsafely between threads
 description: >-
   Code that is correct on one thread can return wrong results under load without ever throwing.
-  Makes double-checked locking fields volatile and gives each thread its own copy of static
-  Format and Calendar objects.
+  Makes double-checked locking fields volatile and assigns them last, gives each thread its own copy of
+  static Format and Calendar objects, turns volatile counters into atomics, and makes synchronized
+  overrides and getter and setter pairs take the same lock. Also removes synchronization that has no
+  effect: synchronized readObject methods and setMaximumPoolSize on a ScheduledThreadPoolExecutor.
+  Fixes SonarQube rules S3078, S3064, S3551, S2886, S2675 and S9132.
 tags:
   - concurrency
 recipeList:
   - com.ldiamond.fixsilentbugs.DoubleCheckedLockingFieldsMustBeVolatile
   - com.ldiamond.fixsilentbugs.StaticFormatsAndCalendarsMustBeThreadLocal
+  - com.ldiamond.fixsilentbugs.VolatileCompoundOperationsShouldUseAtomics
+  - com.ldiamond.fixsilentbugs.DoubleCheckedLockingShouldAssignLast
+  - com.ldiamond.fixsilentbugs.OverridesOfSynchronizedMethodsShouldBeSynchronized
+  - com.ldiamond.fixsilentbugs.GettersAndSettersShouldBeSynchronizedInPairs
+  - com.ldiamond.fixsilentbugs.ReadObjectShouldNotBeSynchronized
+  - com.ldiamond.fixsilentbugs.ScheduledThreadPoolMaximumSizeShouldNotBeSet
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.FixSilentComparisonAndValueBugs

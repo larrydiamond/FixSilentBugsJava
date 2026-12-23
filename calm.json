@@ -59,7 +59,7 @@
       "unique-id": "concurrency-recipes",
       "node-type": "service",
       "name": "Concurrency recipes",
-      "description": "DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal fix code that is correct on one thread but returns wrong results under concurrent load: double-checked locking without volatile, and static Format and Calendar objects shared between threads."
+      "description": "DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal fix code that is correct on one thread but returns wrong results under concurrent load: double-checked locking without volatile, and static Format and Calendar objects shared between threads. VolatileCompoundOperationsShouldUseAtomics, DoubleCheckedLockingShouldAssignLast, OverridesOfSynchronizedMethodsShouldBeSynchronized and GettersAndSettersShouldBeSynchronizedInPairs fix lost updates, half-initialized objects and missing locks; ReadObjectShouldNotBeSynchronized and ScheduledThreadPoolMaximumSizeShouldNotBeSet remove synchronization and pool settings that have no effect."
     },
     {
       "unique-id": "logging-recipes",
