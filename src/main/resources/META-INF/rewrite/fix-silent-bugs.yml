@@ -86,8 +86,8 @@ description: >-
   Code that compiles and usually works, but gives wrong answers for some inputs: compareTo results checked for
   1 or -1, compareTo returning Integer.MIN_VALUE, BigDecimal compared with equals, duplicates in Set.of and
   Map.of, "." "|" and File.separator used as regular expressions, toString returning null, exceptions created
-  but never thrown, integers scaled from nextDouble, and hand-typed approximations of pi and e. Fixes the
-  matching SonarQube Java rules.
+  but never thrown, integers scaled from nextDouble, hand-typed approximations of pi and e, and
+  case-insensitive regexes that only fold ASCII letters. Fixes the matching SonarQube Java rules.
 tags:
   - bugs
   - sonar
@@ -102,6 +102,7 @@ recipeList:
   - com.ldiamond.fixsilentbugs.CreatedExceptionsShouldBeThrown
   - com.ldiamond.fixsilentbugs.RandomIntegersShouldUseNextInt
   - com.ldiamond.fixsilentbugs.HardCodedMathConstantsShouldUseMathFields
+  - com.ldiamond.fixsilentbugs.CaseInsensitiveRegexShouldUseUnicodeCase
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.CodeCleanups
@@ -110,7 +111,8 @@ description: >-
   Cleanups rather than bug fixes, so not part of FixSilentBugs: removes printStackTrace() of an
   exception that is already logged, makes final fields with constant values static, makes
   public static fields final when nothing reassigns them, and removes annotations that have no
-  effect: @ResponseBody in a @RestController and Bean Validation constraints on static fields.
+  effect: @ResponseBody in a @RestController and Bean Validation constraints on static fields. Also
+  runs SimplifyRegularExpressions.
 tags:
   - cleanup
 recipeList:
@@ -119,3 +121,29 @@ recipeList:
   - com.ldiamond.fixsilentbugs.PublicStaticFieldsShouldBeFinal
   - com.ldiamond.fixsilentbugs.RemoveResponseBodyInRestController
   - com.ldiamond.fixsilentbugs.BeanValidationConstraintsShouldNotBeOnStaticFields
+  - com.ldiamond.fixsilentbugs.SimplifyRegularExpressions
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.SimplifyRegularExpressions
+displayName: Simplify regular expressions
+description: >-
+  Rewrites regex string literals passed to Pattern.compile, Pattern.matches, String.matches, split,
+  replaceAll and replaceFirst into simpler forms that match exactly the same text: drops {1} and empty
+  or superfluous non-capturing groups, uses shorthands such as \d and +, turns single-character classes
+  and alternations into the simpler form, removes repeated characters and alternatives, and counts
+  repeated spaces. Regexes using syntax the recipes don't parse, or the LITERAL or COMMENTS flags, are left
+  alone. Fixes the matching SonarQube Java rules. A cleanup, run by CodeCleanups.
+tags:
+  - cleanup
+  - regex
+  - sonar
+recipeList:
+  - com.ldiamond.fixsilentbugs.RedundantRegexQuantifiersShouldBeRemoved
+  - com.ldiamond.fixsilentbugs.RegexQuantifiersAndClassesShouldBeConcise
+  - com.ldiamond.fixsilentbugs.SingleCharacterClassesShouldBeReplaced
+  - com.ldiamond.fixsilentbugs.SuperfluousNonCapturingGroupsShouldBeRemoved
+  - com.ldiamond.fixsilentbugs.EmptyRegexGroupsShouldBeRemoved
+  - com.ldiamond.fixsilentbugs.DuplicateCharactersInRegexClassesShouldBeRemoved
+  - com.ldiamond.fixsilentbugs.SingleCharacterAlternationsShouldBeClasses
+  - com.ldiamond.fixsilentbugs.RepeatedRegexSpacesShouldUseQuantifier
+  - com.ldiamond.fixsilentbugs.RedundantRegexAlternativesShouldBeRemoved
