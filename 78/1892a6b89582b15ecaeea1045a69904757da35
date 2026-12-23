@@ -1,0 +1,49 @@
+README.md
+  s_f4b27abbd570f8::t_e222f6111d406f 74,79-82,107-108,162-182,291-383,760-799
+build.gradle.kts
+  s_f4b27abbd570f8::t_faf7a8e838f57b 48-49
+calm.json
+  s_f4b27abbd570f8::t_2b52d285b19eaa 44,50,70-75,140-141,206-215
+gradle/libs.versions.toml
+  s_f4b27abbd570f8::t_81c4e10ca15b03 8-9,33-34
+src/main/java/com/ldiamond/fixsilentbugs/BeanValidationConstraintsShouldNotBeOnStaticFields.java
+  s_f4b27abbd570f8::t_03076a5fbbb703 1-75
+src/main/java/com/ldiamond/fixsilentbugs/ClassModifiers.java
+  s_f4b27abbd570f8::t_beedcd1d9db7b2 1-86
+src/main/java/com/ldiamond/fixsilentbugs/ConfigurationClassesMustNotBeFinal.java
+  s_f4b27abbd570f8::t_a5b5957fba4e09 1-61
+src/main/java/com/ldiamond/fixsilentbugs/JpaEntitiesMustNotBeFinal.java
+  s_f4b27abbd570f8::t_8f2094e691fbad 1-70
+src/main/java/com/ldiamond/fixsilentbugs/RemoveResponseBodyInRestController.java
+  s_f4b27abbd570f8::t_2b564d08efa3d3 1-54
+src/main/java/com/ldiamond/fixsilentbugs/RequestMappingMethodsMustNotBePrivate.java
+  s_f4b27abbd570f8::t_b8899cfa7cedb7 1-59
+src/main/java/com/ldiamond/fixsilentbugs/TestMethodsShouldNotHaveCompetingAnnotations.java
+  s_f4b27abbd570f8::t_3842c7724dadf0 1-62
+src/main/java/com/ldiamond/fixsilentbugs/TransactionalMethodsShouldRollBackForCheckedExceptions.java
+  s_f4b27abbd570f8::t_40ff9ae1ce32c7 1-163
+src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
+  s_f4b27abbd570f8::t_70fb7f1620b1d8 25-27,35,42-44,46-47,55-58,99,102-104,111-112
+src/test/java/com/ldiamond/fixsilentbugs/CompetingTestAnnotationsTest.java
+  s_f4b27abbd570f8::t_fa9629e6624833 1-103
+src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
+  s_f4b27abbd570f8::t_c63c5e85cc5444 1-48
+src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java
+  s_f4b27abbd570f8::t_0fea7fd06429f3 1-472
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "781892a6b89582b15ecaeea1045a69904757da35",
+  "prompts": {},
+  "sessions": {
+    "s_f4b27abbd570f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f4b27abbd570f8",
+        "model": "unknown"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
