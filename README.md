@@ -123,6 +123,16 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `SingleCharacterAlternationsShouldBeClasses` | Sonar `S6035` | Replaces `a\|b\|c` with `[abc]` |
 | `RepeatedRegexSpacesShouldUseQuantifier` | Sonar `S6326` | Replaces several spaces in a row with ` {n}` |
 | `RedundantRegexAlternativesShouldBeRemoved` | Sonar `S5855` | Removes an alternative that repeats an earlier one, as in `cat\|dog\|cat` |
+| **`RemoveRedundantJavaCode`** (group) | | |
+| `RedundantRecordMembersShouldBeRemoved` | Sonar `S6207` | Removes record constructors and accessors that only repeat the generated ones |
+| `PermitsShouldBeOmittedForSubclassesInTheSameFile` | Sonar `S6217` | Removes a `permits` clause listing only subclasses in the same file |
+| `RecordsShouldNotSetSerialVersionUidToZero` | Sonar `S6219` | Removes `serialVersionUID = 0L` from records |
+| `ArrowCasesShouldNotEndWithBreak` | Sonar `S6205` | Removes the `break;` that ends an arrow-style `case` block |
+| `FloatLiteralsShouldNotBeCastFromDouble` | Sonar `S9386` | Replaces `(float) 1.5` with `1.5f` |
+| `ArrayInitializersShouldUseShorthand` | Sonar `S9439` | Replaces `int[] a = new int[]{1, 2}` with `int[] a = {1, 2}` |
+| `QualifiedThisShouldNotBeUsedUnnecessarily` | Sonar `S9434` | Replaces `Outer.this` with `this` inside `Outer` itself |
+| `RedundantAbstractMethodsShouldBeRemoved` | Sonar `S3038` | Removes abstract methods that repeat an interface method unchanged |
+| `RedundantSupertypesShouldBeRemoved` | Sonar `S1939` | Removes `extends Object` and interfaces already inherited |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
@@ -1005,6 +1015,50 @@ hexadecimal or Unicode escapes, or nested and intersected classes), the `LITERAL
 aren't `Pattern` constants. They also leave alone any change that would renumber capturing groups or merge a back
 reference with a following digit. Every rewritten regex is checked to compile, and every rewritten character class is
 checked to match exactly the same characters as before.
+
+### `RemoveRedundantJavaCode`
+
+The nine recipes each remove one kind of repetition:
+
+```java
+// Before
+record Point(int x, int y) {
+    Point {
+    }
+
+    public int x() {
+        return x;
+    }
+}
+
+sealed interface Shape permits Circle, Square { }   // Circle and Square are in this file
+
+class Names extends ArrayList<String> implements List<String> { }
+
+float half = (float) 0.5;
+int[] sizes = new int[]{1, 2, 3};
+
+// After
+record Point(int x, int y) {
+}
+
+sealed interface Shape { }
+
+class Names extends ArrayList<String> { }
+
+float half = 0.5f;
+int[] sizes = {1, 2, 3};
+```
+
+Each one is conservative:
+
+- Record members and abstract methods with comments, or annotations other than `@Override`, are kept. A canonical
+  constructor is removed only when every statement is `this.x = x;`.
+- `(float) 0.1` becomes `0.1f` only when both give exactly the same `float`.
+- Array shorthand is used only when the declared type equals the array type, never with `var`.
+- `Outer.this` is kept inside anonymous classes, where `this` would mean the anonymous instance.
+- Removing an inherited interface from `implements` changes what `Class.getInterfaces()` returns. That only matters to
+  code that reflects on the interfaces a class declares directly.
 
 ## Code cleanup rules that OpenRewrite already fixes
 
