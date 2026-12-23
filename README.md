@@ -80,6 +80,17 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `DoubleCheckedLockingFieldsMustBeVolatile` | Code cleanup | Makes a field lazily initialized with double-checked locking `volatile` |
 | `StaticFormatsAndCalendarsMustBeThreadLocal` | Code cleanup | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` |
 | `CatchBlockErrorLogsMustIncludeException` | Code cleanup | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out |
+| **`FixSilentComparisonAndValueBugs`** (group) | | |
+| `CompareToResultsShouldNotBeCheckedForSpecificValues` | Sonar `S2200` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign |
+| `CompareToShouldNotReturnIntegerMinValue` | Sonar `S2167` | Replaces `return Integer.MIN_VALUE;` with `return -1;` in `compareTo` and `compare` |
+| `BigDecimalEqualsShouldBeCompareTo` | Sonar `S9351` | Replaces `a.equals(b)` with `a.compareTo(b) == 0` for two `BigDecimal`s, so 2.0 equals 2.00 |
+| `ImmutableCollectionFactoriesShouldNotHaveDuplicates` | Sonar `S9361` | Removes repeated elements from `Set.of` and repeated key-value pairs from `Map.of`, which throw at runtime |
+| `BareDotShouldNotBeUsedAsRegex` | Sonar `S9353` | Replaces the regex `"."` with `"\\."` in `split`, `replaceAll` and `replaceFirst` |
+| `PipeAndFileSeparatorShouldBeQuotedInRegex` | Sonar `S2639` | Replaces the regex `"\|"` with `"\\\|"` and `File.separator` with `Pattern.quote(File.separator)` in the same methods |
+| `ToStringShouldNotReturnNull` | Sonar `S2225` | Replaces `return null;` with `return "";` in `toString()` |
+| `CreatedExceptionsShouldBeThrown` | Sonar `S3984` | Adds the missing `throw` to a statement that only creates a `RuntimeException` or `Error` |
+| `RandomIntegersShouldUseNextInt` | Sonar `S2140` | Replaces `(int) (random.nextDouble() * 6)` with `random.nextInt(6)` |
+| `HardCodedMathConstantsShouldUseMathFields` | Sonar `S9133` | Replaces `3.14`, `3.14159`, `2.718` and other cut-short π and e with `Math.PI` and `Math.E` |
 
 `CodeCleanups` is a separate group of cleanups rather than bug fixes, so `FixSilentBugs` does not run it:
 
@@ -369,6 +380,200 @@ try {
 
 SLF4J and Log4j 2 log a `Throwable` passed as the last argument as the exception, after filling any `{}` placeholders.
 Calls that already pass a `Throwable`, and calls inside a lambda or class within the catch block, are left alone.
+
+### `CompareToResultsShouldNotBeCheckedForSpecificValues`
+
+Before:
+
+```java
+if (version.compareTo(minimum) == -1) {   // String.compareTo returns -2 for "1.2" vs "1.4"
+    upgrade();
+}
+```
+
+After:
+
+```java
+if (version.compareTo(minimum) < 0) {
+    upgrade();
+}
+```
+
+Covers `Comparable.compareTo` and `Comparator.compare`, with the 1 or -1 on either side of `==` or `!=`.
+
+### `CompareToShouldNotReturnIntegerMinValue`
+
+Before:
+
+```java
+public int compareTo(Task other) {
+    if (other == null) {
+        return Integer.MIN_VALUE;   // -compareTo(..) to reverse the order is still MIN_VALUE
+    }
+    return Integer.compare(priority, other.priority);
+}
+```
+
+After:
+
+```java
+public int compareTo(Task other) {
+    if (other == null) {
+        return -1;
+    }
+    return Integer.compare(priority, other.priority);
+}
+```
+
+Only `return` statements directly in an `int compareTo(T)` or `int compare(T, T)` method are changed.
+
+### `BigDecimalEqualsShouldBeCompareTo`
+
+Before:
+
+```java
+if (!total.equals(paid)) {   // false for 10.0 and 10.00
+    sendReminder();
+}
+```
+
+After:
+
+```java
+if (!(total.compareTo(paid) == 0)) {
+    sendReminder();
+}
+```
+
+Both sides must be `BigDecimal`. `compareTo` throws a `NullPointerException` for a null argument where `equals`
+returns `false`, so check the argument can't be null. `Objects.equals(a, b)` is left alone.
+
+### `ImmutableCollectionFactoriesShouldNotHaveDuplicates`
+
+Before:
+
+```java
+static final Set<String> CODES = Set.of("EUR", "USD", "EUR");   // IllegalArgumentException when the class loads
+```
+
+After:
+
+```java
+static final Set<String> CODES = Set.of("EUR", "USD");
+```
+
+Only literals, variables and fields count as duplicates. A `Map.of` key repeated with a different value is left alone.
+
+### `BareDotShouldNotBeUsedAsRegex`
+
+Before:
+
+```java
+String[] parts = version.split(".");   // always an empty array
+```
+
+After:
+
+```java
+String[] parts = version.split("\\.");
+```
+
+### `PipeAndFileSeparatorShouldBeQuotedInRegex`
+
+Before:
+
+```java
+String[] cells = row.split("|");                 // splits between every character
+String[] dirs = path.split(File.separator);      // PatternSyntaxException on Windows
+```
+
+After:
+
+```java
+String[] cells = row.split("\\|");
+String[] dirs = path.split(Pattern.quote(File.separator));
+```
+
+### `ToStringShouldNotReturnNull`
+
+Before:
+
+```java
+public String toString() {
+    if (name == null) {
+        return null;   // "Hello " + user prints "Hello null"; user.toString().trim() throws
+    }
+    return name;
+}
+```
+
+After:
+
+```java
+public String toString() {
+    if (name == null) {
+        return "";
+    }
+    return name;
+}
+```
+
+Returns inside lambdas and anonymous classes in the method are left alone.
+
+### `CreatedExceptionsShouldBeThrown`
+
+Before:
+
+```java
+if (amount < 0) {
+    new IllegalArgumentException("negative amount");   // created, never thrown
+}
+```
+
+After:
+
+```java
+if (amount < 0) {
+    throw new IllegalArgumentException("negative amount");
+}
+```
+
+Only unchecked exceptions, and only when the statement is the last in its block or the body of an `if` or `else`, so
+the change never needs a `throws` clause or makes code unreachable.
+
+### `RandomIntegersShouldUseNextInt`
+
+Before:
+
+```java
+int face = (int) (random.nextDouble() * 6);
+```
+
+After:
+
+```java
+int face = random.nextInt(6);
+```
+
+Covers `Random` and its subclasses, with `nextDouble()` or `nextFloat()`. Only positive integer literal bounds are
+changed, because `nextInt` throws for a bound of zero or less.
+
+### `HardCodedMathConstantsShouldUseMathFields`
+
+Before:
+
+```java
+double area = 3.14159 * r * r;
+```
+
+After:
+
+```java
+double area = Math.PI * r * r;
+```
+
+A `double` literal counts when its digits are the start of π (at least `3.14`) or of e (at least `2.718`). Rounded
+values such as `3.1416` and `float` literals are left alone.
 
 ### `RemovePrintStackTraceOfLoggedException`
 

@@ -35,7 +35,7 @@
       "unique-id": "composite-recipes",
       "node-type": "service",
       "name": "Composite recipes",
-      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs every bug fix, FixSilentJUnit5Bugs, FixSilentSpringProxyBugs and FixSilentConcurrencyBugs run one group, and CodeCleanups runs the cleanups that are not bug fixes. They are the names consumers activate."
+      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs every bug fix, FixSilentJUnit5Bugs, FixSilentSpringProxyBugs, FixSilentConcurrencyBugs and FixSilentComparisonAndValueBugs run one group, and CodeCleanups runs the cleanups that are not bug fixes. They are the names consumers activate."
     },
     {
       "unique-id": "junit5-recipes",
@@ -66,6 +66,12 @@
       "node-type": "service",
       "name": "Logging recipes",
       "description": "CatchBlockErrorLogsMustIncludeException adds the caught exception to error logs that leave it out, a silent bug fix; RemovePrintStackTraceOfLoggedException removes printStackTrace() of an exception that is already logged, a cleanup."
+    },
+    {
+      "unique-id": "comparison-and-value-recipes",
+      "node-type": "service",
+      "name": "Comparison and value recipes",
+      "description": "Ten recipes for SonarQube Java rules whose code compiles and usually works but gives wrong answers for some inputs, such as compareTo results checked for exactly 1 or -1, BigDecimal compared with equals, \".\" used as a regular expression and exceptions created without throw. Each fix changes behaviour on purpose, to what the code evidently meant."
     },
     {
       "unique-id": "field-modifier-recipes",
@@ -124,7 +130,8 @@
             "optional-null-recipe",
             "concurrency-recipes",
             "logging-recipes",
-            "field-modifier-recipes"
+            "field-modifier-recipes",
+            "comparison-and-value-recipes"
           ]
         }
       }
@@ -188,6 +195,16 @@
         }
       },
       "description": "CodeCleanups runs the field modifier recipes."
+    },
+    {
+      "unique-id": "composite-runs-comparison-and-value-recipes",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "comparison-and-value-recipes" }
+        }
+      },
+      "description": "FixSilentBugs and FixSilentComparisonAndValueBugs run the comparison and value recipes."
     },
     {
       "unique-id": "library-built-on-openrewrite",
