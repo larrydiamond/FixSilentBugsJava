@@ -1,0 +1,43 @@
+README.md
+  s_40494c218bcc53::t_f779cc582e7004 87-92,486-638
+calm.json
+  s_40494c218bcc53::t_a89058dca8dac5 62
+src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingShouldAssignLast.java
+  s_40494c218bcc53::t_ff739f36069c00 1-241
+src/main/java/com/ldiamond/fixsilentbugs/FieldModifiers.java
+  s_40494c218bcc53::t_aadf8e470550b6 106
+src/main/java/com/ldiamond/fixsilentbugs/GettersAndSettersShouldBeSynchronizedInPairs.java
+  s_40494c218bcc53::t_e04e0cddabdcfd 1-117
+src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java
+  s_40494c218bcc53::t_f6e31fd554064b 74-99
+src/main/java/com/ldiamond/fixsilentbugs/OverridesOfSynchronizedMethodsShouldBeSynchronized.java
+  s_40494c218bcc53::t_4cfa9f1d0c8f57 1-57
+src/main/java/com/ldiamond/fixsilentbugs/ReadObjectShouldNotBeSynchronized.java
+  s_40494c218bcc53::t_3380a3b94489bc 1-56
+src/main/java/com/ldiamond/fixsilentbugs/ScheduledThreadPoolMaximumSizeShouldNotBeSet.java
+  s_40494c218bcc53::t_eeb1944f0639ff 1-57
+src/main/java/com/ldiamond/fixsilentbugs/VolatileCompoundOperationsShouldUseAtomics.java
+  s_40494c218bcc53::t_44fda646bd9ac0 1-257
+src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
+  s_40494c218bcc53::t_6901191132247e 65-69,75-80
+src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
+  s_40494c218bcc53::t_991fa1422121ab 37-43
+src/test/java/com/ldiamond/fixsilentbugs/SynchronizationTest.java
+  s_40494c218bcc53::t_579427188c368c 1-634
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "57013ae609c9351b40682a88581c89986e081b87",
+  "prompts": {},
+  "sessions": {
+    "s_40494c218bcc53": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_40494c218bcc53",
+        "model": "unknown"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
