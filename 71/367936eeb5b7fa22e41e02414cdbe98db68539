@@ -1,0 +1,45 @@
+README.md
+  s_3259308f3ce695::t_95c1b0655334bd 126-135,1019-1062
+calm.json
+  s_3259308f3ce695::t_58d73ce8c5aed0 38,82-87,154-155,240-249
+src/main/java/com/ldiamond/fixsilentbugs/ArrayInitializersShouldUseShorthand.java
+  s_3259308f3ce695::t_60ccb046367be1 1-64
+src/main/java/com/ldiamond/fixsilentbugs/ArrowCasesShouldNotEndWithBreak.java
+  s_3259308f3ce695::t_c4ce156e39b6bc 1-53
+src/main/java/com/ldiamond/fixsilentbugs/FloatLiteralsShouldNotBeCastFromDouble.java
+  s_3259308f3ce695::t_c08ec586058a1b 1-61
+src/main/java/com/ldiamond/fixsilentbugs/PermitsShouldBeOmittedForSubclassesInTheSameFile.java
+  s_3259308f3ce695::t_d0289431c10335 1-73
+src/main/java/com/ldiamond/fixsilentbugs/QualifiedThisShouldNotBeUsedUnnecessarily.java
+  s_3259308f3ce695::t_d6ce0c0fb45bda 1-59
+src/main/java/com/ldiamond/fixsilentbugs/RecordsShouldNotSetSerialVersionUidToZero.java
+  s_3259308f3ce695::t_f918e7331c17fe 1-58
+src/main/java/com/ldiamond/fixsilentbugs/RedundantAbstractMethodsShouldBeRemoved.java
+  s_3259308f3ce695::t_2b1bafce6dfc87 1-83
+src/main/java/com/ldiamond/fixsilentbugs/RedundantRecordMembersShouldBeRemoved.java
+  s_3259308f3ce695::t_0a95232009fd02 1-140
+src/main/java/com/ldiamond/fixsilentbugs/RedundantSupertypesShouldBeRemoved.java
+  s_3259308f3ce695::t_9458cc3b9ffb11 1-97
+src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
+  s_3259308f3ce695::t_44ac025a48a6b5 115,125,151-174
+src/test/java/com/ldiamond/fixsilentbugs/RedundantJavaCodeTest.java
+  s_3259308f3ce695::t_34713f0486f715 1-567
+src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
+  s_3259308f3ce695::t_22148bed1275bb 53-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71367936eeb5b7fa22e41e02414cdbe98db68539",
+  "prompts": {},
+  "sessions": {
+    "s_3259308f3ce695": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_3259308f3ce695",
+        "model": "unknown"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
