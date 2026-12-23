@@ -45,6 +45,8 @@ dependencies {
     testRuntimeOnly(libs.jspecify)
     testRuntimeOnly(libs.jakarta.annotation.api)
     testRuntimeOnly(libs.jsr305)
+    testRuntimeOnly(libs.jakarta.persistence.api)
+    testRuntimeOnly(libs.jakarta.validation.api)
     testRuntimeOnly(libs.slf4j.api)
     testRuntimeOnly(libs.log4j.api)
 }

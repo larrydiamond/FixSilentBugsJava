@@ -22,8 +22,9 @@ type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.FixSilentJUnit5Bugs
 displayName: Make JUnit 5 run the tests it silently skips
 description: >-
-  JUnit Jupiter silently skips test methods that are static or private. Fixes ArchitectureUnitTests
-  rules JUNIT5_TESTS_CANT_BE_STATIC and JUNIT5_TESTS_CANT_BE_PRIVATE.
+  JUnit Jupiter silently skips test methods that are static or private, and runs a method once more
+  for each extra test annotation it carries. Fixes ArchitectureUnitTests rules JUNIT5_TESTS_CANT_BE_STATIC
+  and JUNIT5_TESTS_CANT_BE_PRIVATE, and SonarQube rule S5967.
 tags:
   - architectureunittests
   - junit
@@ -31,15 +32,19 @@ tags:
 recipeList:
   - com.ldiamond.fixsilentbugs.JUnit5TestsCantBeStatic
   - com.ldiamond.fixsilentbugs.JUnit5TestsCantBePrivate
+  - com.ldiamond.fixsilentbugs.TestMethodsShouldNotHaveCompetingAnnotations
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.FixSilentSpringProxyBugs
 displayName: Make Spring proxy annotations take effect
 description: >-
   Spring applies @Transactional, @Async, @Cacheable, @PreAuthorize and similar annotations through a
-  proxy, and silently ignores them when the proxy is bypassed. Fixes ArchitectureUnitTests rules
+  proxy, and silently ignores them when the proxy is bypassed. Also makes @Transactional roll back for
+  the checked exceptions a method declares, and lets Spring and JPA providers subclass @RequestMapping
+  methods, @Configuration classes and entities. Fixes ArchitectureUnitTests rules
   METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC, SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC
-  and SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS.
+  and SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS, and SonarQube rules S3751, S9021,
+  S8947 and S8989.
 tags:
   - architectureunittests
   - spring
@@ -47,6 +52,10 @@ recipeList:
   - com.ldiamond.fixsilentbugs.AsyncMethodsMustBePublic
   - com.ldiamond.fixsilentbugs.SpringProxiedMethodsMustNotBePrivateFinalOrStatic
   - com.ldiamond.fixsilentbugs.SpringProxiedMethodsShouldNotBeCalledInsideSameClass
+  - com.ldiamond.fixsilentbugs.RequestMappingMethodsMustNotBePrivate
+  - com.ldiamond.fixsilentbugs.ConfigurationClassesMustNotBeFinal
+  - com.ldiamond.fixsilentbugs.JpaEntitiesMustNotBeFinal
+  - com.ldiamond.fixsilentbugs.TransactionalMethodsShouldRollBackForCheckedExceptions
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.FixSilentConcurrencyBugs
@@ -87,14 +96,17 @@ recipeList:
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.CodeCleanups
-displayName: Logging and field declaration cleanups
+displayName: Logging, field declaration and annotation cleanups
 description: >-
   Cleanups rather than bug fixes, so not part of FixSilentBugs: removes printStackTrace() of an
-  exception that is already logged, makes final fields with constant values static, and makes
-  public static fields final when nothing reassigns them.
+  exception that is already logged, makes final fields with constant values static, makes
+  public static fields final when nothing reassigns them, and removes annotations that have no
+  effect: @ResponseBody in a @RestController and Bean Validation constraints on static fields.
 tags:
   - cleanup
 recipeList:
   - com.ldiamond.fixsilentbugs.RemovePrintStackTraceOfLoggedException
   - com.ldiamond.fixsilentbugs.FinalFieldsWithConstantValuesShouldBeStatic
   - com.ldiamond.fixsilentbugs.PublicStaticFieldsShouldBeFinal
+  - com.ldiamond.fixsilentbugs.RemoveResponseBodyInRestController
+  - com.ldiamond.fixsilentbugs.BeanValidationConstraintsShouldNotBeOnStaticFields

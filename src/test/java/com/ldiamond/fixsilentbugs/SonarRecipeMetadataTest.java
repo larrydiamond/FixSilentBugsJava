@@ -1,0 +1,48 @@
+package com.ldiamond.fixsilentbugs;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.openrewrite.Recipe;
+
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Each recipe that fixes a SonarQube rule names the rule in its tags, so it can be found from the Sonar issue.
+ */
+class SonarRecipeMetadataTest {
+
+    static Stream<Arguments> recipes() {
+        return Stream.of(
+                Arguments.of(new CompareToResultsShouldNotBeCheckedForSpecificValues(), "RSPEC-S2200"),
+                Arguments.of(new CompareToShouldNotReturnIntegerMinValue(), "RSPEC-S2167"),
+                Arguments.of(new BigDecimalEqualsShouldBeCompareTo(), "RSPEC-S9351"),
+                Arguments.of(new ImmutableCollectionFactoriesShouldNotHaveDuplicates(), "RSPEC-S9361"),
+                Arguments.of(new BareDotShouldNotBeUsedAsRegex(), "RSPEC-S9353"),
+                Arguments.of(new PipeAndFileSeparatorShouldBeQuotedInRegex(), "RSPEC-S2639"),
+                Arguments.of(new ToStringShouldNotReturnNull(), "RSPEC-S2225"),
+                Arguments.of(new CreatedExceptionsShouldBeThrown(), "RSPEC-S3984"),
+                Arguments.of(new RandomIntegersShouldUseNextInt(), "RSPEC-S2140"),
+                Arguments.of(new HardCodedMathConstantsShouldUseMathFields(), "RSPEC-S9133"),
+                Arguments.of(new RequestMappingMethodsMustNotBePrivate(), "RSPEC-S3751"),
+                Arguments.of(new ConfigurationClassesMustNotBeFinal(), "RSPEC-S9021"),
+                Arguments.of(new JpaEntitiesMustNotBeFinal(), "RSPEC-S8947"),
+                Arguments.of(new TransactionalMethodsShouldRollBackForCheckedExceptions(), "RSPEC-S8989"),
+                Arguments.of(new RemoveResponseBodyInRestController(), "RSPEC-S6837"),
+                Arguments.of(new BeanValidationConstraintsShouldNotBeOnStaticFields(), "RSPEC-S8954"),
+                Arguments.of(new TestMethodsShouldNotHaveCompetingAnnotations(), "RSPEC-S5967"));
+    }
+
+    @ParameterizedTest
+    @MethodSource("recipes")
+    void namesItsSonarRule(Recipe recipe, String rule) {
+        assertEquals(1, recipe.getTags().size());
+        assertTrue(recipe.getTags().contains(rule));
+        assertFalse(recipe.getDisplayName().isBlank());
+        assertTrue(recipe.getDescription().endsWith("."), recipe.getDescription());
+    }
+}

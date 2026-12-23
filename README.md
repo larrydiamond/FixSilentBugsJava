@@ -71,10 +71,15 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | **`FixSilentJUnit5Bugs`** (group) | | |
 | `JUnit5TestsCantBeStatic` | `JUNIT5_TESTS_CANT_BE_STATIC` | Removes `static` from `@Test`, `@RepeatedTest`, `@TestFactory`, `@TestTemplate` and `@ParameterizedTest` methods |
 | `JUnit5TestsCantBePrivate` | `JUNIT5_TESTS_CANT_BE_PRIVATE` | Makes those test methods package-private |
+| `TestMethodsShouldNotHaveCompetingAnnotations` | Sonar `S5967` | Removes `@Test` from methods that also have `@ParameterizedTest`, `@RepeatedTest`, `@TestFactory` or `@TestTemplate` |
 | **`FixSilentSpringProxyBugs`** (group) | | |
 | `AsyncMethodsMustBePublic` | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` | Makes `@Async` methods `public` |
 | `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` | Makes private proxied methods `public` and removes `final`. Static methods are marked for review, because removing `static` would break every caller |
 | `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy |
+| `RequestMappingMethodsMustNotBePrivate` | Sonar `S3751` | Makes private `@RequestMapping`, `@GetMapping` and other mapping methods `public` |
+| `ConfigurationClassesMustNotBeFinal` | Sonar `S9021` | Removes `final` from `@Configuration` and `@SpringBootApplication` classes, unless `proxyBeanMethods = false` |
+| `JpaEntitiesMustNotBeFinal` | Sonar `S8947` | Removes `final` from `@Entity` classes and their non-private instance methods |
+| `TransactionalMethodsShouldRollBackForCheckedExceptions` | Sonar `S8989` | Adds `rollbackFor = Exception.class` to `@Transactional` on methods, or classes, that declare checked exceptions |
 | `OptionalMethodsShouldNotReturnNull` | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) |
 | **`FixSilentConcurrencyBugs`** (group) | | |
 | `DoubleCheckedLockingFieldsMustBeVolatile` | Code cleanup | Makes a field lazily initialized with double-checked locking `volatile` |
@@ -99,6 +104,8 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `RemovePrintStackTraceOfLoggedException` | Code cleanup | Removes `e.printStackTrace()` when the same block already passes `e` to a logger |
 | `FinalFieldsWithConstantValuesShouldBeStatic` | Code cleanup | Makes `final` instance fields holding a constant `static` |
 | `PublicStaticFieldsShouldBeFinal` | Code cleanup | Makes `public static` fields `final` when nothing in the repository reassigns them |
+| `RemoveResponseBodyInRestController` | Sonar `S6837` | Removes `@ResponseBody` from `@RestController` classes and their methods |
+| `BeanValidationConstraintsShouldNotBeOnStaticFields` | Sonar `S8954` | Removes `@NotNull`, `@Valid` and other Bean Validation constraints from static fields, which are never validated |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
@@ -149,6 +156,27 @@ class OrderTest {
     void placesOrder() {
         ...
     }
+}
+```
+
+### `TestMethodsShouldNotHaveCompetingAnnotations`
+
+Before:
+
+```java
+@Test
+@ParameterizedTest
+@ValueSource(ints = {1, 2})
+void positive(int price) {   // the @Test run fails: no argument for price
+}
+```
+
+After:
+
+```java
+@ParameterizedTest
+@ValueSource(ints = {1, 2})
+void positive(int price) {
 }
 ```
 
@@ -259,6 +287,99 @@ public class OrderService {
   declared through a `@Bean` method, it only marks the call, because a reference that is never injected would be null.
 - Injecting the class's own type needs class-based (CGLIB) proxies, which Spring Boot uses by default. If you set
   `spring.aop.proxy-target-class=false` and the bean implements an interface, change the reference to the interface type.
+
+### `RequestMappingMethodsMustNotBePrivate`
+
+Before:
+
+```java
+@GetMapping("/orders")
+@PreAuthorize("hasRole('ADMIN')")
+private List<Order> list() {   // the security proxy can't override it, so anyone can call it
+    return orders.findAll();   // and orders is null on the proxy
+}
+```
+
+After:
+
+```java
+@GetMapping("/orders")
+@PreAuthorize("hasRole('ADMIN')")
+public List<Order> list() {
+    return orders.findAll();
+}
+```
+
+### `ConfigurationClassesMustNotBeFinal`
+
+Before:
+
+```java
+@Configuration
+public final class AppConfig {   // Spring can't subclass it to proxy the @Bean methods
+}
+```
+
+After:
+
+```java
+@Configuration
+public class AppConfig {
+}
+```
+
+Classes with `@Configuration(proxyBeanMethods = false)` are left alone, since Spring does not subclass them.
+
+### `JpaEntitiesMustNotBeFinal`
+
+Before:
+
+```java
+@Entity
+public final class Customer {
+    public final String getName() {   // on a lazy proxy this reads the proxy's empty field
+        return name;
+    }
+}
+```
+
+After:
+
+```java
+@Entity
+public class Customer {
+    public String getName() {
+        return name;
+    }
+}
+```
+
+Private and static methods are left alone, since proxies don't override them.
+
+### `TransactionalMethodsShouldRollBackForCheckedExceptions`
+
+Before:
+
+```java
+@Transactional
+public void importFile(Path file) throws IOException {   // an IOException commits what was saved so far
+    ...
+}
+```
+
+After:
+
+```java
+@Transactional(rollbackFor = Exception.class)
+public void importFile(Path file) throws IOException {
+    ...
+}
+```
+
+A class-level `@Transactional` is changed when one of the class's non-private methods declares a checked exception and
+has no `@Transactional` of its own. Annotations that already set `rollbackFor`, `noRollbackFor` or their `ClassName`
+forms are left alone. This changes behaviour: if a checked exception was meant to commit the transaction, use
+`noRollbackFor` for it instead.
 
 ### `OptionalMethodsShouldNotReturnNull`
 
@@ -635,6 +756,46 @@ public class Defaults {
 
 The recipe checks every source file in the repository first, and leaves alone any field that one of them assigns. Code
 outside the repository, such as the users of a published library, can no longer assign the field.
+
+### `RemoveResponseBodyInRestController`
+
+Before:
+
+```java
+@RestController
+class OrderController {
+    @GetMapping("/orders")
+    @ResponseBody
+    public List<Order> list() { ... }
+}
+```
+
+After:
+
+```java
+@RestController
+class OrderController {
+    @GetMapping("/orders")
+    public List<Order> list() { ... }
+}
+```
+
+### `BeanValidationConstraintsShouldNotBeOnStaticFields`
+
+Before:
+
+```java
+@NotNull
+private static String region;   // never validated
+```
+
+After:
+
+```java
+private static String region;
+```
+
+Covers the Jakarta and javax `constraints` packages, Hibernate Validator's constraints, and `@Valid`.
 
 ## Code cleanup rules that OpenRewrite already fixes
 
