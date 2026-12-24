@@ -1,0 +1,67 @@
+openwiki/workflows/adding-a-recipe.md
+  s_e10a1c23b595ea::t_4b1764fb810e90 4,13-14,17,20,26,31-32,40-44,51-52,59-60,89-90,109
+openwiki/architecture/shared-helpers.md
+  s_e10a1c23b595ea::t_4e2da80bffc529 4,7-8,15-16,19-22,25,27,82-96,98-101,109
+  s_e10a1c23b595ea::t_71e34c5793dcb8 97
+README.md
+  s_e10a1c23b595ea::t_9c21003cee8f96 19-21,24-25
+openwiki/testing/recipe-tests.md
+  s_e10a1c23b595ea::t_2485d42bffe631 80
+  s_e10a1c23b595ea::t_0ef1586329df6b 45-47,50-51,92-94
+  s_e10a1c23b595ea::t_1490f4e82a222b 9-10,21-22,25-27,30
+openwiki/architecture/overview.md
+  s_e10a1c23b595ea::t_5f9cf4d2e7b8c5 4,8,16-17,32,38,43-45,50,56,58,63-65,83,91-92
+  s_e10a1c23b595ea::t_207ae3b93c72ce 95-96,119
+calm.json
+  s_e10a1c23b595ea::t_9c21003cee8f96 8,20,32
+openwiki/recipes/comparison-and-value-recipes.md
+  s_e10a1c23b595ea::t_3f67a81b742f25 64-65,127-132
+  s_e10a1c23b595ea::t_87a4c9d896cf49 1-63,66-126,133-141
+build.gradle.kts
+  s_e10a1c23b595ea::t_0ef1586329df6b 85
+openwiki/quickstart.md
+  s_e10a1c23b595ea::t_9bbfc8fc96c855 22-24,31-33,51-52,71,78,80
+  s_e10a1c23b595ea::t_a04438f002c192 13,16
+openwiki/.claims/architecture/overview.json
+  s_e10a1c23b595ea::t_bd2fea10deeeec 3,7,10-11,20,76,86,117,121-135,142
+openwiki/.claims/architecture/shared-helpers.json
+  s_e10a1c23b595ea::t_31c5ec40aab73c 3,108-147,152
+openwiki/.claims/quickstart.json
+  s_e10a1c23b595ea::t_831d011995937a 3,7,10-11,21,48
+openwiki/.claims/recipes/comparison-and-value-recipes.json
+  s_e10a1c23b595ea::t_64e6310a6e0951 1-122
+openwiki/.claims/recipes/field-modifier-recipes.json
+  s_e10a1c23b595ea::t_67a1edbd22cc34 3,10-11,20,30-31,58
+openwiki/.claims/testing/recipe-tests.json
+  s_e10a1c23b595ea::t_a7cd3a45a8dc08 3,7,10-11,14-15,53,57,88-105,110
+openwiki/.claims/workflows/adding-a-recipe.json
+  s_e10a1c23b595ea::t_0b71b21a15bfbd 3,10-11,27,30-31,40,51-61,68
+openwiki/.last-update.json
+  s_e10a1c23b595ea::t_3ed1f45887b186 2,6
+openwiki/.page-manifest.json
+  s_e10a1c23b595ea::t_6dcc23d9aab825 5,7-9,12,14-16,19-20,23,26,28-37,47,49-51,89,91-93,96,98-100
+openwiki/architecture/index.md
+  s_e10a1c23b595ea::t_0d79e8cbac9e81 3-4
+openwiki/recipes/field-modifier-recipes.md
+  s_e10a1c23b595ea::t_2adaf90427bb22 16
+openwiki/recipes/index.md
+  s_e10a1c23b595ea::t_8d95b1fc544bb1 3
+openwiki/workflows/index.md
+  s_e10a1c23b595ea::t_05541e386f923b 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c4b0987092659834879af5a501cc33acd8f95b81",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
