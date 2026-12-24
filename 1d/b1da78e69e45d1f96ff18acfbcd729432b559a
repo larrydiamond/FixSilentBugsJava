@@ -1,0 +1,30 @@
+openwiki/workflows/adding-a-recipe.md
+  s_e10a1c23b595ea::t_44c9a7931381c1 89-91
+  s_e10a1c23b595ea::t_95c7bb8ebf7054 17,20
+openwiki/operations/build-and-ci.md
+  s_e10a1c23b595ea::t_5e74a7ff1711e1 18
+openwiki/.claims/operations/build-and-ci.json
+  s_e10a1c23b595ea::t_1ec0bcebe581b1 3,35,114,122
+openwiki/.claims/workflows/adding-a-recipe.json
+  s_e10a1c23b595ea::t_049078d6b5ef4e 3,27,31,68
+openwiki/.last-update.json
+  s_e10a1c23b595ea::t_0b002f310e33e1 2,4,6
+openwiki/.page-manifest.json
+  s_e10a1c23b595ea::t_0d0652c9676bda 5-6,9,12-13,16,19,21-23,26-27,30,33-34,37,47-48,51,89-90,93,96,98-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1db1da78e69e45d1f96ff18acfbcd729432b559a",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
