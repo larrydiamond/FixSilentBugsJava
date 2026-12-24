@@ -1,0 +1,33 @@
+openwiki/.claims/architecture/overview.json
+  s_e10a1c23b595ea::t_5d67b7056aaa6d 3,130-131,142
+openwiki/.claims/operations/build-and-ci.json
+  s_e10a1c23b595ea::t_0a12dacdf73c55 3,114-115,122
+openwiki/.claims/recipes/comparison-and-value-recipes.json
+  s_e10a1c23b595ea::t_b5159636a84307 3,24-25,68-69,98-99,108-109,120
+openwiki/.last-update.json
+  s_e10a1c23b595ea::t_ed4b9737f22229 2,4
+openwiki/.page-manifest.json
+  s_e10a1c23b595ea::t_4421e966dc52c2 5,7-9,19,21-23,33,35-37,96-97,100
+openwiki/architecture/overview.md
+  s_e10a1c23b595ea::t_4b9998cbd31bf2 8
+openwiki/operations/build-and-ci.md
+  s_e10a1c23b595ea::t_044e20996b6355 18
+openwiki/recipes/comparison-and-value-recipes.md
+  s_e10a1c23b595ea::t_fea79d55f69584 32-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b7415ad3f608a8e11dcb899477f86e82b666169",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "unknown"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
