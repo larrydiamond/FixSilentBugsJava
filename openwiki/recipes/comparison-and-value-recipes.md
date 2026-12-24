@@ -3,9 +3,6 @@ type: recipe-family
 title: Comparison and value recipes
 description: The FixSilentComparisonAndValueBugs group, ten recipes that each fix one SonarQube Java rule about code that compiles and usually works but gives wrong answers for some inputs; what each matches, what it leaves alone, and the behaviour each fix changes on purpose.
 tags: [recipes, sonarqube, rspec, comparisons, regex, bugs]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-24T00:21:10.444Z
 sources:
   - id: openwiki-source-5a7023311b8e75aef3e9bc91
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/BareDotShouldNotBeUsedAsRegex.java
@@ -32,6 +29,9 @@ sources:
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
 generated: { by: "claude-code", at: "2026-12-24T00:21:10.444Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-24T03:08:49.838Z
 ---
 
 # Comparison and value recipes

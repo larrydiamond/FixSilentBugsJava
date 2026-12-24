@@ -5,7 +5,7 @@ description: How the FixSilentBugsJava recipe library is organized into imperati
 tags: [architecture, openrewrite, recipes, overview]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-24T00:21:10.444Z
+    at: 2026-12-24T03:08:49.838Z
 sources:
   - id: openwiki-source-5332caa67e8393f94a11deae
     resource: repo://calm.json

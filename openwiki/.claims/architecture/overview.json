@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ad8e25e8fb5a9aee20c5638d19ffea5be4c63211bea25527555856e33c130f25",
+  "pageVersion": "sha256:002ede225bd075c1e999d5ff6399217b583762b20f789c17550f982972e4d054",
   "claims": [
     {
       "id": "claim_3bc328b5a94d4ac89dfd127624820da8",
@@ -127,8 +127,8 @@
       "statement": "FixSilentComparisonAndValueBugs runs ten recipes, one per SonarQube Java rule, each tagged with its RSPEC id.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java",
-          "version": "repo-file-v1:sha256:fd7d8d8c432ea725f556fb4b4834f96c3cafb0cff0f21d2b194a61e384fc06ff"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java#L41-L45",
+          "version": "repo-lines-v1:sha256:13b2d4068db4ab032ad2b56538f2b5a6ba41c289efdd85bca7d823aa1944fbf9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgzNTM1YmNkODY5ZDliOGFjMzJlMmYwZjdjMTNhYmM4ZDVmMTVhY2UzYTBkMTg0MWNmMDM2NTBkYTdiMzY4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc1MjFmM2I5YTdlYTc1YWYxMDNiMDM3OGU2NDcwMDAxMjdhZGM2NGFjNDI1ZTRiM2U4MDhiMzRlMDBlMGNmYSJ9"
         },
         {
           "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L64-L86",
@@ -139,6 +139,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-24T00:21:10.444Z"
+    "at": "2026-12-24T03:08:49.838Z"
   }
 }
