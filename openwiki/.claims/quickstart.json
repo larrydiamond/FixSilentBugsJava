@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:95484c7ae692d4b71b49c759b68cdddffa770d05ad26834211bdedf234ddb163",
+  "pageVersion": "sha256:486a9f95ec7e85b81199159a8fe8c826ce687be24f05ef24a008742ce79fdcd6",
   "claims": [
     {
       "id": "claim_6b75e7a834224bcdb69ffe33c81c0133",
-      "statement": "Consumers activate com.ldiamond.fixsilentbugs.FixSilentBugs for every bug fix, one of the groups FixSilentJUnit5Bugs, FixSilentSpringProxyBugs and FixSilentConcurrencyBugs, or the separate CodeCleanups composite.",
+      "statement": "Consumers activate com.ldiamond.fixsilentbugs.FixSilentBugs for every bug fix, one of the groups FixSilentJUnit5Bugs, FixSilentSpringProxyBugs, FixSilentConcurrencyBugs and FixSilentComparisonAndValueBugs, or the separate CodeCleanups composite.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L75",
-          "version": "repo-lines-v1:sha256:e0e84ef16e6f2e40c979913533d5427fef1086eeae803b4b9f13231915b38bc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmY2MzNDRmYTk0ZDdlMTA5MjFjMDZhNDhiZWU4ZDg3ZWMzZmMzYjA2NDAyNWQ0YmJmNDU5YjYxMWZmY2M1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L100",
+          "version": "repo-lines-v1:sha256:ce92a5596297f0d9112e008e443b4fb252da6fa195cb020fb5dbdd3a88703b9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzZmNjMzQ0ZmE5NGQ3ZTEwOTIxYzA2YTQ4YmVlOGQ4N2VjM2ZjM2IwNjQwMjVkNGJiZjQ1OWI2MTFmZmNjNWU4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://build.gradle.kts#L61-L93",
-          "version": "repo-lines-v1:sha256:7e04c69beb8ac799d49b7aab1e792a1f01da5176323a52a4e2fbfac456a7b5b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTkzOGM2MjZiMjNmNDkxOTM5YjBjNzA5ZmYzYmU3MGMyNzdlYzBiYTNiNjY3ZjMyMWIwZTFkNTA4ZDdlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkN2QyMjc1NjVhOGEwZjNjNzM2MjM4MjMxMTUxMGM4MDNhNGJjZWQxMGZkMTE3MTA0YWQxZGRkNjRlMTc1MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
+          "version": "repo-lines-v1:sha256:5d486d5470e621606dd7101005d79428aff3097f501ded8a4fee00d7fabd73c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTkzOGM2MjZiMjNmNDkxOTM5YjBjNzA5ZmYzYmU3MGMyNzdlYzBiYTNiNjY3ZjMyMWIwZTFkNTA4ZDdlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkN2QyMjc1NjVhOGEwZjNjNzM2MjM4MjMxMTUxMGM4MDNhNGJjZWQxMGZkMTE3MTA0YWQxZGRkNjRlMTc1MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
         }
       ]
     },
@@ -45,6 +45,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T23:08:43.125Z"
+    "at": "2026-12-24T00:21:10.444Z"
   }
 }

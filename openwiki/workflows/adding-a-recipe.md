@@ -1,7 +1,7 @@
 ---
 type: workflow
 title: Adding or changing a recipe
-description: Step-by-step workflow for adding a recipe that fixes a new ArchitectureUnitTests rule, or changing an existing one, covering the recipe class, composite YAML, tests, README and the calm.json decision.
+description: Step-by-step workflow for adding a recipe that fixes a new ArchitectureUnitTests, SonarQube Java or code cleanup rule, or changing an existing one, covering the recipe class, composite YAML, tests, README and the calm.json decision.
 tags: [workflow, recipes, contributing, calm]
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
@@ -10,24 +10,26 @@ sources:
     resource: repo://calm.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-4b84f771f39da8553834e2f1
+    resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+generated: { by: "claude-code", at: "2026-12-24T00:21:10.444Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-22T23:08:43.125Z
+    at: 2026-12-24T00:21:10.444Z
 ---
 
 # Adding or changing a recipe
 
 Use this when ArchitectureUnitTests gains a rule that reports a silent bug, when one of its existing rules changes, or
-when adding a code cleanup rule.
+when adding a recipe for a SonarQube Java rule or a code cleanup rule.
 
 ## 1. Decide whether the rule should have a recipe, and where
 
 First check that OpenRewrite does not already have the recipe: search the `recipes.csv` catalog in the recipe modules the
-BOM pins (rewrite-static-analysis, rewrite-testing-frameworks, rewrite-logging-frameworks, rewrite-third-party). The
-README's "Code cleanup rules that OpenRewrite already fixes" table records rules that were skipped for that reason.
+BOM pins (rewrite-static-analysis, rewrite-testing-frameworks, rewrite-logging-frameworks, rewrite-third-party). For a SonarQube
+rule, also check that no Moderne recipe exists for it. The README's "Code cleanup rules that OpenRewrite already fixes" table records rules that were skipped for that reason.
 
 A recipe that fixes code which compiles and runs but silently does the wrong thing, with one safe mechanical fix, belongs
 in `FixSilentBugs`. A recipe that only tidies code, such as removing a duplicate stack trace or tightening field
@@ -35,19 +37,27 @@ modifiers, belongs in `CodeCleanups`, which `FixSilentBugs` deliberately does no
 scope, and the README lists them. If the fix is only safe in some cases, fix those and mark the rest with a `SearchResult`,
 as the static-method and non-bean cases do.
 
+A SonarQube rule's fix usually changes behaviour, to what the code evidently meant: `compareTo(..) == 0` instead of
+`BigDecimal.equals`, a missing `throw`. That is acceptable in `FixSilentBugs` when the old behaviour can only be a bug.
+Leave alone every input where the new behaviour could be worse, as `RandomIntegersShouldUseNextInt` does for bounds that
+could be zero, and say in the README what changes. See [Comparison and value recipes](../recipes/comparison-and-value-recipes.md).
+
 ## 2. Write the recipe class
 
 Add a public `Recipe` subclass in `com.ldiamond.fixsilentbugs`, following the [common shape](../architecture/overview.md#common-recipe-shape):
 
 - `getDisplayName` with no trailing period, and `getDescription` explaining the bug, ending, for an
   ArchitectureUnitTests rule, with "Fixes ArchitectureUnitTests rule `RULE_KEY`."
-- `getTags` returning the ArchitectureUnitTests rule key(s), or a topic such as `concurrency` or `logging` for other rules.
+- `getTags` returning the ArchitectureUnitTests rule key(s), the SonarQube rule id as `RSPEC-Snnnn`, or a topic such as
+  `concurrency` or `logging` for code cleanup rules.
 - `getVisitor` gated by `Preconditions.check(new UsesType<>(...))` or `UsesMethod`, when the pattern involves a specific API.
 - If the decision for one file depends on other files (for example, whether any file assigns a public field), extend
   `ScanningRecipe` instead, as `PublicStaticFieldsShouldBeFinal` does, and identify fields with `FieldModifiers.key`.
 - Match annotations by fully qualified name. Put shared annotation lists in `SpringProxiedAnnotations` or a similar helper,
   copied from the rule definition so both libraries act on the same methods.
 - Edit modifiers with `MethodModifiers` or `FieldModifiers`, so formatting is preserved. See [Shared helpers](../architecture/shared-helpers.md).
+- Use `Enclosing` to find the method a `return` belongs to, and `RegexArguments` for `String` methods that take a regular
+  expression.
 - Make the visitor idempotent: running it on its own output must change nothing.
 
 If an existing rule's annotation list changed, update the matching list in `SpringProxiedAnnotations` (or
@@ -76,8 +86,8 @@ new code with weak tests can pull the mutation score below the floor.
 
 ## 5. Document it
 
-- Add a row to the README's **Recipes** table, mapping the recipe to its rule. Bug fixes go in the first table, under
-  their group; cleanups go in the second table, the one introduced as `CodeCleanups`.
+- Add a row to the README's **Recipes** table, mapping the recipe to its rule (an ArchitectureUnitTests key,
+  `Sonar Snnnn`, or "Code cleanup"). Bug fixes go in the first table, under their group; cleanups go in the second table, the one introduced as `CodeCleanups`.
 - Add a before/after example under **Examples**, matching what the tests show the recipe produces.
 - Remove the rule from **Rules that are not fixed automatically** if it was listed there.
 
@@ -96,3 +106,4 @@ npx @finos/calm-cli validate -a calm.json -f pretty
 
 - [Architecture overview](../architecture/overview.md)
 - [Recipe tests and mutation testing](../testing/recipe-tests.md)
+- [Comparison and value recipes](../recipes/comparison-and-value-recipes.md)

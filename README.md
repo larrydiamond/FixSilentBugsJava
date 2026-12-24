@@ -16,12 +16,13 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=coverage)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 
 [OpenRewrite](https://docs.openrewrite.org) recipes that automatically fix the silent bugs reported by
-[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), and a set of code cleanup rules that
-OpenRewrite does not already have.
+[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests) and by
+[SonarQube's Java rules](https://rules.sonarsource.com/java/), and a set of code cleanup rules, where OpenRewrite does not
+already have a recipe.
 
 A silent bug compiles, runs and passes code review, but quietly does the wrong thing: a test that JUnit never runs, a
-`@Transactional` that never opens a transaction, an `Optional` that is secretly null. ArchitectureUnitTests finds them;
-these recipes fix them.
+`@Transactional` that never opens a transaction, an `Optional` that is secretly null, a `compareTo` result checked for exactly `-1`.
+ArchitectureUnitTests and SonarQube find them; these recipes fix them.
 
 ## Usage
 
