@@ -67,39 +67,39 @@ your build's repositories.
 
 Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group or a single recipe.
 
-| Recipe | Fixes rule | What it does |
+| Recipe | What it does | Fixes rule |
 |---|---|---|
 | **`FixSilentJUnit5Bugs`** (group) | | |
-| `JUnit5TestsCantBeStatic` | `JUNIT5_TESTS_CANT_BE_STATIC` | Removes `static` from `@Test`, `@RepeatedTest`, `@TestFactory`, `@TestTemplate` and `@ParameterizedTest` methods |
-| `JUnit5TestsCantBePrivate` | `JUNIT5_TESTS_CANT_BE_PRIVATE` | Makes those test methods package-private |
+| `JUnit5TestsCantBeStatic` | Removes `static` from `@Test`, `@RepeatedTest`, `@TestFactory`, `@TestTemplate` and `@ParameterizedTest` methods | `JUNIT5_TESTS_CANT_BE_STATIC` |
+| `JUnit5TestsCantBePrivate` | Makes those test methods package-private | `JUNIT5_TESTS_CANT_BE_PRIVATE` |
 | **`FixSilentSpringProxyBugs`** (group) | | |
-| `AsyncMethodsMustBePublic` | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` | Makes `@Async` methods `public` |
-| `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` | Makes private proxied methods `public` and removes `final`. Static methods are marked for review, because removing `static` would break every caller |
-| `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy |
-| `OptionalMethodsShouldNotReturnNull` | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) |
+| `AsyncMethodsMustBePublic` | Makes `@Async` methods `public` | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` |
+| `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | Makes private proxied methods `public` and removes `final`. Static methods are marked for review, because removing `static` would break every caller | `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` |
+| `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` |
+| `OptionalMethodsShouldNotReturnNull` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` |
 | **`FixSilentConcurrencyBugs`** (group) | | |
-| `DoubleCheckedLockingFieldsMustBeVolatile` | Code cleanup | Makes a field lazily initialized with double-checked locking `volatile` |
-| `StaticFormatsAndCalendarsMustBeThreadLocal` | Code cleanup | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` |
-| `CatchBlockErrorLogsMustIncludeException` | Code cleanup | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out |
+| `DoubleCheckedLockingFieldsMustBeVolatile` | Makes a field lazily initialized with double-checked locking `volatile` | Double-checked locking without `volatile` lets another thread see a half-built object |
+| `StaticFormatsAndCalendarsMustBeThreadLocal` | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` | A static `SimpleDateFormat` or `Calendar` shared between threads returns wrong dates and numbers |
+| `CatchBlockErrorLogsMustIncludeException` | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out | An error log in a catch block that leaves out the exception loses its stack trace and cause |
 | **`FixSilentComparisonAndValueBugs`** (group) | | |
-| `CompareToResultsShouldNotBeCheckedForSpecificValues` | Sonar `S2200` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign |
-| `CompareToShouldNotReturnIntegerMinValue` | Sonar `S2167` | Replaces `return Integer.MIN_VALUE;` with `return -1;` in `compareTo` and `compare` |
-| `BigDecimalEqualsShouldBeCompareTo` | Sonar `S9351` | Replaces `a.equals(b)` with `a.compareTo(b) == 0` for two `BigDecimal`s, so 2.0 equals 2.00 |
-| `ImmutableCollectionFactoriesShouldNotHaveDuplicates` | Sonar `S9361` | Removes repeated elements from `Set.of` and repeated key-value pairs from `Map.of`, which throw at runtime |
-| `BareDotShouldNotBeUsedAsRegex` | Sonar `S9353` | Replaces the regex `"."` with `"\\."` in `split`, `replaceAll` and `replaceFirst` |
-| `PipeAndFileSeparatorShouldBeQuotedInRegex` | Sonar `S2639` | Replaces the regex `"\|"` with `"\\\|"` and `File.separator` with `Pattern.quote(File.separator)` in the same methods |
-| `ToStringShouldNotReturnNull` | Sonar `S2225` | Replaces `return null;` with `return "";` in `toString()` |
-| `CreatedExceptionsShouldBeThrown` | Sonar `S3984` | Adds the missing `throw` to a statement that only creates a `RuntimeException` or `Error` |
-| `RandomIntegersShouldUseNextInt` | Sonar `S2140` | Replaces `(int) (random.nextDouble() * 6)` with `random.nextInt(6)` |
-| `HardCodedMathConstantsShouldUseMathFields` | Sonar `S9133` | Replaces `3.14`, `3.14159`, `2.718` and other cut-short π and e with `Math.PI` and `Math.E` |
+| `CompareToResultsShouldNotBeCheckedForSpecificValues` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign | Sonar `S2200` |
+| `CompareToShouldNotReturnIntegerMinValue` | Replaces `return Integer.MIN_VALUE;` with `return -1;` in `compareTo` and `compare` | Sonar `S2167` |
+| `BigDecimalEqualsShouldBeCompareTo` | Replaces `a.equals(b)` with `a.compareTo(b) == 0` for two `BigDecimal`s, so 2.0 equals 2.00 | Sonar `S9351` |
+| `ImmutableCollectionFactoriesShouldNotHaveDuplicates` | Removes repeated elements from `Set.of` and repeated key-value pairs from `Map.of`, which throw at runtime | Sonar `S9361` |
+| `BareDotShouldNotBeUsedAsRegex` | Replaces the regex `"."` with `"\\."` in `split`, `replaceAll` and `replaceFirst` | Sonar `S9353` |
+| `PipeAndFileSeparatorShouldBeQuotedInRegex` | Replaces the regex `"\|"` with `"\\\|"` and `File.separator` with `Pattern.quote(File.separator)` in the same methods | Sonar `S2639` |
+| `ToStringShouldNotReturnNull` | Replaces `return null;` with `return "";` in `toString()` | Sonar `S2225` |
+| `CreatedExceptionsShouldBeThrown` | Adds the missing `throw` to a statement that only creates a `RuntimeException` or `Error` | Sonar `S3984` |
+| `RandomIntegersShouldUseNextInt` | Replaces `(int) (random.nextDouble() * 6)` with `random.nextInt(6)` | Sonar `S2140` |
+| `HardCodedMathConstantsShouldUseMathFields` | Replaces `3.14`, `3.14159`, `2.718` and other cut-short π and e with `Math.PI` and `Math.E` | Sonar `S9133` |
 
 `CodeCleanups` is a separate group of cleanups rather than bug fixes, so `FixSilentBugs` does not run it:
 
-| Recipe | Fixes rule | What it does |
+| Recipe | What it does | Fixes rule |
 |---|---|---|
-| `RemovePrintStackTraceOfLoggedException` | Code cleanup | Removes `e.printStackTrace()` when the same block already passes `e` to a logger |
-| `FinalFieldsWithConstantValuesShouldBeStatic` | Code cleanup | Makes `final` instance fields holding a constant `static` |
-| `PublicStaticFieldsShouldBeFinal` | Code cleanup | Makes `public static` fields `final` when nothing in the repository reassigns them |
+| `RemovePrintStackTraceOfLoggedException` | Removes `e.printStackTrace()` when the same block already passes `e` to a logger | `printStackTrace()` after logging the exception writes the stack trace twice, outside the logging configuration |
+| `FinalFieldsWithConstantValuesShouldBeStatic` | Makes `final` instance fields holding a constant `static` | A `final` instance field holding a constant gives every object its own copy of the same value |
+| `PublicStaticFieldsShouldBeFinal` | Makes `public static` fields `final` when nothing in the repository reassigns them | A `public static` field that isn't `final` is a global variable any code can overwrite |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
