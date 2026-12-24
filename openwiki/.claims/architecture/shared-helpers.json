@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:eaf35cb45261d3a3d5ed38b5c993461aaf11846f9873ad42c056e85d97363fe9",
+  "pageVersion": "sha256:efa344ec5364ac2a37844b63b0ceea1e1711525c0a4d2172ac3669dd47ff7bbe",
   "claims": [
     {
       "id": "claim_8c4c1f6f3f67477c9239a732d274d8ef",
@@ -105,10 +105,50 @@
           "version": "repo-lines-v1:sha256:548a438f64f442c7261cf639b230d9ee8038caf8cdab39c0f6a7903c85ba62c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYmY0MzU5MDljYWI1NjA2YTcwMjAzY2VhNGVkZTFiM2UyNzdhZjI3NWVjOTc1OGRjZWU5ZDY4ZTExZDI5MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MDA4YjllMWY2Y2Y0OTI0ZjdjMDBjNWUwNTEzZDY5Yzg3NzBhOTRlYmEwN2E4OTFlYzU1OGJhM2Q5NzUwYzcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e050d39953b94851a6559928dbbfca2b",
+      "statement": "Enclosing.method returns the method declaration whose body directly holds the cursor's tree, and null when a lambda, class declaration or anonymous class comes first, so returns inside those are not treated as the method's own.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/Enclosing.java#L18-L34",
+          "version": "repo-lines-v1:sha256:193b1163a591adcfb689837cf4a383ef133725b3d73ede8e221ab862d25953bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5OTA5NThmNTRmMTJmOTZiYzRhOGQ0ZTdmN2YxNzY0YjFiN2FiN2NiNjZhOTQyMjc0ODk1YzA2YmE2NTViZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0Y2EzNTZmYWE2NWY4YTQ0OTJiNGFhOTdlMmQ5Y2Y5NzkxMWYzMzZhNWE0Y2RkYjZjMDljOTRiNmQzNWE3YmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7334aebcf9164d4fade4c8acd8ea8a8b",
+      "statement": "Enclosing.isMethod checks a method declaration's name, primitive return type and number of parameters.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/Enclosing.java#L36-L51",
+          "version": "repo-lines-v1:sha256:3fd1c8bd8252e0830c18139e16cc63f7422fcc43f7e9b54ddb428c58354439da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NjY3MDlmMjgwYjJkZGEzMzk3NDQwOGMzODNiZjMwOGIyZTcxOGM3YTc2YmVjY2Y4MjhjNjUxYjZlNWYxZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2c59e39b8f7411b95dcc5740eb6ef74",
+      "statement": "RegexArguments.takesRegex matches String.split(String), split(String, int), replaceAll and replaceFirst, the String methods whose first argument is a regular expression.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexArguments.java#L14-L30",
+          "version": "repo-lines-v1:sha256:4817335ca031c5dd270baf9f837dc7527588811ea0e5e49824f6c02d760776bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MmJiYTRjYjVmMDcwZmQ4ODgwYmVlYjJiNzJkYzY4M2Q4NWU1NjY5ZjRhOGY5YmU2ODc0YzNjNDgwMWVhZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNTMwNzRjMmIzZjBjNDc4ZGMzNjgzNTgzNzFmNDgxMzNkOWRiNTE4NmE0OTc1ZmRiMTNlOGRiMGE3ZjVkYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1YzAxOGVlNDllMWM1NDkyZjNjZDg0OWRiOTIwNWJkN2U2ZjcwMThmNzI2ZDIyNGRhOTczNThkYWIzNDkxZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4f709200d1648ecb3587c43d5ea75ba",
+      "statement": "RegexArguments.escapedLiteral returns a copy of a string literal with a backslash before the text, updating both its value and its value source.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexArguments.java#L32-L37",
+          "version": "repo-lines-v1:sha256:c3251c2d65a038863a5dc97973fdadc6b9719391860c46986991f3b581f57b90:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAxZTk2Y2QyNDQ1ZTc2NGM5ODdiZWM4ZDYwMzU5NmMxM2U2NjVhMzMwNTUxMDYzMWExYWRmMjg5ZTY5MmRmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T00:02:10.492Z"
+    "at": "2026-12-24T00:21:10.444Z"
   }
 }

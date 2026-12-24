@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3c1f5c1d522d2054fd43c36609391b29a75e913ad9a1ba527a93e6e5ada3e2b6",
+  "pageVersion": "sha256:65ec1153321c686839e86d465933c9efa300185152efa79a23ef97d9eba6e676",
   "claims": [
     {
       "id": "claim_d12e50ffac1f4343b0868137f205c1ec",
-      "statement": "Each test class implements RewriteTest and configures a Java parser whose classpath names the annotation artifacts the sample sources use.",
+      "statement": "Each test class implements RewriteTest; classes whose samples use library annotations or types configure a Java parser whose classpath names those artifacts, while the SonarQube recipe tests use only JDK types and set no classpath.",
       "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/ComparisonsTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:223f472de88ed319e3f2aa9bab35a606d6706cba2f035339054a97f215d49772:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNjg4NTJhNWQ0NmQxYmI3YzFjZWJhYTMyMWYyZDY2NDg5M2YwYWQzMzdiZjcwM2RhMmViMGQwNTA4YzkwZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MmEzODA1MmExNzA5NTRlZjBmODljNWVjZDgwYjQxOGZhNjU0NGFlZTA1YzlmYWFlNDVmOWZlNjNkMTQ5NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxY2Q1Nzg3Mzk1ODY1YWI4YzY5OTc0MWQ3MjhlNzE5MjczMTRiOWQ0MzAwYzg3NDg1NDY0YThiMzE2ZWEwYTcifQ"
+        },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/JUnit5TestsTest.java#L11-L16",
           "version": "repo-lines-v1:sha256:48b7ee2cf77e04d1f4a2f1bf47f3c5177a78e89f450de5d38e83063bb22d5b97:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgxMWQ2MWFiYjcxNWRhMTdlNTM2MTgyZWYyNGU0ZWMxM2FlMjdmNzkxODg5NDY3ZjA5ZDA0OWUxZWY0YWIxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzMTgwODhkNDhlZTM0YTQyYWJlOGJiYTA5Zjc3YTE5NTUzNzNmNGExNGVmODM5ZDgyYmE1YzczY2I5YTgxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBlNzU5MWUyMzE3NmNkN2QwMDQ1ZjFmYzExYzY5ZWVmZDI4YTY0OGE3NDBmN2RiY2NlNDcwNDBjNjYxYTNiOCJ9"
-        },
-        {
-          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java#L11-L17",
-          "version": "repo-lines-v1:sha256:7beacfb5b8253590a7ac644dba280649735d8c03cb97a738a38c2fd69331417d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc1ZDIyMzQ5ZmViODkyODMwOGE0NGNmOGYzYTY2ZDYzODcyYzgzZDRmOGIzYjhiNDI3N2JjMGE2MDBlMzJhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzMTgwODhkNDhlZTM0YTQyYWJlOGJiYTA5Zjc3YTE5NTUzNzNmNGExNGVmODM5ZDgyYmE1YzczY2I5YTgxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBlNzU5MWUyMzE3NmNkN2QwMDQ1ZjFmYzExYzY5ZWVmZDI4YTY0OGE3NDBmN2RiY2NlNDcwNDBjNjYxYTNiOCJ9"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L11-L16",
@@ -50,11 +50,11 @@
     },
     {
       "id": "claim_f49fb155c9534b2da20a837e16fcedd3",
-      "statement": "PIT mutation testing runs as part of check with minimum thresholds of 77% mutation score, 88% line coverage and 83% test strength.",
+      "statement": "PIT mutation testing runs as part of check with minimum thresholds of 77% mutation score, 88% line coverage and 83% test strength, a few points under the recorded current figures of 83%, 94% and 88%.",
       "evidence": [
         {
           "resource": "repo://build.gradle.kts#L75-L93",
-          "version": "repo-lines-v1:sha256:055f8e555a820f4cfbbe341dfd3512de5866c966a5a03d35ffca741ee70bcc42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzVmNWZmMGE5MTQzYWJlZWQ4ZGM2ODg3NWE1MmI1MWRkZGI2YzkyODNhNGE0ZjczOTk1ZTFhY2VmNmUzYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMjJmNzY2ODMyYjk5ZTg2ZjU4ODY2YWY3MWZhZjlmMjFjNzU1NDcwNWVkYzljY2NlYmE4MGQwZGFiNTZiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
+          "version": "repo-lines-v1:sha256:8ff86ae0f32d6dacc58b123c30f83d30e17aee65d7738b1e3a6954c65ecbc354:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzVmNWZmMGE5MTQzYWJlZWQ4ZGM2ODg3NWE1MmI1MWRkZGI2YzkyODNhNGE0ZjczOTk1ZTFhY2VmNmUzYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMjJmNzY2ODMyYjk5ZTg2ZjU4ODY2YWY3MWZhZjlmMjFjNzU1NDcwNWVkYzljY2NlYmE4MGQwZGFiNTZiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
         }
       ]
     },
@@ -85,10 +85,28 @@
           "version": "repo-lines-v1:sha256:366d2edb9f3ebba35894d8b66d6edb8759156c10e2f044e2121a7c110fef650b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZlNjc4MGE5N2E0NjA2ZGRlMDZjYWU5NTM2NTZjODU4OTE1YWRmM2YzNjkxNjI1YTEzZDRjNGMzMjQ0YWU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJkODI4YTAzN2FjMWM4MTUzNWIxZDU1MDA4MzIzMjNiZmJiODY2YTNhM2Y4N2U3YTY4YzEzYTJiYWU1NmZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTkwZGM4ZmUyZWUyNTMyY2QxZmM4YzgzNWVjNTY0ZmJmOThiMzg3NzE3MDg3ODE0OTJhNjRjYTJjMDI3YThkMiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_083d67e6742642b5b2f74f8363995936",
+      "statement": "ComparisonsTest, ValuesTest and RegexArgumentsTest cover the ten SonarQube recipes, with no test of the FixSilentComparisonAndValueBugs composite.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/ComparisonsTest.java",
+          "version": "repo-file-v1:sha256:b313915b9abc84d353861042c368b613fb671f167f194cf620c3b4a3891d14c5"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RegexArgumentsTest.java",
+          "version": "repo-file-v1:sha256:686d93cf7f9ca1075d81e4d1b3004d9a88d058c2fee429671af3fc824011bc4b"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/ValuesTest.java",
+          "version": "repo-file-v1:sha256:58c6d5d196a162fbe439d4557b225ae97443ffc16dd9248fb7e6106ac6eb3d57"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T01:47:45.056Z"
+    "at": "2026-12-24T00:21:10.444Z"
   }
 }

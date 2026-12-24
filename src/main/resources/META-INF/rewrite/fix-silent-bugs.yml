@@ -6,7 +6,7 @@ description: >-
   Fixes code that compiles and runs but silently does the wrong thing, as reported by the
   com.ldiamond:architectureunittests rules and the code cleanup rules: JUnit 5 tests that never run, Spring proxy
   annotations that are ignored, Optional-returning methods that return null, objects shared unsafely
-  between threads, and error logs that lose the exception.
+  between threads, error logs that lose the exception, and comparisons and values that are quietly wrong.
 tags:
   - architectureunittests
   - bugs
@@ -16,6 +16,7 @@ recipeList:
   - com.ldiamond.fixsilentbugs.OptionalMethodsShouldNotReturnNull
   - com.ldiamond.fixsilentbugs.FixSilentConcurrencyBugs
   - com.ldiamond.fixsilentbugs.CatchBlockErrorLogsMustIncludeException
+  - com.ldiamond.fixsilentbugs.FixSilentComparisonAndValueBugs
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.FixSilentJUnit5Bugs
@@ -59,6 +60,30 @@ tags:
 recipeList:
   - com.ldiamond.fixsilentbugs.DoubleCheckedLockingFieldsMustBeVolatile
   - com.ldiamond.fixsilentbugs.StaticFormatsAndCalendarsMustBeThreadLocal
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.FixSilentComparisonAndValueBugs
+displayName: Fix comparisons and values that are quietly wrong
+description: >-
+  Code that compiles and usually works, but gives wrong answers for some inputs: compareTo results checked for
+  1 or -1, compareTo returning Integer.MIN_VALUE, BigDecimal compared with equals, duplicates in Set.of and
+  Map.of, "." "|" and File.separator used as regular expressions, toString returning null, exceptions created
+  but never thrown, integers scaled from nextDouble, and hand-typed approximations of pi and e. Fixes the
+  matching SonarQube Java rules.
+tags:
+  - bugs
+  - sonar
+recipeList:
+  - com.ldiamond.fixsilentbugs.CompareToResultsShouldNotBeCheckedForSpecificValues
+  - com.ldiamond.fixsilentbugs.CompareToShouldNotReturnIntegerMinValue
+  - com.ldiamond.fixsilentbugs.BigDecimalEqualsShouldBeCompareTo
+  - com.ldiamond.fixsilentbugs.ImmutableCollectionFactoriesShouldNotHaveDuplicates
+  - com.ldiamond.fixsilentbugs.BareDotShouldNotBeUsedAsRegex
+  - com.ldiamond.fixsilentbugs.PipeAndFileSeparatorShouldBeQuotedInRegex
+  - com.ldiamond.fixsilentbugs.ToStringShouldNotReturnNull
+  - com.ldiamond.fixsilentbugs.CreatedExceptionsShouldBeThrown
+  - com.ldiamond.fixsilentbugs.RandomIntegersShouldUseNextInt
+  - com.ldiamond.fixsilentbugs.HardCodedMathConstantsShouldUseMathFields
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.CodeCleanups

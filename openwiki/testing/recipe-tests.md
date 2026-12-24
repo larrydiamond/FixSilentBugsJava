@@ -6,6 +6,8 @@ tags: [testing, rewrite-test, junit5, pitest, mutation-testing, jacoco]
 sources:
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
+  - id: openwiki-source-d7bcd8ca4d7c882de4489b6d
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/ComparisonsTest.java
   - id: openwiki-source-53773fd00fa7cea27a2b5e2e
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/ConcurrencyTest.java
   - id: openwiki-source-70f49c2a21d606ac4b6badd5
@@ -16,12 +18,16 @@ sources:
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/LoggingTest.java
   - id: openwiki-source-f3c74631132429fc19fdc6ae
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java
+  - id: openwiki-source-5462d8d4aa502516cfc82030
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/RegexArgumentsTest.java
   - id: openwiki-source-2bef26374561a8277bb8349b
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java
-generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+  - id: openwiki-source-5fad7871fdeb1de9797a4625
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/ValuesTest.java
+generated: { by: "claude-code", at: "2026-12-24T00:21:10.444Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-22T01:47:45.056Z
+    at: 2026-12-24T00:21:10.444Z
 ---
 
 # Recipe tests and mutation testing
@@ -36,8 +42,13 @@ verified:
 | `ConcurrencyTest` | `DoubleCheckedLockingFieldsMustBeVolatile`, `StaticFormatsAndCalendarsMustBeThreadLocal`, the `FixSilentConcurrencyBugs` composite |
 | `LoggingTest` | `CatchBlockErrorLogsMustIncludeException`, `RemovePrintStackTraceOfLoggedException` |
 | `FieldModifiersTest` | `FinalFieldsWithConstantValuesShouldBeStatic`, `PublicStaticFieldsShouldBeFinal`, the `CodeCleanups` composite |
+| `ComparisonsTest` | `CompareToResultsShouldNotBeCheckedForSpecificValues`, `CompareToShouldNotReturnIntegerMinValue`, `BigDecimalEqualsShouldBeCompareTo` |
+| `ValuesTest` | `ImmutableCollectionFactoriesShouldNotHaveDuplicates`, `ToStringShouldNotReturnNull`, `CreatedExceptionsShouldBeThrown`, `RandomIntegersShouldUseNextInt`, `HardCodedMathConstantsShouldUseMathFields` |
+| `RegexArgumentsTest` | `BareDotShouldNotBeUsedAsRegex`, `PipeAndFileSeparatorShouldBeQuotedInRegex` |
 
 The code cleanup recipes start from a typical before-and-after example and add the cases each recipe must leave alone.
+The three SonarQube test classes pair each recipe's positive test with one of the code it must leave alone, and use only
+JDK types, so they need no parser classpath. No test runs the `FixSilentComparisonAndValueBugs` composite.
 A scanning recipe is tested with two `java(...)` sources in one `rewriteRun`, so the scan sees an assignment in the other file.
 
 ## How a recipe test works
@@ -66,7 +77,7 @@ Sample sources reference JUnit, Spring, Jakarta, JSR-305 and JSpecify annotation
 (`LoggingTest` uses `classpath("slf4j-api", "log4j-api")`). JDK types such as `SimpleDateFormat` and `java.util.logging`
 need no entry. The test parser resolves them by
 artifact name from the test runtime classpath, for example `JavaParser.fromJavaVersion().classpath("spring-context", ...)`
-in each class's `defaults`. Those jars are `testRuntimeOnly` dependencies in `build.gradle.kts`. A new sample that uses
+in the `defaults` of each class whose samples need it. Those jars are `testRuntimeOnly` dependencies in `build.gradle.kts`. A new sample that uses
 another library needs both a `testRuntimeOnly` dependency and its artifact name in the parser classpath; without them the
 types don't resolve and the recipe silently matches nothing.
 
@@ -78,9 +89,9 @@ still correct, result.
 - **JaCoCo:** the XML report is produced after every test run for SonarQube.
 - **PIT:** runs as part of `check`, so every `./gradlew build` and every CI run includes it. It mutates the recipe classes
   and reruns the tests; a mutation the tests don't catch "survives". The build fails below 77% mutation score, 88% line
-  coverage or 83% test strength, a few points under the measured 81%, 92% and 87%. Reports go to `build/reports/pitest/`. Most surviving and uncovered mutations are in
-  `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` and `MethodModifiers`, which are the best places to add tests
-  before raising the floors.
+  coverage or 83% test strength, a few points under the measured 83%, 94% and 88%. Reports go to `build/reports/pitest/`. Most surviving and uncovered mutations are in
+  `SpringProxiedMethodsShouldNotBeCalledInsideSameClass`, `MethodModifiers` and
+  `ImmutableCollectionFactoriesShouldNotHaveDuplicates`, which are the best places to add tests before raising the floors.
 
 Run only the tests with `./gradlew test`, or only mutation testing with `./gradlew pitest`.
 

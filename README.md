@@ -16,12 +16,13 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=coverage)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 
 [OpenRewrite](https://docs.openrewrite.org) recipes that automatically fix the silent bugs reported by
-[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), and a set of code cleanup rules that
-OpenRewrite does not already have.
+[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests) and by
+[SonarQube's Java rules](https://rules.sonarsource.com/java/), and a set of code cleanup rules, where OpenRewrite does not
+already have a recipe.
 
 A silent bug compiles, runs and passes code review, but quietly does the wrong thing: a test that JUnit never runs, a
-`@Transactional` that never opens a transaction, an `Optional` that is secretly null. ArchitectureUnitTests finds them;
-these recipes fix them.
+`@Transactional` that never opens a transaction, an `Optional` that is secretly null, a `compareTo` result checked for exactly `-1`.
+ArchitectureUnitTests and SonarQube find them; these recipes fix them.
 
 ## Usage
 
@@ -66,28 +67,39 @@ your build's repositories.
 
 Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group or a single recipe.
 
-| Recipe | Fixes rule | What it does |
+| Recipe | What it does | Fixes rule |
 |---|---|---|
 | **`FixSilentJUnit5Bugs`** (group) | | |
-| `JUnit5TestsCantBeStatic` | `JUNIT5_TESTS_CANT_BE_STATIC` | Removes `static` from `@Test`, `@RepeatedTest`, `@TestFactory`, `@TestTemplate` and `@ParameterizedTest` methods |
-| `JUnit5TestsCantBePrivate` | `JUNIT5_TESTS_CANT_BE_PRIVATE` | Makes those test methods package-private |
+| `JUnit5TestsCantBeStatic` | Removes `static` from `@Test`, `@RepeatedTest`, `@TestFactory`, `@TestTemplate` and `@ParameterizedTest` methods | `JUNIT5_TESTS_CANT_BE_STATIC` |
+| `JUnit5TestsCantBePrivate` | Makes those test methods package-private | `JUNIT5_TESTS_CANT_BE_PRIVATE` |
 | **`FixSilentSpringProxyBugs`** (group) | | |
-| `AsyncMethodsMustBePublic` | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` | Makes `@Async` methods `public` |
-| `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` | Makes private proxied methods `public` and removes `final`. Static methods are marked for review, because removing `static` would break every caller |
-| `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy |
-| `OptionalMethodsShouldNotReturnNull` | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) |
+| `AsyncMethodsMustBePublic` | Makes `@Async` methods `public` | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` |
+| `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | Makes private proxied methods `public` and removes `final`. Static methods are marked for review, because removing `static` would break every caller | `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` |
+| `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` |
+| `OptionalMethodsShouldNotReturnNull` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` |
 | **`FixSilentConcurrencyBugs`** (group) | | |
-| `DoubleCheckedLockingFieldsMustBeVolatile` | Code cleanup | Makes a field lazily initialized with double-checked locking `volatile` |
-| `StaticFormatsAndCalendarsMustBeThreadLocal` | Code cleanup | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` |
-| `CatchBlockErrorLogsMustIncludeException` | Code cleanup | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out |
+| `DoubleCheckedLockingFieldsMustBeVolatile` | Makes a field lazily initialized with double-checked locking `volatile` | Double-checked locking without `volatile` lets another thread see a half-built object |
+| `StaticFormatsAndCalendarsMustBeThreadLocal` | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` | A static `SimpleDateFormat` or `Calendar` shared between threads returns wrong dates and numbers |
+| `CatchBlockErrorLogsMustIncludeException` | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out | An error log in a catch block that leaves out the exception loses its stack trace and cause |
+| **`FixSilentComparisonAndValueBugs`** (group) | | |
+| `CompareToResultsShouldNotBeCheckedForSpecificValues` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign | Sonar `S2200` |
+| `CompareToShouldNotReturnIntegerMinValue` | Replaces `return Integer.MIN_VALUE;` with `return -1;` in `compareTo` and `compare` | Sonar `S2167` |
+| `BigDecimalEqualsShouldBeCompareTo` | Replaces `a.equals(b)` with `a.compareTo(b) == 0` for two `BigDecimal`s, so 2.0 equals 2.00 | Sonar `S9351` |
+| `ImmutableCollectionFactoriesShouldNotHaveDuplicates` | Removes repeated elements from `Set.of` and repeated key-value pairs from `Map.of`, which throw at runtime | Sonar `S9361` |
+| `BareDotShouldNotBeUsedAsRegex` | Replaces the regex `"."` with `"\\."` in `split`, `replaceAll` and `replaceFirst` | Sonar `S9353` |
+| `PipeAndFileSeparatorShouldBeQuotedInRegex` | Replaces the regex `"\|"` with `"\\\|"` and `File.separator` with `Pattern.quote(File.separator)` in the same methods | Sonar `S2639` |
+| `ToStringShouldNotReturnNull` | Replaces `return null;` with `return "";` in `toString()` | Sonar `S2225` |
+| `CreatedExceptionsShouldBeThrown` | Adds the missing `throw` to a statement that only creates a `RuntimeException` or `Error` | Sonar `S3984` |
+| `RandomIntegersShouldUseNextInt` | Replaces `(int) (random.nextDouble() * 6)` with `random.nextInt(6)` | Sonar `S2140` |
+| `HardCodedMathConstantsShouldUseMathFields` | Replaces `3.14`, `3.14159`, `2.718` and other cut-short π and e with `Math.PI` and `Math.E` | Sonar `S9133` |
 
 `CodeCleanups` is a separate group of cleanups rather than bug fixes, so `FixSilentBugs` does not run it:
 
-| Recipe | Fixes rule | What it does |
+| Recipe | What it does | Fixes rule |
 |---|---|---|
-| `RemovePrintStackTraceOfLoggedException` | Code cleanup | Removes `e.printStackTrace()` when the same block already passes `e` to a logger |
-| `FinalFieldsWithConstantValuesShouldBeStatic` | Code cleanup | Makes `final` instance fields holding a constant `static` |
-| `PublicStaticFieldsShouldBeFinal` | Code cleanup | Makes `public static` fields `final` when nothing in the repository reassigns them |
+| `RemovePrintStackTraceOfLoggedException` | Removes `e.printStackTrace()` when the same block already passes `e` to a logger | `printStackTrace()` after logging the exception writes the stack trace twice, outside the logging configuration |
+| `FinalFieldsWithConstantValuesShouldBeStatic` | Makes `final` instance fields holding a constant `static` | A `final` instance field holding a constant gives every object its own copy of the same value |
+| `PublicStaticFieldsShouldBeFinal` | Makes `public static` fields `final` when nothing in the repository reassigns them | A `public static` field that isn't `final` is a global variable any code can overwrite |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
@@ -369,6 +381,200 @@ try {
 
 SLF4J and Log4j 2 log a `Throwable` passed as the last argument as the exception, after filling any `{}` placeholders.
 Calls that already pass a `Throwable`, and calls inside a lambda or class within the catch block, are left alone.
+
+### `CompareToResultsShouldNotBeCheckedForSpecificValues`
+
+Before:
+
+```java
+if (version.compareTo(minimum) == -1) {   // String.compareTo returns -2 for "1.2" vs "1.4"
+    upgrade();
+}
+```
+
+After:
+
+```java
+if (version.compareTo(minimum) < 0) {
+    upgrade();
+}
+```
+
+Covers `Comparable.compareTo` and `Comparator.compare`, with the 1 or -1 on either side of `==` or `!=`.
+
+### `CompareToShouldNotReturnIntegerMinValue`
+
+Before:
+
+```java
+public int compareTo(Task other) {
+    if (other == null) {
+        return Integer.MIN_VALUE;   // -compareTo(..) to reverse the order is still MIN_VALUE
+    }
+    return Integer.compare(priority, other.priority);
+}
+```
+
+After:
+
+```java
+public int compareTo(Task other) {
+    if (other == null) {
+        return -1;
+    }
+    return Integer.compare(priority, other.priority);
+}
+```
+
+Only `return` statements directly in an `int compareTo(T)` or `int compare(T, T)` method are changed.
+
+### `BigDecimalEqualsShouldBeCompareTo`
+
+Before:
+
+```java
+if (!total.equals(paid)) {   // false for 10.0 and 10.00
+    sendReminder();
+}
+```
+
+After:
+
+```java
+if (!(total.compareTo(paid) == 0)) {
+    sendReminder();
+}
+```
+
+Both sides must be `BigDecimal`. `compareTo` throws a `NullPointerException` for a null argument where `equals`
+returns `false`, so check the argument can't be null. `Objects.equals(a, b)` is left alone.
+
+### `ImmutableCollectionFactoriesShouldNotHaveDuplicates`
+
+Before:
+
+```java
+static final Set<String> CODES = Set.of("EUR", "USD", "EUR");   // IllegalArgumentException when the class loads
+```
+
+After:
+
+```java
+static final Set<String> CODES = Set.of("EUR", "USD");
+```
+
+Only literals, variables and fields count as duplicates. A `Map.of` key repeated with a different value is left alone.
+
+### `BareDotShouldNotBeUsedAsRegex`
+
+Before:
+
+```java
+String[] parts = version.split(".");   // always an empty array
+```
+
+After:
+
+```java
+String[] parts = version.split("\\.");
+```
+
+### `PipeAndFileSeparatorShouldBeQuotedInRegex`
+
+Before:
+
+```java
+String[] cells = row.split("|");                 // splits between every character
+String[] dirs = path.split(File.separator);      // PatternSyntaxException on Windows
+```
+
+After:
+
+```java
+String[] cells = row.split("\\|");
+String[] dirs = path.split(Pattern.quote(File.separator));
+```
+
+### `ToStringShouldNotReturnNull`
+
+Before:
+
+```java
+public String toString() {
+    if (name == null) {
+        return null;   // "Hello " + user prints "Hello null"; user.toString().trim() throws
+    }
+    return name;
+}
+```
+
+After:
+
+```java
+public String toString() {
+    if (name == null) {
+        return "";
+    }
+    return name;
+}
+```
+
+Returns inside lambdas and anonymous classes in the method are left alone.
+
+### `CreatedExceptionsShouldBeThrown`
+
+Before:
+
+```java
+if (amount < 0) {
+    new IllegalArgumentException("negative amount");   // created, never thrown
+}
+```
+
+After:
+
+```java
+if (amount < 0) {
+    throw new IllegalArgumentException("negative amount");
+}
+```
+
+Only unchecked exceptions, and only when the statement is the last in its block or the body of an `if` or `else`, so
+the change never needs a `throws` clause or makes code unreachable.
+
+### `RandomIntegersShouldUseNextInt`
+
+Before:
+
+```java
+int face = (int) (random.nextDouble() * 6);
+```
+
+After:
+
+```java
+int face = random.nextInt(6);
+```
+
+Covers `Random` and its subclasses, with `nextDouble()` or `nextFloat()`. Only positive integer literal bounds are
+changed, because `nextInt` throws for a bound of zero or less.
+
+### `HardCodedMathConstantsShouldUseMathFields`
+
+Before:
+
+```java
+double area = 3.14159 * r * r;
+```
+
+After:
+
+```java
+double area = Math.PI * r * r;
+```
+
+A `double` literal counts when its digits are the start of π (at least `3.14`) or of e (at least `2.718`). Rounded
+values such as `3.1416` and `float` literals are left alone.
 
 ### `RemovePrintStackTraceOfLoggedException`
 
