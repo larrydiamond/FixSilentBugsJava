@@ -14,10 +14,10 @@ sources:
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-24T00:21:10.444Z" }
+generated: { by: "claude-code", at: "2026-12-24T01:33:22.602Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-24T00:21:10.444Z
+    at: 2026-12-24T01:33:22.602Z
 ---
 
 # Adding or changing a recipe
@@ -86,8 +86,9 @@ new code with weak tests can pull the mutation score below the floor.
 
 ## 5. Document it
 
-- Add a row to the README's **Recipes** table, mapping the recipe to its rule (an ArchitectureUnitTests key,
-  `Sonar Snnnn`, or "Code cleanup"). Bug fixes go in the first table, under their group; cleanups go in the second table, the one introduced as `CodeCleanups`.
+- Add a row to the README's **Recipes** table, with columns Recipe, What it does, and Fixes rule. The last column names
+  the rule: an ArchitectureUnitTests key, `Sonar Snnnn`, or, for a code cleanup rule, a short description of the problem
+  it fixes, such as "Double-checked locking without `volatile` lets another thread see a half-built object". Bug fixes go in the first table, under their group; cleanups go in the second table, the one introduced as `CodeCleanups`.
 - Add a before/after example under **Examples**, matching what the tests show the recipe produces.
 - Remove the rule from **Rules that are not fixed automatically** if it was listed there.
 

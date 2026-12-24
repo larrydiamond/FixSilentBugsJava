@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5a2b0ca1af689cee7330e39ef7a550c368b03e35aee574c408818b093f2b6798",
+  "pageVersion": "sha256:b1c3ab4b1f54bacae72a88be57cea0e94fd7523e68ca6de5521f433e4d02a3bb",
   "claims": [
     {
       "id": "claim_208a73d7f1a240409224bf81d9c9ea4b",
@@ -24,11 +24,11 @@
     },
     {
       "id": "claim_10bba8870410483a9b56fe9729403b2b",
-      "statement": "The README maps each recipe to the ArchitectureUnitTests rule or SonarQube rule it fixes, or marks it as a code cleanup, in two Recipes tables, one for bug fixes and one for CodeCleanups, and gives a before/after example per recipe.",
+      "statement": "The README's two Recipes tables, one for bug fixes and one for CodeCleanups, have the columns Recipe, What it does and Fixes rule; the rule column gives the ArchitectureUnitTests key, the SonarQube rule id, or for code cleanup rules a description of the problem fixed. The README gives a before/after example per recipe.",
       "evidence": [
         {
           "resource": "repo://README.md#L66-L104",
-          "version": "repo-lines-v1:sha256:22f14d45156adc5cd8f18826de9cd97799aca9be28933b0ac1fc172f7cae6092:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmJiYjgwMjEwM2NiZTI5ODZlZjhjOWEwN2FmYzkzMGYzMzJiODUxZTA5ODU5YzRhMWE1NjBlZTA0YWM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNWE1M2ExMmZiOTRlNTUwYTQzMDQ0ZmQwMjkxOWY5YjlkNWNiYzM3OWRhNGZlZGIzZmU5NjAyNjQwZjljYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjA0N2Q2YTM2MWZlNDRhYTRlMmMyYzE4MzgzNmZlMjZmMWFlMDZjZWMzYzcxMTgzYTkxOTJjY2IzMGRmODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwOTg5Y2FlYTU4ZjIzOTg4NWYxZjk0NzliZjc0NzNlMTZhY2UyMjZmNGMwZGYwYzI0YTJmNTUzMDg1OWYxNjQifQ"
+          "version": "repo-lines-v1:sha256:691e13fed91d158d20101f96724f10664fee190000fcbbdb65b15467dd77b1d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmJiYjgwMjEwM2NiZTI5ODZlZjhjOWEwN2FmYzkzMGYzMzJiODUxZTA5ODU5YzRhMWE1NjBlZTA0YWM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNWE1M2ExMmZiOTRlNTUwYTQzMDQ0ZmQwMjkxOWY5YjlkNWNiYzM3OWRhNGZlZGIzZmU5NjAyNjQwZjljYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjA0N2Q2YTM2MWZlNDRhYTRlMmMyYzE4MzgzNmZlMjZmMWFlMDZjZWMzYzcxMTgzYTkxOTJjY2IzMGRmODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwOTg5Y2FlYTU4ZjIzOTg4NWYxZjk0NzliZjc0NzNlMTZhY2UyMjZmNGMwZGYwYzI0YTJmNTUzMDg1OWYxNjQifQ"
         }
       ]
     },
@@ -65,6 +65,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-24T00:21:10.444Z"
+    "at": "2026-12-24T01:33:22.602Z"
   }
 }
