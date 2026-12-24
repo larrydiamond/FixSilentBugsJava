@@ -1,0 +1,23 @@
+src/main/java/com/ldiamond/fixsilentbugs/BareDotShouldNotBeUsedAsRegex.java
+  s_e10a1c23b595ea::t_dc63b63335e6a6 12,46
+src/main/java/com/ldiamond/fixsilentbugs/CreatedExceptionsShouldBeThrown.java
+  s_e10a1c23b595ea::t_dc63b63335e6a6 15,50
+src/main/java/com/ldiamond/fixsilentbugs/PipeAndFileSeparatorShouldBeQuotedInRegex.java
+  s_e10a1c23b595ea::t_dc63b63335e6a6 15,52-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd710eedf491f1c8f1bc67624c289b8f7c2d09c8",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
