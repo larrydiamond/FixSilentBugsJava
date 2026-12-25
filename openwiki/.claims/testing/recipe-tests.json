@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:65ec1153321c686839e86d465933c9efa300185152efa79a23ef97d9eba6e676",
+  "pageVersion": "sha256:a6e3b041381c1d5b9be629ca1ddc33f6510a8f3ce2460ba5f2bc4c44ab53875a",
   "claims": [
     {
       "id": "claim_d12e50ffac1f4343b0868137f205c1ec",
@@ -53,8 +53,8 @@
       "statement": "PIT mutation testing runs as part of check with minimum thresholds of 77% mutation score, 88% line coverage and 83% test strength, a few points under the recorded current figures of 83%, 94% and 88%.",
       "evidence": [
         {
-          "resource": "repo://build.gradle.kts#L75-L93",
-          "version": "repo-lines-v1:sha256:8ff86ae0f32d6dacc58b123c30f83d30e17aee65d7738b1e3a6954c65ecbc354:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzVmNWZmMGE5MTQzYWJlZWQ4ZGM2ODg3NWE1MmI1MWRkZGI2YzkyODNhNGE0ZjczOTk1ZTFhY2VmNmUzYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMjJmNzY2ODMyYjk5ZTg2ZjU4ODY2YWY3MWZhZjlmMjFjNzU1NDcwNWVkYzljY2NlYmE4MGQwZGFiNTZiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
+          "resource": "repo://build.gradle.kts#L77-L95",
+          "version": "repo-lines-v1:sha256:8371c84fdc5be1ae5af83f5bf88276377fca7fccc8d443e091fceabaa74a3641:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzVmNWZmMGE5MTQzYWJlZWQ4ZGM2ODg3NWE1MmI1MWRkZGI2YzkyODNhNGE0ZjczOTk1ZTFhY2VmNmUzYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMjJmNzY2ODMyYjk5ZTg2ZjU4ODY2YWY3MWZhZjlmMjFjNzU1NDcwNWVkYzljY2NlYmE4MGQwZGFiNTZiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
         }
       ]
     },
@@ -63,7 +63,7 @@
       "statement": "LoggingTest resolves the SLF4J and Log4j 2 logger types by adding slf4j-api and log4j-api to the test parser classpath.",
       "evidence": [
         {
-          "resource": "repo://build.gradle.kts#L48-L49",
+          "resource": "repo://build.gradle.kts#L50-L51",
           "version": "repo-lines-v1:sha256:43bdce2f1cad3043a90273795ba431e9c9de2ec384b9397e14cb06f33f4583ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRkMDM5MGQ1MDFjNmIyZjJkYWQxMWEyMzNjY2VkMTI3ZmRlZjYwYTFmMTMwN2QyNzYwZDM2YWNiNGZjNzhkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYyYWM2MWZhZmZlMWJkYTRiYWI1OTFlM2E5NjZkMDEyNjY5ZjgyNTFhYTdlMGM3Y2U1NDhiNjFlMWNiZjIwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVlNTNkZmZjNGI3M2Y5YzhiMmZjZjBiNTkzZjliZDJmMTAxMjE3ZjFlOTc0MDVlZjRhOWUxZjM0N2EyODkwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA2ODU3N2QyZTVhMzQwYzdmNzE1NmJhMWE4OThjNGZhY2U1MjE3MDZlMDZhNDRlNGYyZTU1MTAwMmUyYWU2NiJ9"
         },
         {
@@ -103,10 +103,54 @@
           "version": "repo-file-v1:sha256:58c6d5d196a162fbe439d4557b225ae97443ffc16dd9248fb7e6106ac6eb3d57"
         }
       ]
+    },
+    {
+      "id": "claim_435fe585550a4a7a91ea96ead26b0786",
+      "statement": "SonarRecipeMetadataTest is a parameterized test over every SonarQube recipe asserting that its only tag is its RSPEC id, its display name is not blank and its description ends with a full stop.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java#L17-L53",
+          "version": "repo-lines-v1:sha256:7b0e62117deff697c458d894600f7567c7ec45b7b59d6c1a979e937f6958978d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZmU2NDYwYmFlZDZiMmRlODhhNTYyNGI5YjdlZmIzMzhmNzZmOTZmZTIyMTc1Y2RhZjIyNjkzZjA0MDcyMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4YjQyN2RkZWQ4OGVkYTZkNTk5YWQxN2Y5MDllZTcxZjgwYTQxZTg4YWYwNWFmZmViNDI1NTY1YTU4NTRkZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c08234a643864a288d6dc1300f344573",
+      "statement": "SpringAndJpaAnnotationsTest and SynchronizationTest set no parser, so their samples resolve Spring, Jakarta Persistence and Jakarta Validation types from the test runtime classpath, where build.gradle.kts adds those jars as testRuntimeOnly.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L41-L51",
+          "version": "repo-lines-v1:sha256:f8bf9b532cd5ad719dd539bc26471fc3d584044296223b53aad4f9ccaaf87c49:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZTU1NDRiZDQ1NmQxMGI5OGZkODMyZjZjOWM1NDU2NjE1MjAwMjU2MzlhMGNjOTNhNjczNjYwNDQxZTBiZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMmFjNjFmYWZmZTFiZGE0YmFiNTkxZTNhOTY2ZDAxMjY2OWY4MjUxYWE3ZTBjN2NlNTQ4YjYxZTFjYmYyMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlODYxMmQ0MDc0ZmQxYWFiNGI1NWE3NDBjMmMyYTAwYzZlODczY2Y0YmRlZTNiZWZkOTNmYTA1YjQwNzMxYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNjg1NzdkMmU1YTM0MGM3ZjcxNTZiYTFhODk4YzRmYWNlNTIxNzA2ZTA2YTQ0ZTRmMmU1NTEwMDJlMmFlNjYifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java#L1-L20",
+          "version": "repo-lines-v1:sha256:664b0a3418cd15a94ed9ef2985a262d1fd482ba03e5ecd45800f49d50834a3fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNjg4NTJhNWQ0NmQxYmI3YzFjZWJhYTMyMWYyZDY2NDg5M2YwYWQzMzdiZjcwM2RhMmViMGQwNTA4YzkwZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNzBjZDJjMjc5NzZmNzdmODZmNmU4MGQ3YzM2ZWM4OTIyOTE1Y2EyMGU5NDVjNTBkNjU4Y2E3MmY2MDJkOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMzQ1Y2Q4YzI0MDJhOTlmYTEwMTE1NjczM2NlNGI0MWQ0Y2ViNTY5NGRmMzgyZWY1ZWZjMzllNTI2NGZmZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a65f19a054f4ef3a259c99d607c8560",
+      "statement": "CompetingTestAnnotationsTest puts junit-jupiter-api and junit-jupiter-params on the parser classpath.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/CompetingTestAnnotationsTest.java#L13-L17",
+          "version": "repo-lines-v1:sha256:0377df55785b7ce51a6ed224b445d0b976ce77b23c3c8c0eb76dc5baeaaa352a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJlOTBmOWM2MTA0Y2YxNmM0Y2QwMjYxYTBjNjA3YjRhM2I5Mjc2Mzg0ZWYzOGVhMmY4ZTQ2ZTYxZTkwYjI5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBlNzU5MWUyMzE3NmNkN2QwMDQ1ZjFmYzExYzY5ZWVmZDI4YTY0OGE3NDBmN2RiY2NlNDcwNDBjNjYxYTNiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9655ab264740431fbfe8565360d59942",
+      "statement": "The PIT floors are 77% mutation score, 88% line coverage and 83% test strength, under measured figures of 88%, 95% and 92%.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L84-L91",
+          "version": "repo-lines-v1:sha256:848236f8f3bf161902923895a517edd7c0215f9f41ad537f2c0487dbef5b7d5e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFhNzJhNDAwMDRhOGUyYWU2NTVlOWE5YjQyYWVhZDdmOTNiMjNjM2Y3ODVjYTZiOWEyZDZlYTlkODVmYTdmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWEyYzQwYjEzNzc4ZWViNWM5ZWJjNDA3YzQzNTFjMDNhNTA0MzNhN2IwYWNmY2U5YjEyYmRiZmNiY2IwZGM4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDhmZTZlYTQ0MTJkZjQyMDQ4MWYwMDNjMWZhODgxYTdkZjZlZGU3MzA4NzZjNTY0YTgzMmMwOTRkY2YwMmUyYSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-24T00:21:10.444Z"
+    "at": "2026-12-25T21:32:02.665Z"
   }
 }

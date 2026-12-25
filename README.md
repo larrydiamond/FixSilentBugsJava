@@ -39,7 +39,7 @@ repositories {
 }
 
 dependencies {
-    rewrite("com.ldiamond:fixsilentbugsjava:2.0.0")
+    rewrite("com.ldiamond:fixsilentbugsjava:3.0.0")
 }
 
 rewrite {
@@ -53,7 +53,7 @@ Then run `./gradlew rewriteDryRun` to preview the changes, or `./gradlew rewrite
 
 ```
 mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
-  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:2.0.0 \
+  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:3.0.0 \
   -Drewrite.activeRecipes=com.ldiamond.fixsilentbugs.FixSilentBugs
 ```
 
