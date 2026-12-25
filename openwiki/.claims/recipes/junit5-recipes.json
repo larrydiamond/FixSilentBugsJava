@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:afcec8e8a31107893b8cea561bd6a9f408c1a9be9ed7c3595497c244aeeb730e",
+  "pageVersion": "sha256:c5b76179f13da19ea50dd0a80fb228834fc6e8f25d593040869ad1cf481323c7",
   "claims": [
     {
       "id": "claim_5b2e1b0e6b474b1eab0c32b478ea66b7",
@@ -41,10 +41,34 @@
           "version": "repo-lines-v1:sha256:0ec6023949faedc282599a32a67afc668d0a8529d13d1e3c3b2d3278f0912ebc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMTkyN2MzYThiMzBjMTU3YWIxODYzZmY5ZDI3YWI0ZTg1N2E3ZDdhOGJkMzQwYWU2Y2VkNmU0ODYxMDljOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzYmUyMmIwZmI2YzY3MDcwMTdlYmFjYWVlZThiMTAwNmY1NDRiZTlkMDFmMDc3NDAwM2Q5Nzc0Y2VkZjdmZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZTc1OTFlMjMxNzZjZDdkMDA0NWYxZmMxMWM2OWVlZmQyOGE2NDhhNzQwZjdkYmNjZTQ3MDQwYzY2MWEzYjgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_7be1b7e2bf244a5a94b5d3a541e12180",
+      "statement": "TestMethodsShouldNotHaveCompetingAnnotations removes org.junit.jupiter.api.Test, and its import when unused, from methods that also carry @ParameterizedTest, @RepeatedTest, @TestFactory or @TestTemplate, and leaves methods with only one test annotation alone.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/TestMethodsShouldNotHaveCompetingAnnotations.java#L23-L61",
+          "version": "repo-lines-v1:sha256:2c1fb624fcc242da226648e7b7f8aae4fa24d9f7a6e6379ed4fadaa36564869f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZmUyODM1YTMzMWU1NGMxYWNjOWU1MTkyNDUzYmQyNWYwMGJjNDBhOWQ5YjkyYjE2ZGM1YWE1ZTU0N2ZjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZjE2OWJjNTMyNzQzYzAxNjBmNzhhYzNiMjA2ZGQwYjhmOWY5MWU3OTI4NGIxMmU1YjUyYTQwNThmNDdjMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/CompetingTestAnnotationsTest.java#L20-L102",
+          "version": "repo-lines-v1:sha256:0ffc6c0c6b0acd6d72b3eb6a4a38be6110fccde125e95bf36085671e5c2ffcf0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NTUwYTliNTM2MDQ3NzM4NzFmN2JmMzJkZTEzMTc0ZDQyZjc0NDA3MjljZDdhMmVmYzA2MjYzM2QwZTliNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58a5bbbce7e04ebdbe9208b39843a7ec",
+      "statement": "FixSilentJUnit5Bugs runs JUnit5TestsCantBeStatic, JUnit5TestsCantBePrivate and TestMethodsShouldNotHaveCompetingAnnotations.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L32-L35",
+          "version": "repo-lines-v1:sha256:082ce0e233285821f6efde0a706b0924a1c44243ca831dd8ba94f3864e41fdf1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhYTQ1YzYyZTE5ZjkyOTlhZDkzZWY1OTMzOGM1YWQ0YWYwODU1MWQyNzM5OWUwMTU3NWM5NGIwNGY0NDdkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTcxMzA4YmNmOGQ5YWNjOGMxOTc5MGUzZjg2ZDVmZWE0ZGQ4MjljNWI3NTQ1YjRjZjcxNTFiM2VlMjMxMWZkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdjN2EzMTRkNjc0MzBlN2JhNWViNjU1YmQzZGIwMjY1MDg3ZTk5ODg0YjZiNzZlNTQ2NzI4NjAyYmFmOGU4OCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-20T20:21:57.629Z"
+    "at": "2026-12-25T21:32:02.665Z"
   }
 }

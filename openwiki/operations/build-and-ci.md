@@ -12,10 +12,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-e620d7484b72a53c7fa812cd
     resource: repo://settings.gradle.kts
-generated: { by: "claude-code", at: "2026-12-22T23:08:43.125Z" }
+generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-24T03:08:49.838Z
+    at: 2026-12-25T21:32:02.665Z
 ---
 
 # Build, CI and quality analysis
@@ -33,7 +33,8 @@ The build is a single-project Gradle Kotlin DSL build (`build.gradle.kts`) run t
   - The Java 17, 21 and 25 parsers are runtime dependencies, so the recipes can parse sources whichever of those JDKs the
     consumer's build runs on.
   - JSpecify is compile-only.
-  - Spring, Jakarta, JSR-305, JSpecify, SLF4J and Log4j 2 API jars are `testRuntimeOnly`. They exist only so the test
+  - Spring, Jakarta Annotations, Jakarta Persistence, Jakarta Validation, JSR-305, JSpecify, SLF4J and Log4j 2 API jars are
+    `testRuntimeOnly`. They exist only so the test
     parser can type-attribute the sample sources, and must never reach the recipe's runtime classpath.
 - **Compiler:** `-Xlint:all` with processing and serial warnings excluded; the build is expected to compile warning-free.
 
@@ -43,8 +44,9 @@ The build is a single-project Gradle Kotlin DSL build (`build.gradle.kts`) run t
 
 1. The recipe tests (`test`), followed by the JaCoCo XML report that SonarQube reads.
 2. PIT mutation testing (`pitest`), wired into `check`. The build fails below 77% mutation score, 88% line coverage or 83%
-   test strength. The floors sit a few points under the measured figures and should be raised as tests improve. Reports go
-   to `build/reports/pitest/`. This step makes a full build take about a minute.
+   test strength. The floors sit under the measured figures (mutation score 88%, line coverage 95%, test strength 92%, recorded in a
+   comment in `build.gradle.kts`) and should be raised as tests improve. Reports go to `build/reports/pitest/`. PIT runs
+   more than a thousand mutations, so a full local build takes about six minutes.
 
 See [Recipe tests and mutation testing](../testing/recipe-tests.md).
 
@@ -53,7 +55,8 @@ See [Recipe tests and mutation testing](../testing/recipe-tests.md).
 `maven-publish` defines one publication, `mavenJava`, with sources and javadoc jars. Its POM carries everything Maven Central
 requires: name, description, URL, the Apache 2.0 licence, developer and SCM details.
 
-The library is published on Maven Central as `com.ldiamond:fixsilentbugsjava`, and consumers resolve it from there.
+The library is published on Maven Central as `com.ldiamond:fixsilentbugsjava`, and consumers resolve it from there. The
+build version is `3.0.0`, set in `build.gradle.kts` and repeated in the README's Gradle and Maven snippets.
 `./gradlew publishToMavenLocal` installs a build into `~/.m2` for trying unreleased changes in a consumer build that adds
 `mavenLocal()`. For a release the build prepares a Central Portal bundle rather than publishing directly:
 

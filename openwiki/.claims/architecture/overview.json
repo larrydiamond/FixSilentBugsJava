@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:002ede225bd075c1e999d5ff6399217b583762b20f789c17550f982972e4d054",
+  "pageVersion": "sha256:904061fa72aa87a03dbfa8b9adea244e08e91d28abfd8993739b59053e99ea11",
   "claims": [
     {
       "id": "claim_3bc328b5a94d4ac89dfd127624820da8",
@@ -14,11 +14,11 @@
     },
     {
       "id": "claim_72cb1fa226e14675aabc83973abdd91f",
-      "statement": "FixSilentSpringProxyBugs runs the visibility recipes (AsyncMethodsMustBePublic, SpringProxiedMethodsMustNotBePrivateFinalOrStatic) before SpringProxiedMethodsShouldNotBeCalledInsideSameClass.",
+      "statement": "FixSilentSpringProxyBugs runs the visibility recipes (AsyncMethodsMustBePublic, SpringProxiedMethodsMustNotBePrivateFinalOrStatic) before SpringProxiedMethodsShouldNotBeCalledInsideSameClass, followed by the four SonarQube recipes RequestMappingMethodsMustNotBePrivate, ConfigurationClassesMustNotBeFinal, JpaEntitiesMustNotBeFinal and TransactionalMethodsShouldRollBackForCheckedExceptions.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L35-L49",
-          "version": "repo-lines-v1:sha256:462fe9188a5f2235a9f320a5b46d79367c1fbef26b2b5a5d5344ff1d2b85ee50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxY2M5OWZiZGUxNThmODg2ZTk0MmQwZGU2OWMwOWJlMTk1N2ZmMDE3YjI5MmU0NWYyYjg4N2VlNWE0ZDNiYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNDFlMDdlZWU2MWRhZDFmYzdiMzA0NzJiMjNiYzVlY2UxMmI1MDZkNGE4NTQ3MzFhMTgwNDA4MmU0ZmRmMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L51-L58",
+          "version": "repo-lines-v1:sha256:314828c6b3a88e10cd92a5c013d8e6a11ab46980d7dee3927712703b999c8cda:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNlZTcwMzFiMTU2OWM0NDcwOWVjMmQ1ZGIxNWIzYTRlNjVhZTBkODQzZGMyOTUzZDAxNDUwMWQ1ODYyN2U5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRlZWQxYjRkNDcyNmRiMDhmM2JmNjQ1Y2ZhNzRiZWIwZGFlZWFkMTFmMGQ5ZjAzYjZlNTliZTZiZjQzMGFjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODBlMzQ3MmE3ZmU3MmU2MTY5MTI3OWRlNjIyOGUzYWQyZGIyMmY4MzgxYzNhMDFmNGE5OTBlZjk3ODY5MTAyZiJ9"
         }
       ]
     },
@@ -70,21 +70,21 @@
     },
     {
       "id": "claim_cf367d800d0a41d39d6019f9fab00f3d",
-      "statement": "CodeCleanups is a separate composite outside FixSilentBugs that runs RemovePrintStackTraceOfLoggedException, FinalFieldsWithConstantValuesShouldBeStatic and PublicStaticFieldsShouldBeFinal, because they are cleanups rather than bug fixes.",
+      "statement": "CodeCleanups is a separate composite outside FixSilentBugs that runs RemovePrintStackTraceOfLoggedException, FinalFieldsWithConstantValuesShouldBeStatic, PublicStaticFieldsShouldBeFinal, RemoveResponseBodyInRestController and BeanValidationConstraintsShouldNotBeOnStaticFields, because they are cleanups rather than bug fixes.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L88-L100",
-          "version": "repo-lines-v1:sha256:9b8117289709300e7ed31f215f2a39f229b4ace63c9fa9192fa7ef77ad8f5de5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmY2MzNDRmYTk0ZDdlMTA5MjFjMDZhNDhiZWU4ZDg3ZWMzZmMzYjA2NDAyNWQ0YmJmNDU5YjYxMWZmY2M1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjM0NThjMjM3ZDAwNWU0N2NmMzU5MWU2NDlkMmJkOWI1Yzk1YTQ1YzQ0YmZlYjMwOWM1OTA5Mjg3MDU3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L121",
+          "version": "repo-lines-v1:sha256:b4c6749b301d1d7dd35c47769b52c3593e7c86e1b45d4260ff851393f96204c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3M2FiYjU3ZGU5MGVlOWQ4OWVkYWZjNTE0Nzk0MjQzZmVhMDljMzliMWM0NTA2YmQ1ZTQwNWNjNzY1MTJhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MzU2M2M4MDFmOGY2ZTBmNzlmMTc5ZGJiMmIxYjMyMjc5ZmIxN2FhMjkwMjUwMTAyNDE4MWM1ZmI5ZGY2ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_b79817917e8a43849b949384e5134b5b",
-      "statement": "FixSilentConcurrencyBugs runs DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal.",
+      "statement": "FixSilentConcurrencyBugs runs DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal, then six SonarQube recipes: VolatileCompoundOperationsShouldUseAtomics, DoubleCheckedLockingShouldAssignLast, OverridesOfSynchronizedMethodsShouldBeSynchronized, GettersAndSettersShouldBeSynchronizedInPairs, ReadObjectShouldNotBeSynchronized and ScheduledThreadPoolMaximumSizeShouldNotBeSet.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L51-L62",
-          "version": "repo-lines-v1:sha256:22b9204e07d83dc53b14ffc83eddf7cca24d6e35a4525b6caecf172f3de42c6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYjliNGI5YzNlZjkyMzUwN2FiYzFiYzI2NWEyZjgwMzJlMzBjYWJhNWQwOWQ2ZDI4Y2VjMGJhZmU3MTFjMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMDViYzM1OGJhZGVjYzVhNjY0MGRkODU3Y2M3NzRhZDAxZGQxZmU4ZmI5NTFjMzI1ZWFhZmI4NDIwNTExMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2N2ZkYzg0YjA2ODQxMWJjMWY4ODE5NjdjNDgwZmIwZTc1YWRlY2JhNTkyYjhhODI1YTUyMzcxM2E2ZWQyNGMifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L72-L80",
+          "version": "repo-lines-v1:sha256:6729a95b017b9725998b2ec406401ba4f5215a14e1a60dc7679ce4ed3fc56b37:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRkZmU1ZGVkNDM3M2E2YmIyZWQyNmI0OGI5NWUxNTM3MzEwZGQyMWEwNzYzMWY5YWIwNGYzZmY1NjQzOWFjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM4NGJjZTBmOTc0ZWVhNWQ5NWFiMDRhNDc2M2IwYWQ2ZGM5N2RkMDc1MDc4NjcwOTcwMmU0M2ZiNGRmZjc4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNlMTJlOTM4NTc4ZDFlMmYzZWVjY2UwYTg2ZGNjOTlmZGM1ZWViZDkzMWQ4MDIyNDYyNjMwYzAxNWY1YzAxYyJ9"
         }
       ]
     },
@@ -118,7 +118,7 @@
       "evidence": [
         {
           "resource": "repo://calm.json",
-          "version": "repo-file-v1:sha256:7c70137ad3b51473fe187a80870ff37100d9a77a1f9211ed8e2a8c5a598b4970"
+          "version": "repo-file-v1:sha256:fd7907dd646e7a5f53ee7e8aacf41858f7439fba45db4b6eca5cda969a0f9358"
         }
       ]
     },
@@ -131,14 +131,34 @@
           "version": "repo-lines-v1:sha256:13b2d4068db4ab032ad2b56538f2b5a6ba41c289efdd85bca7d823aa1944fbf9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgzNTM1YmNkODY5ZDliOGFjMzJlMmYwZjdjMTNhYmM4ZDVmMTVhY2UzYTBkMTg0MWNmMDM2NTBkYTdiMzY4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc1MjFmM2I5YTdlYTc1YWYxMDNiMDM3OGU2NDcwMDAxMjdhZGM2NGFjNDI1ZTRiM2U4MDhiMzRlMDBlMGNmYSJ9"
         },
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L64-L86",
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L82-L104",
           "version": "repo-lines-v1:sha256:28ef4fb1ac9b66a8ac5a66d567873421ecb37c47130603ebbede5915c88d30e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDJmYzcwMDllZWI2MTE3ZDBlNzgyYjY1MjYxOGZmZWVkODMyYTNmMDM0NDIxMmVhZjI0OWIwMzkyZmQ4ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjM0NThjMjM3ZDAwNWU0N2NmMzU5MWU2NDlkMmJkOWI1Yzk1YTQ1YzQ0YmZlYjMwOWM1OTA5Mjg3MDU3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2N2ZkYzg0YjA2ODQxMWJjMWY4ODE5NjdjNDgwZmIwZTc1YWRlY2JhNTkyYjhhODI1YTUyMzcxM2E2ZWQyNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48d74a6b0d124b89934e5ef68347d5c9",
+      "statement": "FixSilentJUnit5Bugs runs TestMethodsShouldNotHaveCompetingAnnotations after JUnit5TestsCantBeStatic and JUnit5TestsCantBePrivate.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L32-L35",
+          "version": "repo-lines-v1:sha256:082ce0e233285821f6efde0a706b0924a1c44243ca831dd8ba94f3864e41fdf1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhYTQ1YzYyZTE5ZjkyOTlhZDkzZWY1OTMzOGM1YWQ0YWYwODU1MWQyNzM5OWUwMTU3NWM5NGIwNGY0NDdkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTcxMzA4YmNmOGQ5YWNjOGMxOTc5MGUzZjg2ZDVmZWE0ZGQ4MjljNWI3NTQ1YjRjZjcxNTFiM2VlMjMxMWZkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdjN2EzMTRkNjc0MzBlN2JhNWViNjU1YmQzZGIwMjY1MDg3ZTk5ODg0YjZiNzZlNTQ2NzI4NjAyYmFmOGU4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bbbbba5edb74494b6cdca52bb215237",
+      "statement": "calm.json models the annotation cleanup recipes as their own node, run by the CodeCleanups composite.",
+      "evidence": [
+        {
+          "resource": "repo://calm.json",
+          "version": "repo-file-v1:sha256:fd7907dd646e7a5f53ee7e8aacf41858f7439fba45db4b6eca5cda969a0f9358"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-24T03:08:49.838Z"
+    "at": "2026-12-25T21:32:02.665Z"
   }
 }

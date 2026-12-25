@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "com.ldiamond"
-version = "2.0.0"
+version = "3.0.0"
 description = "OpenRewrite recipes that fix the silent bugs detected by com.ldiamond:architectureunittests"
 
 repositories {
@@ -45,6 +45,8 @@ dependencies {
     testRuntimeOnly(libs.jspecify)
     testRuntimeOnly(libs.jakarta.annotation.api)
     testRuntimeOnly(libs.jsr305)
+    testRuntimeOnly(libs.jakarta.persistence.api)
+    testRuntimeOnly(libs.jakarta.validation.api)
     testRuntimeOnly(libs.slf4j.api)
     testRuntimeOnly(libs.log4j.api)
 }
@@ -82,7 +84,7 @@ pitest {
     timestampedReports = false
     exportLineCoverage = true
     // Fail below these floors (percent), a few points under the current figures:
-    // mutation score 83%, line coverage 94%, test strength 88%. Raise them as the tests improve.
+    // mutation score 88%, line coverage 95%, test strength 92%. Raise them as the tests improve.
     mutationThreshold = 77
     coverageThreshold = 88
     testStrengthThreshold = 83

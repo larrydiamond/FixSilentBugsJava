@@ -103,7 +103,7 @@ final class FieldModifiers {
         return owner == null ? null : owner.getFullyQualifiedName() + "#" + variable.getName();
     }
 
-    private static int rank(J.Modifier.Type type) {
+    static int rank(J.Modifier.Type type) {
         int rank = CANONICAL_ORDER.indexOf(type);
         return rank < 0 ? CANONICAL_ORDER.size() : rank;
     }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:efa344ec5364ac2a37844b63b0ceea1e1711525c0a4d2172ac3669dd47ff7bbe",
+  "pageVersion": "sha256:018fd9b1f7859971d9fd252e602c24960001c5757ce0cfc72dc732b58c692fba",
   "claims": [
     {
       "id": "claim_8c4c1f6f3f67477c9239a732d274d8ef",
@@ -17,7 +17,7 @@
       "statement": "When the removed modifier was first, its whitespace prefix moves to the next modifier, or, if none remain, to the type parameters, return type or constructor name.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L129-L138",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L155-L164",
           "version": "repo-lines-v1:sha256:67f65b2adc19ae8cd3ecaca737acae59df879f92f21a7c3a694b3e0930a92c27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2Y4ZTg4OGQzZDQ0ZmMzOWUxYmUyMThhODZlMWYyOThiYTM1NGZiNGJhOGM3N2FkNzE2MGU0MzIwNDIwYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3N2I4ODg3MzczMzYyNDI3YTRkMDY1ZjBlOTk3YzI0NDlhYTI5MDdiODQ5OTIxOWIwOTZiZmYyZjg5MzYyZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
@@ -31,7 +31,7 @@
       "statement": "setAccess replaces an existing access keyword in place, returns the method unchanged when it already has the requested access, treats null as package-private, and for a package-private method inserts the new keyword ahead of the other modifiers.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L78-L109",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L104-L135",
           "version": "repo-lines-v1:sha256:21356fc380f8e0f5d7106413a5fe6de8f00bd0131a3f39c000595ec134804645:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMzk4NGFiYmVmYzI2NjAwZDU2YjRkMmE0NzM5ZmUxZTk3OTMwZmM4ODVmODRiMmRhNzBmMmFmOWNkNzFkMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzM2UzNzBkYjAwNjUzYzYwYTllY2ZlZjk0MDdhNjdhOGQ5NDQwY2Y4NGViMjdiOThiOTczYjgxYjFlMjE3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMDYzNDY1MjU5NTk1ZGI5M2JhY2U4YzBlNmJhMWUwOWJmNTkyNjk3MGUzNmNjNTQ2MzMyNjhiYTFiMzNkNzIifQ"
         }
       ]
@@ -145,10 +145,54 @@
           "version": "repo-lines-v1:sha256:c3251c2d65a038863a5dc97973fdadc6b9719391860c46986991f3b581f57b90:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAxZTk2Y2QyNDQ1ZTc2NGM5ODdiZWM4ZDYwMzU5NmMxM2U2NjVhMzMwNTUxMDYzMWExYWRmMjg5ZTY5MmRmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_4cc80ccbf9344e81b7f65a8eb5dd2e75",
+      "statement": "MethodModifiers.add inserts a modifier at its canonical position using FieldModifiers.rank, taking over the leading whitespace when it goes first, and returns the method unchanged if the modifier is already present.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/FieldModifiers.java#L106-L109",
+          "version": "repo-lines-v1:sha256:fe787fa64522d3b72a212d1e558480a67534bbc0e42059ec704a6474d0d09893:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThjNTgyMGU3YzVkYjgxMmZmNzcwMzQwYTk4MjNmMjU0MjAxYjgwZjg5ZmRlMDUyNzk2ZmFlZjk4NGFkN2E4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhhZTFjZjJjNGY4NzJkMmVlNjMyMzEzYjVkNWEyZmJiNDU5Yjg1NjgzN2UzMDE2NWViNzkzYmJiNzA1YmQ0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/MethodModifiers.java#L74-L98",
+          "version": "repo-lines-v1:sha256:e4eef540381f51e8c972e69d9c329a62ea6eae313fb0ad471844d0b68b832453:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkMjVjYzViZTQ4YzBkZGU1M2M4YTkxODFmMmI0MjQ2YTc3NzRiOGQ0YzlhMjhjZDI0NTEwNTdiYjdmMDBhNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmMTAyYmJhMjA4ZjQ3ODVkYmVmNDA5YzYxYzZmZTI2ZTdlNmU5YWU2N2Y1MDg4ZGFlN2VkYWQ4OTY1NWFlYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d634a193f8944b881090597c9c3103a",
+      "statement": "ClassModifiers.remove removes a class modifier while moving its prefix to the next modifier or to the class kind keyword, and leaves a modifier that carries its own annotations in place.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ClassModifiers.java#L41-L67",
+          "version": "repo-lines-v1:sha256:76346eece9f5afbbf23c40250df6339a93e6cd13675869f78bf901046cd31dcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYmIxNzc5ZTRiMmVlMGM3NWJmZWI5YTFhNTkwZDRjMjBiZDllMTQwNTJiMGY1YTRhZmY1NzQ2ZmEwNzNkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjMzA2M2NlODEwOThjNWYyODU2NTMwOTUwN2EzYmRkZGQ3YTcxNmI0NmVhMjY1OWFhYmUxMjk4ZTQzODM5NTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1945b6b13fba4e1f969824f4e9d14dd9",
+      "statement": "ClassModifiers.booleanAttribute returns an annotation attribute's value only when it is written as a boolean literal, and null when the attribute is absent or not a literal.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ClassModifiers.java#L69-L85",
+          "version": "repo-lines-v1:sha256:4eae93fd8cc5ddaa140dd4acb24b0bebdb044dcf580983ed9e7509ab7d5547d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMDFhODJkMWE2YWIxNTMxMDgzMTNiMDgzNmNjMTI4YjA1MWQ2ZmNiZDE0NDEwMjA5NmE5N2RjNzA5YzJmYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1029bd954d6a40b5a1161514c3109ac1",
+      "statement": "ClassModifiers.hasAnyAnnotation checks both leading annotations and annotations attached to the class's modifiers, by fully qualified type.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ClassModifiers.java#L19-L39",
+          "version": "repo-lines-v1:sha256:cc395fe9d762d35793ffdae4b4a03f7c5b9ce58dde01910f1da0bea0b863b99a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMDgzNWU5YmE2NmJiNTZjYWQ4YmNlYmY3MDRjZGU3ZTU0YTU5ODVmYzA5ZjhkZTFiOTk5ZWY0OWYwMDJhYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MmJmNTc2NmNjZjE4YWE4YjVkMWEwNzg0MDEyZGRiOTA0NTY2ZGNlYjU4ZDQ1ZTVmYjI4OWM2YjliZDA4N2EifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-24T00:21:10.444Z"
+    "at": "2026-12-25T21:32:02.665Z"
   }
 }

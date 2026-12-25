@@ -14,10 +14,12 @@ sources:
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-24T01:33:22.602Z" }
+  - id: openwiki-source-73ef383ebe0087a8d499c07c
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
+generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-24T01:33:22.602Z
+    at: 2026-12-25T21:32:02.665Z
 ---
 
 # Adding or changing a recipe
@@ -49,13 +51,15 @@ Add a public `Recipe` subclass in `com.ldiamond.fixsilentbugs`, following the [c
 - `getDisplayName` with no trailing period, and `getDescription` explaining the bug, ending, for an
   ArchitectureUnitTests rule, with "Fixes ArchitectureUnitTests rule `RULE_KEY`."
 - `getTags` returning the ArchitectureUnitTests rule key(s), the SonarQube rule id as `RSPEC-Snnnn`, or a topic such as
-  `concurrency` or `logging` for code cleanup rules.
+  `concurrency` or `logging` for code cleanup rules. A SonarQube recipe returns exactly one tag, its RSPEC id, and its
+  description ends with a full stop; `SonarRecipeMetadataTest` checks both.
 - `getVisitor` gated by `Preconditions.check(new UsesType<>(...))` or `UsesMethod`, when the pattern involves a specific API.
 - If the decision for one file depends on other files (for example, whether any file assigns a public field), extend
   `ScanningRecipe` instead, as `PublicStaticFieldsShouldBeFinal` does, and identify fields with `FieldModifiers.key`.
 - Match annotations by fully qualified name. Put shared annotation lists in `SpringProxiedAnnotations` or a similar helper,
   copied from the rule definition so both libraries act on the same methods.
-- Edit modifiers with `MethodModifiers` or `FieldModifiers`, so formatting is preserved. See [Shared helpers](../architecture/shared-helpers.md).
+- Edit modifiers with `ClassModifiers`, `MethodModifiers` or `FieldModifiers`, so formatting is preserved. Remove an
+  annotation with OpenRewrite's `RemoveAnnotationVisitor` and call `maybeRemoveImport`, as the annotation cleanups do. See [Shared helpers](../architecture/shared-helpers.md).
 - Use `Enclosing` to find the method a `return` belongs to, and `RegexArguments` for `String` methods that take a regular
   expression.
 - Make the visitor idempotent: running it on its own output must change nothing.
@@ -79,6 +83,9 @@ Add tests to the matching test class, or create a new `RewriteTest` class, cover
 - each exclusion, as a single-argument `java(source)` no-change test;
 - marked cases, with the exact marker text;
 - the recipe running through its composite, via `recipeFromResources`.
+
+For a SonarQube recipe, also add an `Arguments.of(new MyRecipe(), "RSPEC-Snnnn")` row to
+`SonarRecipeMetadataTest.recipes()`; the test only checks the recipes listed there.
 
 Add any new annotation library as a `testRuntimeOnly` dependency and to the parser classpath. See
 [Recipe tests and mutation testing](../testing/recipe-tests.md). `./gradlew build` must pass, including the PIT thresholds;

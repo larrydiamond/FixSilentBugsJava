@@ -41,13 +41,13 @@
       "unique-id": "junit5-recipes",
       "node-type": "service",
       "name": "JUnit 5 recipes",
-      "description": "JUnit5TestsCantBeStatic and JUnit5TestsCantBePrivate make test methods that JUnit Jupiter silently skips into methods it runs."
+      "description": "JUnit5TestsCantBeStatic and JUnit5TestsCantBePrivate make test methods that JUnit Jupiter silently skips into methods it runs; TestMethodsShouldNotHaveCompetingAnnotations removes the extra @Test that makes Jupiter run a parameterized or repeated test one more time."
     },
     {
       "unique-id": "spring-proxy-recipes",
       "node-type": "service",
       "name": "Spring proxy recipes",
-      "description": "AsyncMethodsMustBePublic, SpringProxiedMethodsMustNotBePrivateFinalOrStatic and SpringProxiedMethodsShouldNotBeCalledInsideSameClass make @Transactional, @Async, @Cacheable and similar annotations take effect, by making methods overridable and routing self-calls through the bean's proxy. Changes that cannot be made safely are marked for review instead."
+      "description": "AsyncMethodsMustBePublic, SpringProxiedMethodsMustNotBePrivateFinalOrStatic and SpringProxiedMethodsShouldNotBeCalledInsideSameClass make @Transactional, @Async, @Cacheable and similar annotations take effect, by making methods overridable and routing self-calls through the bean's proxy. Changes that cannot be made safely are marked for review instead. RequestMappingMethodsMustNotBePrivate, ConfigurationClassesMustNotBeFinal and JpaEntitiesMustNotBeFinal let Spring and JPA providers subclass controllers, configuration classes and entities, and TransactionalMethodsShouldRollBackForCheckedExceptions makes @Transactional roll back for the checked exceptions a method declares."
     },
     {
       "unique-id": "optional-null-recipe",
@@ -59,13 +59,19 @@
       "unique-id": "concurrency-recipes",
       "node-type": "service",
       "name": "Concurrency recipes",
-      "description": "DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal fix code that is correct on one thread but returns wrong results under concurrent load: double-checked locking without volatile, and static Format and Calendar objects shared between threads."
+      "description": "DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal fix code that is correct on one thread but returns wrong results under concurrent load: double-checked locking without volatile, and static Format and Calendar objects shared between threads. VolatileCompoundOperationsShouldUseAtomics, DoubleCheckedLockingShouldAssignLast, OverridesOfSynchronizedMethodsShouldBeSynchronized and GettersAndSettersShouldBeSynchronizedInPairs fix lost updates, half-initialized objects and missing locks; ReadObjectShouldNotBeSynchronized and ScheduledThreadPoolMaximumSizeShouldNotBeSet remove synchronization and pool settings that have no effect."
     },
     {
       "unique-id": "logging-recipes",
       "node-type": "service",
       "name": "Logging recipes",
       "description": "CatchBlockErrorLogsMustIncludeException adds the caught exception to error logs that leave it out, a silent bug fix; RemovePrintStackTraceOfLoggedException removes printStackTrace() of an exception that is already logged, a cleanup."
+    },
+    {
+      "unique-id": "annotation-cleanup-recipes",
+      "node-type": "service",
+      "name": "Annotation cleanup recipes",
+      "description": "RemoveResponseBodyInRestController and BeanValidationConstraintsShouldNotBeOnStaticFields remove annotations that have no effect where they are. Cleanups rather than bug fixes."
     },
     {
       "unique-id": "comparison-and-value-recipes",
@@ -131,7 +137,8 @@
             "concurrency-recipes",
             "logging-recipes",
             "field-modifier-recipes",
-            "comparison-and-value-recipes"
+            "comparison-and-value-recipes",
+            "annotation-cleanup-recipes"
           ]
         }
       }
@@ -195,6 +202,16 @@
         }
       },
       "description": "CodeCleanups runs the field modifier recipes."
+    },
+    {
+      "unique-id": "composite-runs-annotation-cleanup-recipes",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "annotation-cleanup-recipes" }
+        }
+      },
+      "description": "CodeCleanups runs the annotation cleanup recipes."
     },
     {
       "unique-id": "composite-runs-comparison-and-value-recipes",

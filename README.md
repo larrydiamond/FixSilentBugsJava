@@ -39,7 +39,7 @@ repositories {
 }
 
 dependencies {
-    rewrite("com.ldiamond:fixsilentbugsjava:2.0.0")
+    rewrite("com.ldiamond:fixsilentbugsjava:3.0.0")
 }
 
 rewrite {
@@ -53,7 +53,7 @@ Then run `./gradlew rewriteDryRun` to preview the changes, or `./gradlew rewrite
 
 ```
 mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
-  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:2.0.0 \
+  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:3.0.0 \
   -Drewrite.activeRecipes=com.ldiamond.fixsilentbugs.FixSilentBugs
 ```
 
@@ -71,14 +71,25 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | **`FixSilentJUnit5Bugs`** (group) | | |
 | `JUnit5TestsCantBeStatic` | Removes `static` from `@Test`, `@RepeatedTest`, `@TestFactory`, `@TestTemplate` and `@ParameterizedTest` methods | `JUNIT5_TESTS_CANT_BE_STATIC` |
 | `JUnit5TestsCantBePrivate` | Makes those test methods package-private | `JUNIT5_TESTS_CANT_BE_PRIVATE` |
+| `TestMethodsShouldNotHaveCompetingAnnotations` | Removes `@Test` from methods that also have `@ParameterizedTest`, `@RepeatedTest`, `@TestFactory` or `@TestTemplate` | Sonar `S5967` |
 | **`FixSilentSpringProxyBugs`** (group) | | |
 | `AsyncMethodsMustBePublic` | Makes `@Async` methods `public` | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` |
 | `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | Makes private proxied methods `public` and removes `final`. Static methods are marked for review, because removing `static` would break every caller | `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` |
 | `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` |
+| `RequestMappingMethodsMustNotBePrivate` | Makes private `@RequestMapping`, `@GetMapping` and other mapping methods `public` | Sonar `S3751` |
+| `ConfigurationClassesMustNotBeFinal` | Removes `final` from `@Configuration` and `@SpringBootApplication` classes, unless `proxyBeanMethods = false` | Sonar `S9021` |
+| `JpaEntitiesMustNotBeFinal` | Removes `final` from `@Entity` classes and their non-private instance methods | Sonar `S8947` |
+| `TransactionalMethodsShouldRollBackForCheckedExceptions` | Adds `rollbackFor = Exception.class` to `@Transactional` on methods, or classes, that declare checked exceptions | Sonar `S8989` |
 | `OptionalMethodsShouldNotReturnNull` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` |
 | **`FixSilentConcurrencyBugs`** (group) | | |
 | `DoubleCheckedLockingFieldsMustBeVolatile` | Makes a field lazily initialized with double-checked locking `volatile` | Double-checked locking without `volatile` lets another thread see a half-built object |
 | `StaticFormatsAndCalendarsMustBeThreadLocal` | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` | A static `SimpleDateFormat` or `Calendar` shared between threads returns wrong dates and numbers |
+| `VolatileCompoundOperationsShouldUseAtomics` | Turns a private `volatile int` or `long` updated with `++`, `--`, `+=` or `-=` into an `AtomicInteger` or `AtomicLong` | Sonar `S3078` |
+| `DoubleCheckedLockingShouldAssignLast` | Builds the object in a local variable and assigns the double-checked field last | Sonar `S3064` |
+| `OverridesOfSynchronizedMethodsShouldBeSynchronized` | Makes overrides of `synchronized` methods `synchronized` | Sonar `S3551` |
+| `GettersAndSettersShouldBeSynchronizedInPairs` | Makes a getter `synchronized` when its setter is, and the other way round | Sonar `S2886` |
+| `ReadObjectShouldNotBeSynchronized` | Removes `synchronized` from `readObject`, where it has no effect | Sonar `S2675` |
+| `ScheduledThreadPoolMaximumSizeShouldNotBeSet` | Removes `setMaximumPoolSize(..)` calls on a `ScheduledThreadPoolExecutor`, which ignores them | Sonar `S9132` |
 | `CatchBlockErrorLogsMustIncludeException` | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out | An error log in a catch block that leaves out the exception loses its stack trace and cause |
 | **`FixSilentComparisonAndValueBugs`** (group) | | |
 | `CompareToResultsShouldNotBeCheckedForSpecificValues` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign | Sonar `S2200` |
@@ -99,6 +110,8 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `RemovePrintStackTraceOfLoggedException` | Removes `e.printStackTrace()` when the same block already passes `e` to a logger | `printStackTrace()` after logging the exception writes the stack trace twice, outside the logging configuration |
 | `FinalFieldsWithConstantValuesShouldBeStatic` | Makes `final` instance fields holding a constant `static` | A `final` instance field holding a constant gives every object its own copy of the same value |
 | `PublicStaticFieldsShouldBeFinal` | Makes `public static` fields `final` when nothing in the repository reassigns them | A `public static` field that isn't `final` is a global variable any code can overwrite |
+| `RemoveResponseBodyInRestController` | Removes `@ResponseBody` from `@RestController` classes and their methods | Sonar `S6837` |
+| `BeanValidationConstraintsShouldNotBeOnStaticFields` | Removes `@NotNull`, `@Valid` and other Bean Validation constraints from static fields, which are never validated | Sonar `S8954` |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
@@ -149,6 +162,27 @@ class OrderTest {
     void placesOrder() {
         ...
     }
+}
+```
+
+### `TestMethodsShouldNotHaveCompetingAnnotations`
+
+Before:
+
+```java
+@Test
+@ParameterizedTest
+@ValueSource(ints = {1, 2})
+void positive(int price) {   // the @Test run fails: no argument for price
+}
+```
+
+After:
+
+```java
+@ParameterizedTest
+@ValueSource(ints = {1, 2})
+void positive(int price) {
 }
 ```
 
@@ -260,6 +294,99 @@ public class OrderService {
 - Injecting the class's own type needs class-based (CGLIB) proxies, which Spring Boot uses by default. If you set
   `spring.aop.proxy-target-class=false` and the bean implements an interface, change the reference to the interface type.
 
+### `RequestMappingMethodsMustNotBePrivate`
+
+Before:
+
+```java
+@GetMapping("/orders")
+@PreAuthorize("hasRole('ADMIN')")
+private List<Order> list() {   // the security proxy can't override it, so anyone can call it
+    return orders.findAll();   // and orders is null on the proxy
+}
+```
+
+After:
+
+```java
+@GetMapping("/orders")
+@PreAuthorize("hasRole('ADMIN')")
+public List<Order> list() {
+    return orders.findAll();
+}
+```
+
+### `ConfigurationClassesMustNotBeFinal`
+
+Before:
+
+```java
+@Configuration
+public final class AppConfig {   // Spring can't subclass it to proxy the @Bean methods
+}
+```
+
+After:
+
+```java
+@Configuration
+public class AppConfig {
+}
+```
+
+Classes with `@Configuration(proxyBeanMethods = false)` are left alone, since Spring does not subclass them.
+
+### `JpaEntitiesMustNotBeFinal`
+
+Before:
+
+```java
+@Entity
+public final class Customer {
+    public final String getName() {   // on a lazy proxy this reads the proxy's empty field
+        return name;
+    }
+}
+```
+
+After:
+
+```java
+@Entity
+public class Customer {
+    public String getName() {
+        return name;
+    }
+}
+```
+
+Private and static methods are left alone, since proxies don't override them.
+
+### `TransactionalMethodsShouldRollBackForCheckedExceptions`
+
+Before:
+
+```java
+@Transactional
+public void importFile(Path file) throws IOException {   // an IOException commits what was saved so far
+    ...
+}
+```
+
+After:
+
+```java
+@Transactional(rollbackFor = Exception.class)
+public void importFile(Path file) throws IOException {
+    ...
+}
+```
+
+A class-level `@Transactional` is changed when one of the class's non-private methods declares a checked exception and
+has no `@Transactional` of its own. Annotations that already set `rollbackFor`, `noRollbackFor` or their `ClassName`
+forms are left alone. This changes behaviour: if a checked exception was meant to commit the transaction, use
+`noRollbackFor` for it instead.
+
 ### `OptionalMethodsShouldNotReturnNull`
 
 Before:
@@ -355,6 +482,159 @@ public class Report {
 Removing `static` is not enough: the object is still shared between threads when there is one instance of the class,
 such as a Spring bean. Fields that are reassigned, annotated, not private, or already guarded with
 `synchronized (format)` are left alone. For new code, `java.time.format.DateTimeFormatter` is immutable and thread-safe.
+
+### `VolatileCompoundOperationsShouldUseAtomics`
+
+Before:
+
+```java
+private volatile int hits;
+
+void hit() {
+    hits++;   // read, then write: two threads can both add one and lose an update
+}
+
+int hits() {
+    return hits;
+}
+```
+
+After:
+
+```java
+private final AtomicInteger hits = new AtomicInteger();
+
+void hit() {
+    hits.getAndIncrement();
+}
+
+int hits() {
+    return hits.get();
+}
+```
+
+Only private fields are changed, so every use is in the class. A field used with `*=` or another operator that has no
+atomic equivalent, or assigned inside a larger expression, is left alone.
+
+### `DoubleCheckedLockingShouldAssignLast`
+
+Before:
+
+```java
+if (config == null) {
+    synchronized (this) {
+        if (config == null) {
+            config = new Config();
+            config.load();   // other threads can already see config, not yet loaded
+        }
+    }
+}
+```
+
+After:
+
+```java
+if (config == null) {
+    synchronized (this) {
+        if (config == null) {
+            Config configLocal = new Config();
+            configLocal.load();
+            config = configLocal;
+        }
+    }
+}
+```
+
+Blocks that return, throw, break or continue after the assignment, or assign the field again, are left alone. The
+field still needs to be `volatile`, which `DoubleCheckedLockingFieldsMustBeVolatile` adds.
+
+### `OverridesOfSynchronizedMethodsShouldBeSynchronized`
+
+Before:
+
+```java
+class SavingsAccount extends Account {
+    @Override
+    public void deposit(int amount) {   // Account.deposit is synchronized; this one isn't
+        balance += amount;
+    }
+}
+```
+
+After:
+
+```java
+class SavingsAccount extends Account {
+    @Override
+    public synchronized void deposit(int amount) {
+        balance += amount;
+    }
+}
+```
+
+### `GettersAndSettersShouldBeSynchronizedInPairs`
+
+Before:
+
+```java
+public synchronized void setName(String name) {
+    this.name = name;
+}
+
+public String getName() {   // can go on returning the old name after another thread set a new one
+    return name;
+}
+```
+
+After:
+
+```java
+public synchronized void setName(String name) {
+    this.name = name;
+}
+
+public synchronized String getName() {
+    return name;
+}
+```
+
+Only simple accessors count: a getter whose only statement is `return field;` and a setter whose only statement assigns
+its parameter to the field.
+
+### `ReadObjectShouldNotBeSynchronized`
+
+Before:
+
+```java
+private synchronized void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+    in.defaultReadObject();
+}
+```
+
+After:
+
+```java
+private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+    in.defaultReadObject();
+}
+```
+
+### `ScheduledThreadPoolMaximumSizeShouldNotBeSet`
+
+Before:
+
+```java
+ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(2);
+scheduler.setMaximumPoolSize(10);   // the pool never grows past 2
+```
+
+After:
+
+```java
+ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(2);
+```
+
+If the pool needs more threads, raise its core pool size instead.
 
 ### `CatchBlockErrorLogsMustIncludeException`
 
@@ -635,6 +915,46 @@ public class Defaults {
 
 The recipe checks every source file in the repository first, and leaves alone any field that one of them assigns. Code
 outside the repository, such as the users of a published library, can no longer assign the field.
+
+### `RemoveResponseBodyInRestController`
+
+Before:
+
+```java
+@RestController
+class OrderController {
+    @GetMapping("/orders")
+    @ResponseBody
+    public List<Order> list() { ... }
+}
+```
+
+After:
+
+```java
+@RestController
+class OrderController {
+    @GetMapping("/orders")
+    public List<Order> list() { ... }
+}
+```
+
+### `BeanValidationConstraintsShouldNotBeOnStaticFields`
+
+Before:
+
+```java
+@NotNull
+private static String region;   // never validated
+```
+
+After:
+
+```java
+private static String region;
+```
+
+Covers the Jakarta and javax `constraints` packages, Hibernate Validator's constraints, and `@Valid`.
 
 ## Code cleanup rules that OpenRewrite already fixes
 

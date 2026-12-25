@@ -72,6 +72,32 @@ final class MethodModifiers {
     }
 
     /**
+     * Adds a modifier in its conventional place, so {@code public final} becomes {@code public final synchronized}.
+     */
+    static J.MethodDeclaration add(J.MethodDeclaration method, J.Modifier.Type type) {
+        if (method.hasModifier(type)) {
+            return method;
+        }
+        List<J.Modifier> modifiers = new ArrayList<>(method.getModifiers());
+        int index = 0;
+        while (index < modifiers.size() && FieldModifiers.rank(modifiers.get(index).getType()) < FieldModifiers.rank(type)) {
+            index++;
+        }
+        Space prefix = Space.SINGLE_SPACE;
+        if (index == 0) {
+            if (modifiers.isEmpty()) {
+                prefix = prefixAfterModifiers(method);
+                method = withPrefixAfterModifiers(method, Space.SINGLE_SPACE);
+            } else {
+                prefix = modifiers.get(0).getPrefix();
+                modifiers.set(0, modifiers.get(0).withPrefix(Space.SINGLE_SPACE));
+            }
+        }
+        modifiers.add(index, new J.Modifier(Tree.randomId(), prefix, Markers.EMPTY, keyword(type), type, Collections.emptyList()));
+        return method.withModifiers(modifiers);
+    }
+
+    /**
      * Gives the method the requested access level, replacing any other access modifier.
      * A null access level means package-private.
      */

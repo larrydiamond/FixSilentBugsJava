@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:00c3825b6591b44c83fb5fc8df3d6876201a0e5899f6e056fec376bfcd874c26",
+  "pageVersion": "sha256:8ddc483111a1c75abff8c82fed2b8a4b2437f2e689c3553952665651c0cca845",
   "claims": [
     {
       "id": "claim_03f09ec52e304ad59977a55403ce6b06",
@@ -51,10 +51,20 @@
           "version": "repo-lines-v1:sha256:0fe7c6469fff07bb6bb688b8cc53e43b144fe0b27e005d61d93c450421ec3e4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDgyOGEwMzdhYzFjODE1MzViMWQ1NTAwODMyMzIzYmZiYjg2NmEzYTNmODdlN2E2OGMxM2EyYmFlNTZmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MTNmNDQ1YmZiOGY3MmExZDlkNTdhNTg3NTg2MTQ1MmQxNzcyYjIwMzNjNjJmMTY5MjRiOTZlM2ExMzY4ODYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_c8adfe92474e4fa9a0ce6ace5778b3cc",
+      "statement": "In FixSilentSpringProxyBugs, the four SonarQube Spring and JPA recipes run after AsyncMethodsMustBePublic, SpringProxiedMethodsMustNotBePrivateFinalOrStatic and SpringProxiedMethodsShouldNotBeCalledInsideSameClass.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L51-L58",
+          "version": "repo-lines-v1:sha256:314828c6b3a88e10cd92a5c013d8e6a11ab46980d7dee3927712703b999c8cda:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNlZTcwMzFiMTU2OWM0NDcwOWVjMmQ1ZGIxNWIzYTRlNjVhZTBkODQzZGMyOTUzZDAxNDUwMWQ1ODYyN2U5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRlZWQxYjRkNDcyNmRiMDhmM2JmNjQ1Y2ZhNzRiZWIwZGFlZWFkMTFmMGQ5ZjAzYjZlNTliZTZiZjQzMGFjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODBlMzQ3MmE3ZmU3MmU2MTY5MTI3OWRlNjIyOGUzYWQyZGIyMmY4MzgxYzNhMDFmNGE5OTBlZjk3ODY5MTAyZiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-20T20:21:57.629Z"
+    "at": "2026-12-25T21:32:02.665Z"
   }
 }
