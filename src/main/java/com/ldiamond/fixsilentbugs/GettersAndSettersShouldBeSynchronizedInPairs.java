@@ -15,6 +15,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -70,13 +71,13 @@ public class GettersAndSettersShouldBeSynchronizedInPairs extends Recipe {
                 if (unpaired.isEmpty()) {
                     return cd;
                 }
-                return cd.withBody(cd.getBody().withStatements(ListUtils.map(cd.getBody().getStatements(), statement -> {
+                return cd.withBody(cd.getBody().withStatements(Objects.requireNonNull(ListUtils.map(cd.getBody().getStatements(), statement -> {
                     if (statement instanceof J.MethodDeclaration method && !method.hasModifier(J.Modifier.Type.Static) &&
                         (unpaired.contains(gotField(method)) || unpaired.contains(setField(method)))) {
                         return MethodModifiers.add(method, J.Modifier.Type.Synchronized);
                     }
                     return statement;
-                })));
+                }))));
             }
         };
     }
