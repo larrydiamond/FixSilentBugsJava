@@ -48,72 +48,93 @@ public class DoubleCheckedLockingShouldAssignLast extends Recipe {
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
-        return new JavaIsoVisitor<>() {
-            @Override
-            public J.Block visitBlock(J.Block block, ExecutionContext ctx) {
-                J.Block b = super.visitBlock(block, ctx);
-                JavaType.Variable field = doubleCheckedField(getCursor());
-                if (field == null) {
-                    return b;
-                }
-                List<Statement> statements = b.getStatements();
-                int assigned = -1;
-                for (int i = 0; i < statements.size(); i++) {
-                    if (statements.get(i) instanceof J.Assignment assignment && isField(assignment.getVariable(), field)) {
-                        assigned = i;
-                        break;
-                    }
-                }
-                if (assigned < 0 || assigned == statements.size() - 1 ||
-                    !canMoveAssignment(statements.subList(assigned + 1, statements.size()), field)) {
-                    return b;
-                }
-                String typeText = declaredType(getCursor(), field);
-                return typeText == null ? b : assignLast(b, assigned, field, typeText);
+        return new AssignLast();
+    }
+
+    private static class AssignLast extends JavaIsoVisitor<ExecutionContext> {
+        @Override
+        public J.Block visitBlock(J.Block block, ExecutionContext ctx) {
+            J.Block b = super.visitBlock(block, ctx);
+            JavaType.Variable field = doubleCheckedField(getCursor());
+            if (field == null) {
+                return b;
             }
-
-            private J.Block assignLast(J.Block b, int assigned, JavaType.Variable field, String typeText) {
-                J.Assignment assignment = (J.Assignment) b.getStatements().get(assigned);
-                String local = field.getName() + "Local";
-                Cursor blockCursor = new Cursor(getCursor().getParentOrThrow(), b);
-
-                J.Block declared = JavaTemplate.builder(typeText + " " + local + " = #{any()};")
-                        .contextSensitive()
-                        .build()
-                        .apply(blockCursor, assignment.getCoordinates().replace(), assignment.getAssignment());
-                J.VariableDeclarations declaration = (J.VariableDeclarations) declared.getStatements().get(assigned);
-                J.Identifier localName = declaration.getVariables().get(0).getName();
-
-                List<Statement> statements = new ArrayList<>(declared.getStatements());
-                for (int i = assigned + 1; i < statements.size(); i++) {
-                    statements.set(i, (Statement) new JavaVisitor<Integer>() {
-                        @Override
-                        public J visitIdentifier(J.Identifier identifier, Integer p) {
-                            if (isField(identifier, field) &&
-                                !(getCursor().getParentTreeCursor().getValue() instanceof J.FieldAccess fieldAccess &&
-                                  fieldAccess.getName() == identifier)) {
-                                return localName.withId(Tree.randomId()).withPrefix(identifier.getPrefix());
-                            }
-                            return identifier;
-                        }
-
-                        @Override
-                        public J visitFieldAccess(J.FieldAccess fieldAccess, Integer p) {
-                            if (isField(fieldAccess, field)) {
-                                return localName.withId(Tree.randomId()).withPrefix(fieldAccess.getPrefix());
-                            }
-                            return super.visitFieldAccess(fieldAccess, p);
-                        }
-                    }.visitNonNull(statements.get(i), 0));
-                }
-                J.Block renamed = declared.withStatements(statements);
-                return JavaTemplate.builder("#{any()} = " + local + ";")
-                        .contextSensitive()
-                        .build()
-                        .apply(new Cursor(getCursor().getParentOrThrow(), renamed),
-                                renamed.getCoordinates().lastStatement(), assignment.getVariable());
+            List<Statement> statements = b.getStatements();
+            int assigned = firstAssignment(statements, field);
+            if (assigned < 0 || assigned == statements.size() - 1 ||
+                !canMoveAssignment(statements.subList(assigned + 1, statements.size()), field)) {
+                return b;
             }
-        };
+            String typeText = declaredType(getCursor(), field);
+            return typeText == null ? b : assignLast(b, assigned, field, typeText);
+        }
+
+        private J.Block assignLast(J.Block b, int assigned, JavaType.Variable field, String typeText) {
+            J.Assignment assignment = (J.Assignment) b.getStatements().get(assigned);
+            String local = field.getName() + "Local";
+            Cursor blockCursor = new Cursor(getCursor().getParentOrThrow(), b);
+
+            J.Block declared = JavaTemplate.builder(typeText + " " + local + " = #{any()};")
+                    .contextSensitive()
+                    .build()
+                    .apply(blockCursor, assignment.getCoordinates().replace(), assignment.getAssignment());
+            J.VariableDeclarations declaration = (J.VariableDeclarations) declared.getStatements().get(assigned);
+            ReplaceFieldWithLocal replace = new ReplaceFieldWithLocal(field, declaration.getVariables().get(0).getName());
+
+            List<Statement> statements = new ArrayList<>(declared.getStatements());
+            for (int i = assigned + 1; i < statements.size(); i++) {
+                statements.set(i, (Statement) replace.visitNonNull(statements.get(i), 0));
+            }
+            J.Block renamed = declared.withStatements(statements);
+            return JavaTemplate.builder("#{any()} = " + local + ";")
+                    .contextSensitive()
+                    .build()
+                    .apply(new Cursor(getCursor().getParentOrThrow(), renamed),
+                            renamed.getCoordinates().lastStatement(), assignment.getVariable());
+        }
+    }
+
+    /*
+     * Replaces each read of the field, "field" or "this.field", with the local variable.
+     */
+    private static class ReplaceFieldWithLocal extends JavaVisitor<Integer> {
+        private final JavaType.Variable field;
+        private final J.Identifier localName;
+
+        ReplaceFieldWithLocal(JavaType.Variable field, J.Identifier localName) {
+            this.field = field;
+            this.localName = localName;
+        }
+
+        @Override
+        public J visitIdentifier(J.Identifier identifier, Integer p) {
+            if (isField(identifier, field) &&
+                !(getCursor().getParentTreeCursor().getValue() instanceof J.FieldAccess fieldAccess &&
+                  fieldAccess.getName() == identifier)) {
+                return localName.withId(Tree.randomId()).withPrefix(identifier.getPrefix());
+            }
+            return identifier;
+        }
+
+        @Override
+        public J visitFieldAccess(J.FieldAccess fieldAccess, Integer p) {
+            if (isField(fieldAccess, field)) {
+                return localName.withId(Tree.randomId()).withPrefix(fieldAccess.getPrefix());
+            }
+            return super.visitFieldAccess(fieldAccess, p);
+        }
+    }
+
+    /*
+     * The index of the first statement that assigns the field, or -1.
+     */
+    private static int firstAssignment(List<Statement> statements, JavaType.Variable field) {
+        for (int i = 0; i < statements.size(); i++) {
+            if (statements.get(i) instanceof J.Assignment assignment && isField(assignment.getVariable(), field)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     /*
