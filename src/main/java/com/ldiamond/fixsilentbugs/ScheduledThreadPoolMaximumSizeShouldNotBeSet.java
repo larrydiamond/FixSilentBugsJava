@@ -10,6 +10,7 @@ import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.TypeUtils;
 
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -44,8 +45,8 @@ public class ScheduledThreadPoolMaximumSizeShouldNotBeSet extends Recipe {
             @Override
             public J.Block visitBlock(J.Block block, ExecutionContext ctx) {
                 J.Block b = super.visitBlock(block, ctx);
-                return b.withStatements(ListUtils.map(b.getStatements(), statement ->
-                        statement instanceof J.MethodInvocation method && isOnScheduledPool(method) ? null : statement));
+                return b.withStatements(Objects.requireNonNull(ListUtils.map(b.getStatements(), statement ->
+                        statement instanceof J.MethodInvocation method && isOnScheduledPool(method) ? null : statement)));
             }
         };
     }
