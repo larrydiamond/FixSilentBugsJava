@@ -1,0 +1,19 @@
+src/main/java/com/ldiamond/fixsilentbugs/ScheduledThreadPoolMaximumSizeShouldNotBeSet.java
+  s_e10a1c23b595ea::t_2d7a7efdd8dbab 13,48-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "79f7503debca9eb8258538f335d27775bc2995b7",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
