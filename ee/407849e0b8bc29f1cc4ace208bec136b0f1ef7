@@ -1,0 +1,85 @@
+README.md
+  s_e10a1c23b595ea::t_b7e7f220d42aee 42,56
+openwiki/operations/build-and-ci.md
+  s_e10a1c23b595ea::t_2b23855880989a 36-37,47-49,58-59
+  s_e10a1c23b595ea::t_05a9d1e7df5d5b 15,18
+openwiki/recipes/spring-proxy-visibility-recipes.md
+  s_e10a1c23b595ea::t_47cba067a8ea2a 28-30,71
+  s_e10a1c23b595ea::t_74f4f14ba01978 11-12,15-18
+openwiki/recipes/concurrency-recipes.md
+  s_e10a1c23b595ea::t_06b592cc48292b 155
+  s_e10a1c23b595ea::t_b3b4e254a3253e 4-5,9-18,21-22,25-27,30,35-48,71-73,99-154,156,162-165
+openwiki/architecture/overview.md
+  s_e10a1c23b595ea::t_b1a9353d94def5 46-48,61,74-80,86,89,91,95,106-107,130-131
+  s_e10a1c23b595ea::t_c114a5db3fdd15 8,32
+openwiki/quickstart.md
+  s_e10a1c23b595ea::t_2c5ebe0131d8dd 27-29,31-32,37-38,43,74-75,77,80,84
+  s_e10a1c23b595ea::t_bb0e217dedf98d 13,16
+openwiki/recipes/spring-and-jpa-subclassing-recipes.md
+  s_e10a1c23b595ea::t_bd2bc258a66f78 1-110
+openwiki/testing/recipe-tests.md
+  s_e10a1c23b595ea::t_754edc922192f6 46,49,51,57,60-62,91-93,105-107
+  s_e10a1c23b595ea::t_1963b4a078f16b 11-12,25-28,33,36
+openwiki/recipes/junit5-recipes.md
+  s_e10a1c23b595ea::t_60d9aab17a4d4a 4-5,11-16,19-22,29-30,36,49-56,66-68
+openwiki/workflows/adding-a-recipe.md
+  s_e10a1c23b595ea::t_c3d2305c570d48 54-55,61-62,87-88
+  s_e10a1c23b595ea::t_a78decbeb4c342 89
+  s_e10a1c23b595ea::t_a7d04341493179 17-19,22
+build.gradle.kts
+  s_e10a1c23b595ea::t_a8d69d10243d59 87
+  s_e10a1c23b595ea::t_b7e7f220d42aee 11
+openwiki/recipes/annotation-cleanup-recipes.md
+  s_e10a1c23b595ea::t_e2d3ca0623c426 1-64
+openwiki/architecture/shared-helpers.md
+  s_e10a1c23b595ea::t_e2cb1e0ad2eda7 29,41,51-61,72,123-124
+  s_e10a1c23b595ea::t_62892af948832f 7-8,21,24
+openwiki/recipes/logging-recipes.md
+  s_e10a1c23b595ea::t_7cdbaa1e4f3cde 18
+openwiki/.claims/architecture/overview.json
+  s_e10a1c23b595ea::t_9dd4d98268d4d1 3,17,20-21,73,76-77,83,86-87,121,134,138-157,162
+openwiki/.claims/architecture/shared-helpers.json
+  s_e10a1c23b595ea::t_67bd9ebdf3307b 3,20,34,148-191,196
+openwiki/.claims/operations/build-and-ci.json
+  s_e10a1c23b595ea::t_ed2b9d10d286a3 3,21,24-25,34-35,44,54,64,94,104,115-129,136
+openwiki/.claims/quickstart.json
+  s_e10a1c23b595ea::t_53a531c380c394 3,10-11,20-21,30,48
+openwiki/.claims/recipes/annotation-cleanup-recipes.json
+  s_e10a1c23b595ea::t_412df4f5f38163 1-54
+openwiki/.claims/recipes/concurrency-recipes.json
+  s_e10a1c23b595ea::t_4187b1cf81822b 3,68-149,154
+openwiki/.claims/recipes/junit5-recipes.json
+  s_e10a1c23b595ea::t_b1b809c4bdcc2b 3,44-67,72
+openwiki/.claims/recipes/logging-recipes.json
+  s_e10a1c23b595ea::t_a860178851b2ce 3,44-45,48-49,56
+openwiki/.claims/recipes/spring-and-jpa-subclassing-recipes.json
+  s_e10a1c23b595ea::t_9539fdcb3957d2 1-90
+openwiki/.claims/recipes/spring-proxy-visibility-recipes.json
+  s_e10a1c23b595ea::t_8e09284177cb6d 3,54-63,68
+openwiki/.claims/testing/recipe-tests.json
+  s_e10a1c23b595ea::t_4505831b748703 3,56-57,66,106-149,154
+openwiki/.claims/workflows/adding-a-recipe.json
+  s_e10a1c23b595ea::t_e5f1cba7d67d9a 3,10-11,30-31,40,51,64-73,78
+openwiki/.last-update.json
+  s_e10a1c23b595ea::t_4b21a93b089bd9 2,6
+openwiki/.page-manifest.json
+  s_e10a1c23b595ea::t_b348f29f2c3cdf 5,7-9,12,14-16,19,21-23,26,28-37,40-41,44,47,49-51,61,63-65,68,70-72,81-87,89,91-93,103,105-107,110,112-114
+openwiki/recipes/index.md
+  s_e10a1c23b595ea::t_9a9003c25f733c 3,5,7,10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ee407849e0b8bc29f1cc4ace208bec136b0f1ef7",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
