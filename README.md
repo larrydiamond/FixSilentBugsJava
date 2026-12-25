@@ -5,7 +5,6 @@
 [![Maven Central Version](https://img.shields.io/maven-central/v/com.ldiamond/fixsilentbugsjava)](https://central.sonatype.com/artifact/com.ldiamond/fixsilentbugsjava)
 [![GitHub Release](https://img.shields.io/github/v/release/larrydiamond/FixSilentBugsJava)](https://github.com/larrydiamond/FixSilentBugsJava/releases)
 [![GitHub License](https://img.shields.io/github/license/larrydiamond/FixSilentBugsJava)](https://github.com/larrydiamond/FixSilentBugsJava/blob/main/LICENSE)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=bugs)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 [![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 [![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
@@ -16,12 +15,13 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=coverage)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 
 [OpenRewrite](https://docs.openrewrite.org) recipes that automatically fix the silent bugs reported by
-[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), and a set of code cleanup rules that
-OpenRewrite does not already have.
+[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests) and by
+[SonarQube's Java rules](https://rules.sonarsource.com/java/), and a set of code cleanup rules, where OpenRewrite does not
+already have a recipe.
 
 A silent bug compiles, runs and passes code review, but quietly does the wrong thing: a test that JUnit never runs, a
-`@Transactional` that never opens a transaction, an `Optional` that is secretly null. ArchitectureUnitTests finds them;
-these recipes fix them.
+`@Transactional` that never opens a transaction, an `Optional` that is secretly null, a `compareTo` result checked for exactly `-1`.
+ArchitectureUnitTests and SonarQube find them; these recipes fix them.
 
 ## Usage
 
@@ -39,7 +39,7 @@ repositories {
 }
 
 dependencies {
-    rewrite("com.ldiamond:fixsilentbugsjava:1.0.0")
+    rewrite("com.ldiamond:fixsilentbugsjava:2.0.0")
 }
 
 rewrite {
@@ -53,7 +53,7 @@ Then run `./gradlew rewriteDryRun` to preview the changes, or `./gradlew rewrite
 
 ```
 mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
-  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:1.0.0 \
+  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:2.0.0 \
   -Drewrite.activeRecipes=com.ldiamond.fixsilentbugs.FixSilentBugs
 ```
 
@@ -66,52 +66,52 @@ your build's repositories.
 
 Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group or a single recipe.
 
-| Recipe | Fixes rule | What it does |
+| Recipe | What it does | Fixes rule |
 |---|---|---|
 | **`FixSilentJUnit5Bugs`** (group) | | |
-| `JUnit5TestsCantBeStatic` | `JUNIT5_TESTS_CANT_BE_STATIC` | Removes `static` from `@Test`, `@RepeatedTest`, `@TestFactory`, `@TestTemplate` and `@ParameterizedTest` methods |
-| `JUnit5TestsCantBePrivate` | `JUNIT5_TESTS_CANT_BE_PRIVATE` | Makes those test methods package-private |
-| `TestMethodsShouldNotHaveCompetingAnnotations` | Sonar `S5967` | Removes `@Test` from methods that also have `@ParameterizedTest`, `@RepeatedTest`, `@TestFactory` or `@TestTemplate` |
+| `JUnit5TestsCantBeStatic` | Removes `static` from `@Test`, `@RepeatedTest`, `@TestFactory`, `@TestTemplate` and `@ParameterizedTest` methods | `JUNIT5_TESTS_CANT_BE_STATIC` |
+| `JUnit5TestsCantBePrivate` | Makes those test methods package-private | `JUNIT5_TESTS_CANT_BE_PRIVATE` |
+| `TestMethodsShouldNotHaveCompetingAnnotations` | Removes `@Test` from methods that also have `@ParameterizedTest`, `@RepeatedTest`, `@TestFactory` or `@TestTemplate` | Sonar `S5967` |
 | **`FixSilentSpringProxyBugs`** (group) | | |
-| `AsyncMethodsMustBePublic` | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` | Makes `@Async` methods `public` |
-| `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` | Makes private proxied methods `public` and removes `final`. Static methods are marked for review, because removing `static` would break every caller |
-| `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy |
-| `RequestMappingMethodsMustNotBePrivate` | Sonar `S3751` | Makes private `@RequestMapping`, `@GetMapping` and other mapping methods `public` |
-| `ConfigurationClassesMustNotBeFinal` | Sonar `S9021` | Removes `final` from `@Configuration` and `@SpringBootApplication` classes, unless `proxyBeanMethods = false` |
-| `JpaEntitiesMustNotBeFinal` | Sonar `S8947` | Removes `final` from `@Entity` classes and their non-private instance methods |
-| `TransactionalMethodsShouldRollBackForCheckedExceptions` | Sonar `S8989` | Adds `rollbackFor = Exception.class` to `@Transactional` on methods, or classes, that declare checked exceptions |
-| `OptionalMethodsShouldNotReturnNull` | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) |
+| `AsyncMethodsMustBePublic` | Makes `@Async` methods `public` | `METHODS_WITH_THE_ASYNC_ANNOTATION_MUST_BE_PUBLIC` |
+| `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | Makes private proxied methods `public` and removes `final`. Static methods are marked for review, because removing `static` would break every caller | `SPRING_PROXIED_METHODS_MUST_NOT_BE_PRIVATE_FINAL_OR_STATIC` |
+| `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | Routes `this.save()` and `save()` calls through a lazily injected reference to the bean's own proxy | `SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS` |
+| `RequestMappingMethodsMustNotBePrivate` | Makes private `@RequestMapping`, `@GetMapping` and other mapping methods `public` | Sonar `S3751` |
+| `ConfigurationClassesMustNotBeFinal` | Removes `final` from `@Configuration` and `@SpringBootApplication` classes, unless `proxyBeanMethods = false` | Sonar `S9021` |
+| `JpaEntitiesMustNotBeFinal` | Removes `final` from `@Entity` classes and their non-private instance methods | Sonar `S8947` |
+| `TransactionalMethodsShouldRollBackForCheckedExceptions` | Adds `rollbackFor = Exception.class` to `@Transactional` on methods, or classes, that declare checked exceptions | Sonar `S8989` |
+| `OptionalMethodsShouldNotReturnNull` | Replaces `return null` with `return Optional.empty()` in methods returning `Optional`, and removes the `@Nullable` (jakarta, javax, JSpecify or Spring) | `OPTIONAL_NOT_NULLABLE`, `OPTIONAL_NOT_NULLABLE_JAVAX`, `OPTIONAL_NOT_NULLABLE_JSPECIFY`, `OPTIONAL_NOT_NULLABLE_SPRING` |
 | **`FixSilentConcurrencyBugs`** (group) | | |
-| `DoubleCheckedLockingFieldsMustBeVolatile` | Code cleanup | Makes a field lazily initialized with double-checked locking `volatile` |
-| `StaticFormatsAndCalendarsMustBeThreadLocal` | Code cleanup | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` |
-| `VolatileCompoundOperationsShouldUseAtomics` | Sonar `S3078` | Turns a private `volatile int` or `long` updated with `++`, `--`, `+=` or `-=` into an `AtomicInteger` or `AtomicLong` |
-| `DoubleCheckedLockingShouldAssignLast` | Sonar `S3064` | Builds the object in a local variable and assigns the double-checked field last |
-| `OverridesOfSynchronizedMethodsShouldBeSynchronized` | Sonar `S3551` | Makes overrides of `synchronized` methods `synchronized` |
-| `GettersAndSettersShouldBeSynchronizedInPairs` | Sonar `S2886` | Makes a getter `synchronized` when its setter is, and the other way round |
-| `ReadObjectShouldNotBeSynchronized` | Sonar `S2675` | Removes `synchronized` from `readObject`, where it has no effect |
-| `ScheduledThreadPoolMaximumSizeShouldNotBeSet` | Sonar `S9132` | Removes `setMaximumPoolSize(..)` calls on a `ScheduledThreadPoolExecutor`, which ignores them |
-| `CatchBlockErrorLogsMustIncludeException` | Code cleanup | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out |
+| `DoubleCheckedLockingFieldsMustBeVolatile` | Makes a field lazily initialized with double-checked locking `volatile` | Double-checked locking without `volatile` lets another thread see a half-built object |
+| `StaticFormatsAndCalendarsMustBeThreadLocal` | Wraps private static `SimpleDateFormat`, other `java.text.Format` and `Calendar` fields in a `ThreadLocal` | A static `SimpleDateFormat` or `Calendar` shared between threads returns wrong dates and numbers |
+| `VolatileCompoundOperationsShouldUseAtomics` | Turns a private `volatile int` or `long` updated with `++`, `--`, `+=` or `-=` into an `AtomicInteger` or `AtomicLong` | Sonar `S3078` |
+| `DoubleCheckedLockingShouldAssignLast` | Builds the object in a local variable and assigns the double-checked field last | Sonar `S3064` |
+| `OverridesOfSynchronizedMethodsShouldBeSynchronized` | Makes overrides of `synchronized` methods `synchronized` | Sonar `S3551` |
+| `GettersAndSettersShouldBeSynchronizedInPairs` | Makes a getter `synchronized` when its setter is, and the other way round | Sonar `S2886` |
+| `ReadObjectShouldNotBeSynchronized` | Removes `synchronized` from `readObject`, where it has no effect | Sonar `S2675` |
+| `ScheduledThreadPoolMaximumSizeShouldNotBeSet` | Removes `setMaximumPoolSize(..)` calls on a `ScheduledThreadPoolExecutor`, which ignores them | Sonar `S9132` |
+| `CatchBlockErrorLogsMustIncludeException` | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out | An error log in a catch block that leaves out the exception loses its stack trace and cause |
 | **`FixSilentComparisonAndValueBugs`** (group) | | |
-| `CompareToResultsShouldNotBeCheckedForSpecificValues` | Sonar `S2200` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign |
-| `CompareToShouldNotReturnIntegerMinValue` | Sonar `S2167` | Replaces `return Integer.MIN_VALUE;` with `return -1;` in `compareTo` and `compare` |
-| `BigDecimalEqualsShouldBeCompareTo` | Sonar `S9351` | Replaces `a.equals(b)` with `a.compareTo(b) == 0` for two `BigDecimal`s, so 2.0 equals 2.00 |
-| `ImmutableCollectionFactoriesShouldNotHaveDuplicates` | Sonar `S9361` | Removes repeated elements from `Set.of` and repeated key-value pairs from `Map.of`, which throw at runtime |
-| `BareDotShouldNotBeUsedAsRegex` | Sonar `S9353` | Replaces the regex `"."` with `"\\."` in `split`, `replaceAll` and `replaceFirst` |
-| `PipeAndFileSeparatorShouldBeQuotedInRegex` | Sonar `S2639` | Replaces the regex `"\|"` with `"\\\|"` and `File.separator` with `Pattern.quote(File.separator)` in the same methods |
-| `ToStringShouldNotReturnNull` | Sonar `S2225` | Replaces `return null;` with `return "";` in `toString()` |
-| `CreatedExceptionsShouldBeThrown` | Sonar `S3984` | Adds the missing `throw` to a statement that only creates a `RuntimeException` or `Error` |
-| `RandomIntegersShouldUseNextInt` | Sonar `S2140` | Replaces `(int) (random.nextDouble() * 6)` with `random.nextInt(6)` |
-| `HardCodedMathConstantsShouldUseMathFields` | Sonar `S9133` | Replaces `3.14`, `3.14159`, `2.718` and other cut-short π and e with `Math.PI` and `Math.E` |
+| `CompareToResultsShouldNotBeCheckedForSpecificValues` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign | Sonar `S2200` |
+| `CompareToShouldNotReturnIntegerMinValue` | Replaces `return Integer.MIN_VALUE;` with `return -1;` in `compareTo` and `compare` | Sonar `S2167` |
+| `BigDecimalEqualsShouldBeCompareTo` | Replaces `a.equals(b)` with `a.compareTo(b) == 0` for two `BigDecimal`s, so 2.0 equals 2.00 | Sonar `S9351` |
+| `ImmutableCollectionFactoriesShouldNotHaveDuplicates` | Removes repeated elements from `Set.of` and repeated key-value pairs from `Map.of`, which throw at runtime | Sonar `S9361` |
+| `BareDotShouldNotBeUsedAsRegex` | Replaces the regex `"."` with `"\\."` in `split`, `replaceAll` and `replaceFirst` | Sonar `S9353` |
+| `PipeAndFileSeparatorShouldBeQuotedInRegex` | Replaces the regex `"\|"` with `"\\\|"` and `File.separator` with `Pattern.quote(File.separator)` in the same methods | Sonar `S2639` |
+| `ToStringShouldNotReturnNull` | Replaces `return null;` with `return "";` in `toString()` | Sonar `S2225` |
+| `CreatedExceptionsShouldBeThrown` | Adds the missing `throw` to a statement that only creates a `RuntimeException` or `Error` | Sonar `S3984` |
+| `RandomIntegersShouldUseNextInt` | Replaces `(int) (random.nextDouble() * 6)` with `random.nextInt(6)` | Sonar `S2140` |
+| `HardCodedMathConstantsShouldUseMathFields` | Replaces `3.14`, `3.14159`, `2.718` and other cut-short π and e with `Math.PI` and `Math.E` | Sonar `S9133` |
 
 `CodeCleanups` is a separate group of cleanups rather than bug fixes, so `FixSilentBugs` does not run it:
 
-| Recipe | Fixes rule | What it does |
+| Recipe | What it does | Fixes rule |
 |---|---|---|
-| `RemovePrintStackTraceOfLoggedException` | Code cleanup | Removes `e.printStackTrace()` when the same block already passes `e` to a logger |
-| `FinalFieldsWithConstantValuesShouldBeStatic` | Code cleanup | Makes `final` instance fields holding a constant `static` |
-| `PublicStaticFieldsShouldBeFinal` | Code cleanup | Makes `public static` fields `final` when nothing in the repository reassigns them |
-| `RemoveResponseBodyInRestController` | Sonar `S6837` | Removes `@ResponseBody` from `@RestController` classes and their methods |
-| `BeanValidationConstraintsShouldNotBeOnStaticFields` | Sonar `S8954` | Removes `@NotNull`, `@Valid` and other Bean Validation constraints from static fields, which are never validated |
+| `RemovePrintStackTraceOfLoggedException` | Removes `e.printStackTrace()` when the same block already passes `e` to a logger | `printStackTrace()` after logging the exception writes the stack trace twice, outside the logging configuration |
+| `FinalFieldsWithConstantValuesShouldBeStatic` | Makes `final` instance fields holding a constant `static` | A `final` instance field holding a constant gives every object its own copy of the same value |
+| `PublicStaticFieldsShouldBeFinal` | Makes `public static` fields `final` when nothing in the repository reassigns them | A `public static` field that isn't `final` is a global variable any code can overwrite |
+| `RemoveResponseBodyInRestController` | Removes `@ResponseBody` from `@RestController` classes and their methods | Sonar `S6837` |
+| `BeanValidationConstraintsShouldNotBeOnStaticFields` | Removes `@NotNull`, `@Valid` and other Bean Validation constraints from static fields, which are never validated | Sonar `S8954` |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 

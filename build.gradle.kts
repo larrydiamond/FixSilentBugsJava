@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "com.ldiamond"
-version = "1.0.0"
+version = "2.0.0"
 description = "OpenRewrite recipes that fix the silent bugs detected by com.ldiamond:architectureunittests"
 
 repositories {
@@ -84,7 +84,7 @@ pitest {
     timestampedReports = false
     exportLineCoverage = true
     // Fail below these floors (percent), a few points under the current figures:
-    // mutation score 81%, line coverage 92%, test strength 87%. Raise them as the tests improve.
+    // mutation score 83%, line coverage 94%, test strength 88%. Raise them as the tests improve.
     mutationThreshold = 77
     coverageThreshold = 88
     testStrengthThreshold = 83

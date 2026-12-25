@@ -1,5 +1,6 @@
 # Files
 
+- [Comparison and value recipes](comparison-and-value-recipes.md) - The FixSilentComparisonAndValueBugs group, ten recipes that each fix one SonarQube Java rule about code that compiles and usually works but gives wrong answers for some inputs; what each matches, what it leaves alone, and the behaviour each fix changes on purpose.
 - [Concurrency recipes](concurrency-recipes.md) - DoubleCheckedLockingFieldsMustBeVolatile and StaticFormatsAndCalendarsMustBeThreadLocal, which fix code that is correct on one thread but silently returns wrong results under concurrent load; how each detects its pattern, what it leaves alone, and why it chose its fix over the alternatives.
 - [Field modifier recipes](field-modifier-recipes.md) - FinalFieldsWithConstantValuesShouldBeStatic and the scanning recipe PublicStaticFieldsShouldBeFinal, two code cleanup recipes in the CodeCleanups composite; their constant and assignment analysis, exclusions, and the API compatibility caveat.
 - [JUnit 5 recipes](junit5-recipes.md) - JUnit5TestsCantBeStatic and JUnit5TestsCantBePrivate, which make JUnit Jupiter test methods that are silently skipped because they are static or private into methods JUnit runs.

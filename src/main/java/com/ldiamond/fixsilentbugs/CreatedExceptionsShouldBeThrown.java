@@ -12,6 +12,7 @@ import org.openrewrite.java.tree.TypeUtils;
 import org.openrewrite.marker.Markers;
 
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Set;
 
 import static org.openrewrite.Tree.randomId;
@@ -46,7 +47,7 @@ public class CreatedExceptionsShouldBeThrown extends Recipe {
             @Override
             public J.Block visitBlock(J.Block block, ExecutionContext ctx) {
                 J.Block b = super.visitBlock(block, ctx);
-                return b.withStatements(ListUtils.mapLast(b.getStatements(), CreatedExceptionsShouldBeThrown::thrown));
+                return b.withStatements(Objects.requireNonNull(ListUtils.mapLast(b.getStatements(), CreatedExceptionsShouldBeThrown::thrown)));
             }
 
             @Override
