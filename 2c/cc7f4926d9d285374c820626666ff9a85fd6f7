@@ -1,0 +1,21 @@
+AGENTS.md
+  s_e10a1c23b595ea::t_2c6e363c472d55 27-30
+src/main/java/com/ldiamond/fixsilentbugs/VolatileCompoundOperationsShouldUseAtomics.java
+  s_e10a1c23b595ea::t_0800317afb19c7 130,135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2ccc7f4926d9d285374c820626666ff9a85fd6f7",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
