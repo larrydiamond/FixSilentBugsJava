@@ -127,12 +127,12 @@ public class VolatileCompoundOperationsShouldUseAtomics extends Recipe {
         public J.Identifier visitIdentifier(J.Identifier identifier, Integer p) {
             JavaType.Variable field = identifier.getFieldType();
             if (field != null && candidates.contains(field) && !isDeclaration(getCursor())) {
-                record(field, isNameOfFieldAccess(getCursor()) ? getCursor().getParentTreeCursor() : getCursor());
+                recordUse(field, isNameOfFieldAccess(getCursor()) ? getCursor().getParentTreeCursor() : getCursor());
             }
             return identifier;
         }
 
-        private void record(JavaType.Variable field, Cursor use) {
+        private void recordUse(JavaType.Variable field, Cursor use) {
             Object parent = use.getParentTreeCursor().getValue();
             Expression expression = use.getValue();
             if (parent instanceof J.Unary unary && unary.getExpression() == expression) {
