@@ -28,11 +28,6 @@ public class TestMethodsShouldNotHaveCompetingAnnotations extends Recipe {
             "org.junit.jupiter.api.TestTemplate");
 
     @Override
-    public String getDisplayName() {
-        return "Test methods should not have competing test annotations";
-    }
-
-    @Override
     public String getDescription() {
         return "Removes `@Test` from methods that also have `@ParameterizedTest`, `@RepeatedTest`, `@TestFactory` or " +
                "`@TestTemplate`, so that JUnit Jupiter runs each test the way its other annotation says, and only once.";
@@ -41,6 +36,11 @@ public class TestMethodsShouldNotHaveCompetingAnnotations extends Recipe {
     @Override
     public Set<String> getTags() {
         return Collections.singleton("RSPEC-S5967");
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Test methods should not have competing test annotations";
     }
 
     @Override

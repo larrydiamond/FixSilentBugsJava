@@ -27,14 +27,14 @@ import java.util.function.Function;
 public class GettersAndSettersShouldBeSynchronizedInPairs extends Recipe {
 
     @Override
-    public String getDisplayName() {
-        return "Getters and setters should be synchronized in pairs";
-    }
-
-    @Override
     public String getDescription() {
         return "When a class has a simple getter (`return field;`) and setter (`this.field = value;`) for the same field and only " +
                "one of them is `synchronized`, makes the other `synchronized` too, so that both use the same lock.";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Getters and setters should be synchronized in pairs";
     }
 
     @Override
