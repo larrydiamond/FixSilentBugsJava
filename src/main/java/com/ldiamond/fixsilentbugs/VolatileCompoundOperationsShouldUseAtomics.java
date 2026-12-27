@@ -15,6 +15,7 @@ import org.openrewrite.java.tree.Statement;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -69,52 +70,85 @@ public class VolatileCompoundOperationsShouldUseAtomics extends Recipe {
      * assignment at least once, and used nowhere in a way this recipe cannot rewrite. Mapped to the atomic type to use.
      */
     private static Map<JavaType.Variable, String> candidateFields(J.ClassDeclaration classDecl) {
-        Map<JavaType.Variable, String> candidates = new HashMap<>();
-        for (Statement statement : classDecl.getBody().getStatements()) {
-            if (statement instanceof J.VariableDeclarations field && field.getVariables().size() == 1 &&
-                field.hasModifier(J.Modifier.Type.Private) && field.hasModifier(J.Modifier.Type.Volatile) &&
-                !field.hasModifier(J.Modifier.Type.Final) && !FieldModifiers.hasAnnotations(field) &&
-                field.getVariables().get(0).getVariableType() != null) {
-                JavaType type = field.getType();
-                if (type == JavaType.Primitive.Int) {
-                    candidates.put(field.getVariables().get(0).getVariableType(), ATOMIC_INTEGER);
-                } else if (type == JavaType.Primitive.Long) {
-                    candidates.put(field.getVariables().get(0).getVariableType(), ATOMIC_LONG);
-                }
-            }
-        }
+        Map<JavaType.Variable, String> candidates = declaredCandidates(classDecl);
         if (candidates.isEmpty()) {
             return candidates;
         }
-        Map<JavaType.Variable, Boolean> updated = new HashMap<>();
-        Map<JavaType.Variable, Boolean> unsupported = new HashMap<>();
-        new JavaIsoVisitor<Integer>() {
-            @Override
-            public J.Identifier visitIdentifier(J.Identifier identifier, Integer p) {
-                JavaType.Variable field = identifier.getFieldType();
-                if (field != null && candidates.containsKey(field) && !isDeclaration(getCursor())) {
-                    Cursor use = isNameOfFieldAccess(getCursor()) ? getCursor().getParentTreeCursor() : getCursor();
-                    Object parent = use.getParentTreeCursor().getValue();
-                    Expression expression = use.getValue();
-                    if (parent instanceof J.Unary unary && unary.getExpression() == expression) {
-                        updated.put(field, true);
-                    } else if (parent instanceof J.AssignmentOperation operation && operation.getVariable() == expression) {
-                        if (operation.getOperator() == J.AssignmentOperation.Type.Addition ||
-                            operation.getOperator() == J.AssignmentOperation.Type.Subtraction) {
-                            updated.put(field, true);
-                        } else {
-                            unsupported.put(field, true);
-                        }
-                    } else if (parent instanceof J.Assignment assignment && assignment.getVariable() == expression &&
-                               !(use.getParentTreeCursor().getParentTreeCursor().getValue() instanceof J.Block)) {
-                        unsupported.put(field, true);
-                    }
-                }
-                return identifier;
-            }
-        }.visit(classDecl, 0);
-        candidates.keySet().removeIf(field -> !updated.containsKey(field) || unsupported.containsKey(field));
+        FieldUses uses = new FieldUses(candidates.keySet());
+        uses.visit(classDecl, 0);
+        candidates.keySet().removeIf(field -> !uses.updated.contains(field) || uses.unsupported.contains(field));
         return candidates;
+    }
+
+    /*
+     * The private, volatile, non-final, unannotated int and long fields declared alone, mapped to the atomic type to use.
+     */
+    private static Map<JavaType.Variable, String> declaredCandidates(J.ClassDeclaration classDecl) {
+        Map<JavaType.Variable, String> candidates = new HashMap<>();
+        for (Statement statement : classDecl.getBody().getStatements()) {
+            if (statement instanceof J.VariableDeclarations field && isCandidateDeclaration(field)) {
+                String atomic = atomicTypeFor(field.getType());
+                if (atomic != null) {
+                    candidates.put(field.getVariables().get(0).getVariableType(), atomic);
+                }
+            }
+        }
+        return candidates;
+    }
+
+    private static boolean isCandidateDeclaration(J.VariableDeclarations field) {
+        return field.getVariables().size() == 1 &&
+               field.hasModifier(J.Modifier.Type.Private) && field.hasModifier(J.Modifier.Type.Volatile) &&
+               !field.hasModifier(J.Modifier.Type.Final) && !FieldModifiers.hasAnnotations(field) &&
+               field.getVariables().get(0).getVariableType() != null;
+    }
+
+    private static @Nullable String atomicTypeFor(@Nullable JavaType type) {
+        if (type == JavaType.Primitive.Int) {
+            return ATOMIC_INTEGER;
+        }
+        return type == JavaType.Primitive.Long ? ATOMIC_LONG : null;
+    }
+
+    /*
+     * Records which candidate fields are updated with ++, -- or a compound assignment, and which are used in a way this
+     * recipe cannot rewrite.
+     */
+    private static class FieldUses extends JavaIsoVisitor<Integer> {
+        private final Set<JavaType.Variable> candidates;
+        final Set<JavaType.Variable> updated = new HashSet<>();
+        final Set<JavaType.Variable> unsupported = new HashSet<>();
+
+        FieldUses(Set<JavaType.Variable> candidates) {
+            this.candidates = candidates;
+        }
+
+        @Override
+        public J.Identifier visitIdentifier(J.Identifier identifier, Integer p) {
+            JavaType.Variable field = identifier.getFieldType();
+            if (field != null && candidates.contains(field) && !isDeclaration(getCursor())) {
+                recordUse(field, isNameOfFieldAccess(getCursor()) ? getCursor().getParentTreeCursor() : getCursor());
+            }
+            return identifier;
+        }
+
+        private void recordUse(JavaType.Variable field, Cursor use) {
+            Object parent = use.getParentTreeCursor().getValue();
+            Expression expression = use.getValue();
+            if (parent instanceof J.Unary unary && unary.getExpression() == expression) {
+                updated.add(field);
+            } else if (parent instanceof J.AssignmentOperation operation && operation.getVariable() == expression) {
+                if (operation.getOperator() == J.AssignmentOperation.Type.Addition ||
+                    operation.getOperator() == J.AssignmentOperation.Type.Subtraction) {
+                    updated.add(field);
+                } else {
+                    unsupported.add(field);
+                }
+            } else if (parent instanceof J.Assignment assignment && assignment.getVariable() == expression &&
+                       !(use.getParentTreeCursor().getParentTreeCursor().getValue() instanceof J.Block)) {
+                unsupported.add(field);
+            }
+        }
     }
 
     private static boolean isDeclaration(Cursor identifierCursor) {

@@ -15,7 +15,9 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
 
 /**
  * A {@code synchronized} setter whose getter is not synchronized (or the other way round) gives no visibility guarantee:
@@ -46,39 +48,54 @@ public class GettersAndSettersShouldBeSynchronizedInPairs extends Recipe {
             @Override
             public J.ClassDeclaration visitClassDeclaration(J.ClassDeclaration classDecl, ExecutionContext ctx) {
                 J.ClassDeclaration cd = super.visitClassDeclaration(classDecl, ctx);
-                Map<String, Boolean> getters = new HashMap<>();
-                Map<String, Boolean> setters = new HashMap<>();
-                for (Statement statement : cd.getBody().getStatements()) {
-                    if (statement instanceof J.MethodDeclaration method && !method.hasModifier(J.Modifier.Type.Static)) {
-                        String got = gotField(method);
-                        if (got != null) {
-                            getters.put(got, method.hasModifier(J.Modifier.Type.Synchronized));
-                        }
-                        String set = setField(method);
-                        if (set != null) {
-                            setters.put(set, method.hasModifier(J.Modifier.Type.Synchronized));
-                        }
-                    }
-                }
-                Set<String> unpaired = new HashSet<>();
-                for (Map.Entry<String, Boolean> getter : getters.entrySet()) {
-                    Boolean setter = setters.get(getter.getKey());
-                    if (setter != null && !setter.equals(getter.getValue())) {
-                        unpaired.add(getter.getKey());
-                    }
-                }
+                Set<String> unpaired = unpairedFields(cd);
                 if (unpaired.isEmpty()) {
                     return cd;
                 }
-                return cd.withBody(cd.getBody().withStatements(ListUtils.map(cd.getBody().getStatements(), statement -> {
-                    if (statement instanceof J.MethodDeclaration method && !method.hasModifier(J.Modifier.Type.Static) &&
-                        (unpaired.contains(gotField(method)) || unpaired.contains(setField(method)))) {
-                        return MethodModifiers.add(method, J.Modifier.Type.Synchronized);
-                    }
-                    return statement;
-                })));
+                return cd.withBody(cd.getBody().withStatements(Objects.requireNonNull(ListUtils.map(cd.getBody().getStatements(),
+                        statement -> statement instanceof J.MethodDeclaration method && isUnpairedAccessor(method, unpaired) ?
+                                MethodModifiers.add(method, J.Modifier.Type.Synchronized) : statement))));
             }
         };
+    }
+
+    /*
+     * The fields with both a simple getter and a simple setter, only one of them synchronized.
+     */
+    private static Set<String> unpairedFields(J.ClassDeclaration classDecl) {
+        Map<String, Boolean> getters = synchronizedAccessors(classDecl, GettersAndSettersShouldBeSynchronizedInPairs::gotField);
+        Map<String, Boolean> setters = synchronizedAccessors(classDecl, GettersAndSettersShouldBeSynchronizedInPairs::setField);
+        Set<String> unpaired = new HashSet<>();
+        for (Map.Entry<String, Boolean> getter : getters.entrySet()) {
+            Boolean setter = setters.get(getter.getKey());
+            if (setter != null && !setter.equals(getter.getValue())) {
+                unpaired.add(getter.getKey());
+            }
+        }
+        return unpaired;
+    }
+
+    /*
+     * For each field an instance method of the class accesses the way "accessedField" recognizes, whether that method is
+     * synchronized.
+     */
+    private static Map<String, Boolean> synchronizedAccessors(J.ClassDeclaration classDecl,
+                                                              Function<J.MethodDeclaration, @Nullable String> accessedField) {
+        Map<String, Boolean> accessors = new HashMap<>();
+        for (Statement statement : classDecl.getBody().getStatements()) {
+            if (statement instanceof J.MethodDeclaration method && !method.hasModifier(J.Modifier.Type.Static)) {
+                String field = accessedField.apply(method);
+                if (field != null) {
+                    accessors.put(field, method.hasModifier(J.Modifier.Type.Synchronized));
+                }
+            }
+        }
+        return accessors;
+    }
+
+    private static boolean isUnpairedAccessor(J.MethodDeclaration method, Set<String> unpaired) {
+        return !method.hasModifier(J.Modifier.Type.Static) &&
+               (unpaired.contains(gotField(method)) || unpaired.contains(setField(method)));
     }
 
     /*
