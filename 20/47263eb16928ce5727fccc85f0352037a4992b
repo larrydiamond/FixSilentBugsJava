@@ -1,0 +1,18 @@
+src/main/java/com/ldiamond/fixsilentbugs/GettersAndSettersShouldBeSynchronizedInPairs.java
+  h_bb8abe7e00e0ce 40-42
+  h_bb8abe7e00e0ce 43-44
+src/main/java/com/ldiamond/fixsilentbugs/TestMethodsShouldNotHaveCompetingAnnotations.java
+  h_bb8abe7e00e0ce 36-38
+  h_bb8abe7e00e0ce 39-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2047263eb16928ce5727fccc85f0352037a4992b",
+  "prompts": {},
+  "humans": {
+    "h_bb8abe7e00e0ce": {
+      "author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
