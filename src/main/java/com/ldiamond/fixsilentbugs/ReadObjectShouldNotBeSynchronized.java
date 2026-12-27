@@ -22,12 +22,6 @@ public class ReadObjectShouldNotBeSynchronized extends Recipe {
     }
 
     @Override
-    public String getDescription() {
-        return "Removes `synchronized` from `readObject(ObjectInputStream)` methods, which run before any other thread can see " +
-               "the object, so the lock has no effect.";
-    }
-
-    @Override
     public Set<String> getTags() {
         return Collections.singleton("RSPEC-S2675");
     }
@@ -52,5 +46,11 @@ public class ReadObjectShouldNotBeSynchronized extends Recipe {
             return false;
         }
         return TypeUtils.isOfClassType(parameter.getType(), "java.io.ObjectInputStream");
+    }
+
+    @Override
+    public String getDescription() {
+        return "Removes `synchronized` from `readObject(ObjectInputStream)` methods, which run before any other thread can see " +
+               "the object, so the lock has no effect.";
     }
 }
