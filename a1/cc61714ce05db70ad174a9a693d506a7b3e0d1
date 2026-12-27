@@ -1,0 +1,36 @@
+src/main/java/com/ldiamond/fixsilentbugs/VolatileCompoundOperationsShouldUseAtomics.java
+  h_bb8abe7e00e0ce 63-65
+  h_bb8abe7e00e0ce 66-67
+src/main/java/com/ldiamond/fixsilentbugs/JpaEntitiesMustNotBeFinal.java
+  h_bb8abe7e00e0ce 34-35
+  h_bb8abe7e00e0ce 29-33
+src/main/java/com/ldiamond/fixsilentbugs/ReadObjectShouldNotBeSynchronized.java
+  h_bb8abe7e00e0ce 50-51
+  h_bb8abe7e00e0ce 52-55
+src/main/java/com/ldiamond/fixsilentbugs/TransactionalMethodsShouldRollBackForCheckedExceptions.java
+  h_bb8abe7e00e0ce 37
+  h_bb8abe7e00e0ce 33-36
+src/main/java/com/ldiamond/fixsilentbugs/RequestMappingMethodsMustNotBePrivate.java
+  h_bb8abe7e00e0ce 54-57
+  h_bb8abe7e00e0ce 58
+src/main/java/com/ldiamond/fixsilentbugs/OverridesOfSynchronizedMethodsShouldBeSynchronized.java
+  h_bb8abe7e00e0ce 23-26
+  h_bb8abe7e00e0ce 22
+src/main/java/com/ldiamond/fixsilentbugs/ScheduledThreadPoolMaximumSizeShouldNotBeSet.java
+  h_bb8abe7e00e0ce 48
+  h_bb8abe7e00e0ce 49-53
+src/main/java/com/ldiamond/fixsilentbugs/BeanValidationConstraintsShouldNotBeOnStaticFields.java
+  h_bb8abe7e00e0ce 27-28
+  h_bb8abe7e00e0ce 23-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1cc61714ce05db70ad174a9a693d506a7b3e0d1",
+  "prompts": {},
+  "humans": {
+    "h_bb8abe7e00e0ce": {
+      "author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
