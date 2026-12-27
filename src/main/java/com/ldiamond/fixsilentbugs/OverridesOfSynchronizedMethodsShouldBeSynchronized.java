@@ -20,6 +20,11 @@ import java.util.Set;
 public class OverridesOfSynchronizedMethodsShouldBeSynchronized extends Recipe {
 
     @Override
+    public Set<String> getTags() {
+        return Collections.singleton("RSPEC-S3551");
+    }
+
+    @Override
     public String getDisplayName() {
         return "Overrides of `synchronized` methods should be `synchronized`";
     }
@@ -28,11 +33,6 @@ public class OverridesOfSynchronizedMethodsShouldBeSynchronized extends Recipe {
     public String getDescription() {
         return "Adds `synchronized` to an instance method that overrides a `synchronized` method of a superclass, so that the " +
                "override takes the same lock that callers of the superclass expect.";
-    }
-
-    @Override
-    public Set<String> getTags() {
-        return Collections.singleton("RSPEC-S3551");
     }
 
     @Override

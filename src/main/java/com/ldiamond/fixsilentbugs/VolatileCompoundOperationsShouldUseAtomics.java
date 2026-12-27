@@ -30,11 +30,6 @@ public class VolatileCompoundOperationsShouldUseAtomics extends Recipe {
     private static final String ATOMIC_LONG = "java.util.concurrent.atomic.AtomicLong";
 
     @Override
-    public String getDisplayName() {
-        return "`volatile` fields updated with compound operators should be atomics";
-    }
-
-    @Override
     public String getDescription() {
         return "Turns a private `volatile int` or `volatile long` field that is updated with `++`, `--`, `+=` or `-=` into a " +
                "`final AtomicInteger` or `AtomicLong`, and rewrites every use: `count++` becomes `count.getAndIncrement()`, " +
@@ -63,6 +58,11 @@ public class VolatileCompoundOperationsShouldUseAtomics extends Recipe {
                 return (J.ClassDeclaration) new UseAtomics(fields).visitNonNull(cd, ctx, getCursor().getParentOrThrow());
             }
         };
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "`volatile` fields updated with compound operators should be atomics";
     }
 
     /*
