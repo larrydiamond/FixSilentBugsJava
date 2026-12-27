@@ -1,0 +1,19 @@
+src/main/java/com/ldiamond/fixsilentbugs/RegexSplicing.java
+  s_e10a1c23b595ea::t_49792f7f10a0f7 47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bb9ee31372a6b3b7cd68e75d4e672e1b215b728c",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
