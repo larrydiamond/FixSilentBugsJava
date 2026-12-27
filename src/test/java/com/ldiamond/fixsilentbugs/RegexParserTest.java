@@ -34,7 +34,7 @@ class RegexParserTest {
     @ValueSource(strings = {
             "*a", "a**", "+", "?", "a{", "a{x}", "a{1", "}", "]", "(", "(a", "a)", "[a", "[a&&b]", "[a[b]]",
             "[z-a]", "^*", "a$+", "\\", "\\Qa\\E", "\\x41", "\\u0041", "\\0101", "\\cA", "\\N{SPACE}", "\\kname",
-            "\\k<name", "\\p{L", "(?<name", "(?", "(?)", "(?i", "(?i;a)", "[\\b]", "[\\1]", "[a-\\d]"})
+            "\\k<name", "\\p{L", "\\p", "a\\P", "[\\p]", "(?<name", "(?", "(?)", "(?i", "(?i;a)", "[\\b]", "[\\1]", "[a-\\d]"})
     void refusesSyntaxItDoesNotHandle(String regex) {
         assertNull(Regex.parse(regex), regex);
     }
