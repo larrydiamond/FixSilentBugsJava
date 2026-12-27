@@ -61,13 +61,22 @@ public class CompareToResultsShouldNotBeCheckedForSpecificValues extends Recipe 
                 } else {
                     return b;
                 }
-                boolean equal = b.getOperator() == J.Binary.Type.Equal;
-                J.Binary.Type operator = expected > 0 ? (equal ? J.Binary.Type.GreaterThan : J.Binary.Type.LessThanOrEqual)
-                                                      : (equal ? J.Binary.Type.LessThan : J.Binary.Type.GreaterThanOrEqual);
+                J.Binary.Type operator = signCheck(expected > 0, b.getOperator() == J.Binary.Type.Equal);
                 J.Literal zero = new J.Literal(randomId(), Space.SINGLE_SPACE, Markers.EMPTY, 0, "0", null, JavaType.Primitive.Int);
                 return b.withLeft(comparison).withOperator(operator).withRight(zero);
             }
         };
+    }
+
+    /**
+     * The comparison with 0 that means the same as {@code == 1} or {@code == -1}, or as {@code != 1} or {@code != -1}:
+     * {@code == 1} is {@code > 0}, {@code != 1} is {@code <= 0}, {@code == -1} is {@code < 0} and {@code != -1} is {@code >= 0}.
+     */
+    private static J.Binary.Type signCheck(boolean positive, boolean equal) {
+        if (positive) {
+            return equal ? J.Binary.Type.GreaterThan : J.Binary.Type.LessThanOrEqual;
+        }
+        return equal ? J.Binary.Type.LessThan : J.Binary.Type.GreaterThanOrEqual;
     }
 
     private static boolean isComparison(Expression expression) {

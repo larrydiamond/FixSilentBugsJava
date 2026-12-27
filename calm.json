@@ -5,7 +5,7 @@
       "unique-id": "maintainer",
       "node-type": "actor",
       "name": "Library maintainer",
-      "description": "Adds and refines recipes, keeps them in step with the ArchitectureUnitTests rules and code cleanup rules they fix, and builds and publishes the library."
+      "description": "Adds and refines recipes, keeps them in step with the ArchitectureUnitTests rules, SonarQube Java rules and code cleanup rules they fix, and builds and publishes the library."
     },
     {
       "unique-id": "developer",
@@ -17,7 +17,7 @@
       "unique-id": "consumer-codebase",
       "node-type": "system",
       "name": "Consumer codebase",
-      "description": "A Java project with silent bugs: JUnit 5 tests that never run, Spring proxy annotations that are ignored, Optional-returning methods that return null, objects shared unsafely between threads, or error logs that lose the exception. Built with Gradle or Maven."
+      "description": "A Java project with silent bugs: JUnit 5 tests that never run, Spring proxy annotations that are ignored, Optional-returning methods that return null, objects shared unsafely between threads, error logs that lose the exception, or comparisons and values that are quietly wrong. Built with Gradle or Maven."
     },
     {
       "unique-id": "openrewrite-build-plugin",
@@ -29,7 +29,7 @@
       "unique-id": "fix-silent-bugs-library",
       "node-type": "system",
       "name": "Fix Silent Bugs recipe library",
-      "description": "Java library (com.ldiamond:fixsilentbugsjava) of OpenRewrite recipes that automatically fix the silent bugs reported by ArchitectureUnitTests, and code cleanup rules that OpenRewrite does not already have. Compiled to Java 17 bytecode so it runs on Java 17 and later."
+      "description": "Java library (com.ldiamond:fixsilentbugsjava) of OpenRewrite recipes that automatically fix the silent bugs reported by ArchitectureUnitTests and by SonarQube Java rules, and code cleanup rules, where OpenRewrite does not already have a recipe. Compiled to Java 17 bytecode so it runs on Java 17 and later."
     },
     {
       "unique-id": "composite-recipes",

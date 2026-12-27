@@ -20,6 +20,12 @@ import java.util.Set;
  */
 public class BeanValidationConstraintsShouldNotBeOnStaticFields extends Recipe {
 
+    @Override
+    public String getDescription() {
+        return "Removes `@NotNull`, `@Size`, `@Valid` and the other Jakarta, javax and Hibernate Validator constraints from " +
+               "static fields, which Bean Validation never checks.";
+    }
+
     private static final List<String> CONSTRAINT_PACKAGES = Arrays.asList(
             "jakarta.validation.constraints.", "javax.validation.constraints.", "org.hibernate.validator.constraints.");
     private static final List<String> VALID = Arrays.asList("jakarta.validation.Valid", "javax.validation.Valid");
@@ -27,12 +33,6 @@ public class BeanValidationConstraintsShouldNotBeOnStaticFields extends Recipe {
     @Override
     public String getDisplayName() {
         return "Bean Validation constraints should not be placed on static fields";
-    }
-
-    @Override
-    public String getDescription() {
-        return "Removes `@NotNull`, `@Size`, `@Valid` and the other Jakarta, javax and Hibernate Validator constraints from " +
-               "static fields, which Bean Validation never checks.";
     }
 
     @Override

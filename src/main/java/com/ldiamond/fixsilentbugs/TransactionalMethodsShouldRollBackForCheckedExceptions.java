@@ -30,6 +30,11 @@ import java.util.Set;
  */
 public class TransactionalMethodsShouldRollBackForCheckedExceptions extends Recipe {
 
+    @Override
+    public String getDisplayName() {
+        return "`@Transactional` methods that throw checked exceptions should roll back for them";
+    }
+
     private static final String TRANSACTIONAL = "org.springframework.transaction.annotation.Transactional";
 
     private static final List<String> ROLLBACK_ATTRIBUTES = Arrays.asList(
@@ -47,11 +52,6 @@ public class TransactionalMethodsShouldRollBackForCheckedExceptions extends Reci
                 Class<? extends Throwable>[] rollbackFor() default {};
             }
             """;
-
-    @Override
-    public String getDisplayName() {
-        return "`@Transactional` methods that throw checked exceptions should roll back for them";
-    }
 
     @Override
     public String getDescription() {

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:95484c7ae692d4b71b49c759b68cdddffa770d05ad26834211bdedf234ddb163",
+  "pageVersion": "sha256:ab689cb0cd68d80122ca54b75aa18f41c2e81b43fdebb6b475b8c94dd3e70060",
   "claims": [
     {
       "id": "claim_6b75e7a834224bcdb69ffe33c81c0133",
-      "statement": "Consumers activate com.ldiamond.fixsilentbugs.FixSilentBugs for every bug fix, one of the groups FixSilentJUnit5Bugs, FixSilentSpringProxyBugs and FixSilentConcurrencyBugs, or the separate CodeCleanups composite.",
+      "statement": "Consumers activate com.ldiamond.fixsilentbugs.FixSilentBugs for every bug fix, one of the groups FixSilentJUnit5Bugs, FixSilentSpringProxyBugs, FixSilentConcurrencyBugs and FixSilentComparisonAndValueBugs, or the separate CodeCleanups composite.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L75",
-          "version": "repo-lines-v1:sha256:e0e84ef16e6f2e40c979913533d5427fef1086eeae803b4b9f13231915b38bc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmY2MzNDRmYTk0ZDdlMTA5MjFjMDZhNDhiZWU4ZDg3ZWMzZmMzYjA2NDAyNWQ0YmJmNDU5YjYxMWZmY2M1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L121",
+          "version": "repo-lines-v1:sha256:ed11daa05fca2fdd3fd53b642d929883f85cbd42382925878ff2d3cdf601e142:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxNzNhYmI1N2RlOTBlZTlkODllZGFmYzUxNDc5NDI0M2ZlYTA5YzM5YjFjNDUwNmJkNWU0MDVjYzc2NTEyYWFhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -17,8 +17,8 @@
       "statement": "./gradlew build runs the recipe tests, the JaCoCo report and PIT mutation testing.",
       "evidence": [
         {
-          "resource": "repo://build.gradle.kts#L61-L93",
-          "version": "repo-lines-v1:sha256:7e04c69beb8ac799d49b7aab1e792a1f01da5176323a52a4e2fbfac456a7b5b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTkzOGM2MjZiMjNmNDkxOTM5YjBjNzA5ZmYzYmU3MGMyNzdlYzBiYTNiNjY3ZjMyMWIwZTFkNTA4ZDdlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkN2QyMjc1NjVhOGEwZjNjNzM2MjM4MjMxMTUxMGM4MDNhNGJjZWQxMGZkMTE3MTA0YWQxZGRkNjRlMTc1MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
+          "resource": "repo://build.gradle.kts#L63-L95",
+          "version": "repo-lines-v1:sha256:49229f5424b50f8f6c9f34af29ac7a7b0417d6c77b364dadd0b3628be54ae285:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTkzOGM2MjZiMjNmNDkxOTM5YjBjNzA5ZmYzYmU3MGMyNzdlYzBiYTNiNjY3ZjMyMWIwZTFkNTA4ZDdlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkN2QyMjc1NjVhOGEwZjNjNzM2MjM4MjMxMTUxMGM4MDNhNGJjZWQxMGZkMTE3MTA0YWQxZGRkNjRlMTc1MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NTI1YzNhMDg4ZjI3N2U1ZGIxYmU0ZDQwMzg0ZDU2NzhlNzJkZDg3ZDg1ZGJiZDNjNTgxMWU4YmZlMTQ2MjYifQ"
         }
       ]
     },
@@ -27,7 +27,7 @@
       "statement": "The library has no remote publishing repository; it is installed for local use with publishToMavenLocal, and centralBundle builds a signed zip for manual upload to the Maven Central Portal.",
       "evidence": [
         {
-          "resource": "repo://build.gradle.kts#L110-L174",
+          "resource": "repo://build.gradle.kts#L112-L176",
           "version": "repo-lines-v1:sha256:c1dabb6ea5fba33e86f3746598e78b332f36a3885666934a3b0b05a1ee04a98f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYzAzOGZjNTQyNjc0YWM0ZjU5OWZkMTlhYWNiYjQ0MGU5MmQxN2E4YTlmYTg3MzE2ZWQ2ODBkMTM1Y2EyNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -45,6 +45,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T23:08:43.125Z"
+    "at": "2026-12-25T21:32:02.665Z"
   }
 }

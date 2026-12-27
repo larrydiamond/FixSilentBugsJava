@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c9788f0bf8ebc35eef2a618d43a4640bba63733c1b25362a97dc0ec36e7ee3cd",
+  "claims": [
+    {
+      "id": "claim_7a8291a5f0274a6f9acd161136b09e10",
+      "statement": "RequestMappingMethodsMustNotBePrivate makes private methods annotated with @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @DeleteMapping or @PatchMapping public through MethodModifiers.setAccess.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RequestMappingMethodsMustNotBePrivate.java#L21-L58",
+          "version": "repo-lines-v1:sha256:333a1028eab4f4800473918cd662d1ccc27bd7c8dedf8f60873792a41824f310:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMDRiNTJiZDcwYzMxMmEzNDQ2MTFmMjRjZWY5OWRkMDA5ODYyZDMzY2M3OTcxNWI1OWViNjdiMzQwNjc0ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOTViNjFkNDEwZTU4ODgwZmEwM2NjNjQ3YjU2NjQyYjczNDJmOTA5NDYyMDZlMThjNzE3ZjA1ZjEyMWZhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2abd9596651421b990cabc65c1c4dac",
+      "statement": "ConfigurationClassesMustNotBeFinal removes final from @Configuration, @SpringBootConfiguration and @SpringBootApplication classes unless an annotation sets proxyBeanMethods = false as a literal.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ConfigurationClassesMustNotBeFinal.java#L21-L60",
+          "version": "repo-lines-v1:sha256:5efecba34f2e027a160dabe0a4d449b9f735fc8cb15fc22e0b5302022d53a336:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Y2I1NzU1YmVhZjc0YjdkMTk1YWUyZjNjNmU3OTk5ZDFiMjViOTIzMDAzN2U0NWM1OWE2YzVkODgyMjdhNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExYjA4MjAwN2IxNmVkZGIwYmJkNTUwZjM4NTk4OWFkYWRhMDYwYmU2M2I1NDFmMjQ1YzU3M2NkY2FkNDMzMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java#L134-L157",
+          "version": "repo-lines-v1:sha256:ed1da08bc9b81846b989e18463a73ee0180f600a7c87326d7e065309298a759e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYmJiYzdkZDFlZTM3NmY0ODk3ZTZhYjA5NTg3ZjgxN2JlNTJjOGY3MmZmNzU2N2NjNmJlYjhmMmVmMmFmNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NzQwMzM1MDA2ODk5ODAyMWZmMjhiNzQ0OThiM2Y5ZTVjNTJkZmIxYmU4MDEzNDI4MmNiYTA2OGQ3YjU3NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_284416c27eab4a22a3d209444de4d9cd",
+      "statement": "JpaEntitiesMustNotBeFinal removes final from jakarta or javax @Entity classes and from their directly declared methods that are neither private nor static.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/JpaEntitiesMustNotBeFinal.java#L22-L69",
+          "version": "repo-lines-v1:sha256:6c2a64f179d606b190d9c14a8d65012d3e631dd0eae25b9814227afcb278ff92:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MDljMTVkOTNhMDE3YjQyNWQwMGUzOWM5YWZiZDA4MDIyZjFlOTU1NTQ5NDA2NmUyZWYxNDgxOTA4MWNmMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NWZkYTYxOTBjMThkMzlmYmYzZWJmMzhiZThkZjM0NDFmMGFjZGQwMjgxMzQxZWM2MzFjZTlhZTQ1NWI0NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java#L160-L212",
+          "version": "repo-lines-v1:sha256:63d5a2b2fa5bcbe32287d2afbed2d499934b9d609259af4f848239ada8a0c7cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNGMxNGM3MjVmZWRkYjViMGJiNTFmZTVhMzA1YzhlYWFlMzY0NjcwZDQ0NDdjYTA5MjQ1YzAzYmRkOTdiM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZTc1OTFlMjMxNzZjZDdkMDA0NWYxZmMxMWM2OWVlZmQyOGE2NDhhNzQwZjdkYmNjZTQ3MDQwYzY2MWEzYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3OWFmYzAyNmM5YzlkNWFjOTQ5MmFmNTAyZjFiZDhmOTljZWU3Yzc4OTYxZWExNDJhMTk1MDY4MjhmZmE0NzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7e635664c8a48c4aa5cd1a570a1f5e2",
+      "statement": "TransactionalMethodsShouldRollBackForCheckedExceptions adds rollbackFor = Exception.class to Spring's @Transactional on a method declaring a checked exception, or on a class with a non-private, not separately @Transactional method declaring one, unless the annotation already sets rollbackFor, rollbackForClassName, noRollbackFor or noRollbackForClassName.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/TransactionalMethodsShouldRollBackForCheckedExceptions.java#L70-L130",
+          "version": "repo-lines-v1:sha256:e421a596fa5a971d86a23603122055aaa644d762a55f65fad7d76bfe4c4eca14:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNTA5MzdkYTY4NjAwNzgyNDU2ZmFlMzZmMWU0OTg0NjMwZmEwMDQwZWE1OWM4ZTE2ODdmMjMxMzJhYjAyMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NGM2ZDBlYjQ4ZjBmNjlhYzdiZDkwOTY5YWI0ZDJjNzI1NmRmNDY4YjAxOTI5ZGIyMzQwNWEzY2EyZmRkOWMifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java#L315-L368",
+          "version": "repo-lines-v1:sha256:b0558aea6cb662135b7c79499973ba3574a54cfbdf35c155378dfab83c5438b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDgyOGEwMzdhYzFjODE1MzViMWQ1NTAwODMyMzIzYmZiYjg2NmEzYTNmODdlN2E2OGMxM2EyYmFlNTZmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllZmQwNmNlM2M4ZWJjN2EzYTJlOTcxNzFjZmEzOGVjNTczMTIyZmJhZjE3YzU2MThhMmI0NzU3MDRmYWE0MGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fb1ae4223514d88a687f54a03085fff",
+      "statement": "TransactionalMethodsShouldRollBackForCheckedExceptions builds the new attribute from a JavaTemplate parsed against a stub of the annotation, appends it to the existing arguments, and expands a lone shorthand value into value = ...",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/TransactionalMethodsShouldRollBackForCheckedExceptions.java#L132-L162",
+          "version": "repo-lines-v1:sha256:198be656ff97e5b80dc0b9173809ad946faa7d5730e29c7f17eabb9beb0bec88:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMWU5NmNkMjQ0NWU3NjRjOTg3YmVjOGQ2MDM1OTZjMTNlNjY1YTMzMDU1MTA2MzFhMWFkZjI4OWU2OTJkZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/TransactionalMethodsShouldRollBackForCheckedExceptions.java#L38-L49",
+          "version": "repo-lines-v1:sha256:7600b2f7cc092555f7a019f9467c29fc7b6f1ca0854db6e85d3beded28c290dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNDlkYzY1M2Q5ZTVkOGUyODU4NmVlNmFkZmJkM2E1OGQ5MjY0YTMwNjEzNWE5NTAzNGY5YjMyNjkyMGQ1OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NmUyNmE2YjhmZDdhNzgzMjE3ODFlNmZmZDFjMThkNTRmOWIwODgzNWU4ZjE3NjMxZDhiMDZjYmQ1MDdlN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMmNkNDdjODNhNjQxNjkxYTlhYzlkYjlkMTBmNmJjYzAyOTRmMjc5YTcxYTE3ODljN2MwNzMyNDg4NjI0NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOTMxZDM5MzM1ODBmZTAwNWU1YWNhZTM1YzlhNjBmZTk1ODYxYmMzZDMzZTg1ZmZhM2I3ZmRiZTk0YTE1NDYifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java#L231-L284",
+          "version": "repo-lines-v1:sha256:7f8a615a0676f83b9dedede63cfc3e202f50515410fd2406e655b999d48bc9a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NTUwYTliNTM2MDQ3NzM4NzFmN2JmMzJkZTEzMTc0ZDQyZjc0NDA3MjljZDdhMmVmYzA2MjYzM2QwZTliNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0NTEzYTBjYmRlOGNmNjllOWNkZjkzMTMwMGYxZTEwN2IzMjU4NzM0MGJhZGQyNGFhYWQzOWViNzNlMjY1M2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7eb63d88a5dd4ba1938c63f7ed02a58f",
+      "statement": "All four recipes run in FixSilentSpringProxyBugs after the ArchitectureUnitTests Spring proxy recipes.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L51-L58",
+          "version": "repo-lines-v1:sha256:314828c6b3a88e10cd92a5c013d8e6a11ab46980d7dee3927712703b999c8cda:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNlZTcwMzFiMTU2OWM0NDcwOWVjMmQ1ZGIxNWIzYTRlNjVhZTBkODQzZGMyOTUzZDAxNDUwMWQ1ODYyN2U5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRlZWQxYjRkNDcyNmRiMDhmM2JmNjQ1Y2ZhNzRiZWIwZGFlZWFkMTFmMGQ5ZjAzYjZlNTliZTZiZjQzMGFjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODBlMzQ3MmE3ZmU3MmU2MTY5MTI3OWRlNjIyOGUzYWQyZGIyMmY4MzgxYzNhMDFmNGE5OTBlZjk3ODY5MTAyZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-25T21:32:02.665Z"
+  }
+}

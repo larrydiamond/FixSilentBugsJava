@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:54ad75c23d2ec364b0e24cc5287c0c7e995cb56878e9067e13fa61fa303ee6f8",
+  "claims": [
+    {
+      "id": "claim_cf233a2f0e68480e803b8eb85cb92aec",
+      "statement": "RemoveResponseBodyInRestController removes @ResponseBody, and its import when unused, from any class annotated with Spring's @RestController and from that class's members, by running RemoveAnnotationVisitor over the class declaration.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RemoveResponseBodyInRestController.java#L39-L53",
+          "version": "repo-lines-v1:sha256:0e80996e2bca5f9f4f624e4fdf70011444f7b3fa116aa5a4f0144a822af2b46e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YzM3YTRkNWEwYzk4Y2M1OTIzOTlmOTRiZjAzNzBiYzQ1NDMzN2ZiYjIyMDc4YTU4NzlmYjgzYzZkMzhkZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61090d15a42c4509a9cf6eaf1f247dcb",
+      "statement": "A plain @Controller keeps its @ResponseBody annotations.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java#L405-L426",
+          "version": "repo-lines-v1:sha256:af0a0e449a58cab0e7137756e0bd3cebbd6bfd4a19287a473e69d858d69af58d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDgyOGEwMzdhYzFjODE1MzViMWQ1NTAwODMyMzIzYmZiYjg2NmEzYTNmODdlN2E2OGMxM2EyYmFlNTZmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZTc1OTFlMjMxNzZjZDdkMDA0NWYxZmMxMWM2OWVlZmQyOGE2NDhhNzQwZjdkYmNjZTQ3MDQwYzY2MWEzYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a6f3a6fe0494a4e83b78fd2cee992db",
+      "statement": "BeanValidationConstraintsShouldNotBeOnStaticFields removes, from static fields only, leading annotations in the jakarta, javax and Hibernate Validator constraint packages and @Valid, leaving other annotations and instance-field constraints in place.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/BeanValidationConstraintsShouldNotBeOnStaticFields.java#L23-L74",
+          "version": "repo-lines-v1:sha256:7eba01821c1db847ab0e3142139ea55cd6a0c9646a49a52cbe3fd767f37057e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4Y2ZiODM4NDIyZjU4MDRmMTExNjViN2ZmNGEzODIxZmY2NWM3NzdlZGFlMzVmMGI4Y2E5ZDAxNjUyMGFkZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5Y2IzOTMwNTI4OTliMjM3NjdlMWFiOWM5NDhhYmQxZjUwNWRkMzhhMWQ2MDQwZDU3NTk4YTdmMTcyN2YwYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java#L428-L471",
+          "version": "repo-lines-v1:sha256:e8b562cebf05f42b06f45d788a41cbb98db8e6159888626f232cf520caf44728:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMTkyN2MzYThiMzBjMTU3YWIxODYzZmY5ZDI3YWI0ZTg1N2E3ZDdhOGJkMzQwYWU2Y2VkNmU0ODYxMDljOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDgyOGEwMzdhYzFjODE1MzViMWQ1NTAwODMyMzIzYmZiYjg2NmEzYTNmODdlN2E2OGMxM2EyYmFlNTZmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57f026e3d26b4c32bb340693aca85cd2",
+      "statement": "Both annotation cleanup recipes are in the CodeCleanups composite, not FixSilentBugs.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L121",
+          "version": "repo-lines-v1:sha256:b4c6749b301d1d7dd35c47769b52c3593e7c86e1b45d4260ff851393f96204c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3M2FiYjU3ZGU5MGVlOWQ4OWVkYWZjNTE0Nzk0MjQzZmVhMDljMzliMWM0NTA2YmQ1ZTQwNWNjNzY1MTJhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MzU2M2M4MDFmOGY2ZTBmNzlmMTc5ZGJiMmIxYjMyMjc5ZmIxN2FhMjkwMjUwMTAyNDE4MWM1ZmI5ZGY2ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-25T21:32:02.665Z"
+  }
+}

@@ -12,6 +12,7 @@ import org.openrewrite.java.tree.JavaType;
 import org.openrewrite.java.tree.TypeUtils;
 
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -48,8 +49,8 @@ public class PipeAndFileSeparatorShouldBeQuotedInRegex extends Recipe {
                 }
                 Expression regex = m.getArguments().get(0);
                 if (regex instanceof J.Literal literal && "|".equals(literal.getValue())) {
-                    return m.withArguments(ListUtils.mapFirst(m.getArguments(),
-                            first -> RegexArguments.escapedLiteral(literal, "|")));
+                    return m.withArguments(Objects.requireNonNull(ListUtils.mapFirst(m.getArguments(),
+                            first -> RegexArguments.escapedLiteral(literal, "|"))));
                 }
                 return m;
             }

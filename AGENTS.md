@@ -24,6 +24,10 @@ When editing it:
 
   Warnings that existed before your change may remain; don't introduce new ones. A node that no relationship references produces a warning, so connect new nodes.
 
+## Code conventions
+
+- Don't name a method after a Java reserved word. That includes the contextual keywords that are legal as method names, such as `record`, `var`, `yield`, `sealed`, `permits`, `when`, `module` and `exports`. Choose a name that says what the method does instead, such as `recordUse` rather than `record`.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki
