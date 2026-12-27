@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c9788f0bf8ebc35eef2a618d43a4640bba63733c1b25362a97dc0ec36e7ee3cd",
+  "pageVersion": "sha256:1d9744c3531e954a8f527c503be65b242808c0fd05d5d83c053ed673a89908ac",
   "claims": [
     {
       "id": "claim_7a8291a5f0274a6f9acd161136b09e10",
       "statement": "RequestMappingMethodsMustNotBePrivate makes private methods annotated with @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @DeleteMapping or @PatchMapping public through MethodModifiers.setAccess.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RequestMappingMethodsMustNotBePrivate.java#L21-L58",
-          "version": "repo-lines-v1:sha256:333a1028eab4f4800473918cd662d1ccc27bd7c8dedf8f60873792a41824f310:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMDRiNTJiZDcwYzMxMmEzNDQ2MTFmMjRjZWY5OWRkMDA5ODYyZDMzY2M3OTcxNWI1OWViNjdiMzQwNjc0ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOTViNjFkNDEwZTU4ODgwZmEwM2NjNjQ3YjU2NjQyYjczNDJmOTA5NDYyMDZlMThjNzE3ZjA1ZjEyMWZhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RequestMappingMethodsMustNotBePrivate.java#L19-L59",
+          "version": "repo-lines-v1:sha256:c56c558cf6fbad6d44b2aa9b6a9691b5b2633428f0ad0f4ed91199df6138a366:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2YTJjNjY0MjZjY2QzZDAyM2E2NjZiMjBhMTg1MGRkY2UwNzcxZDNmNzUyNWM3YTE4Nzc3Nzc0MmRhMWVmZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMGVjOGNmZjZjNWFhYWVmZGYxYzdkZWNmYWVlOWVjYjFkNWNlYjY4NDNkYWEzN2MzOTdkOTQzMTlmMjgxYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -31,8 +31,8 @@
       "statement": "JpaEntitiesMustNotBeFinal removes final from jakarta or javax @Entity classes and from their directly declared methods that are neither private nor static.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/JpaEntitiesMustNotBeFinal.java#L22-L69",
-          "version": "repo-lines-v1:sha256:6c2a64f179d606b190d9c14a8d65012d3e631dd0eae25b9814227afcb278ff92:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MDljMTVkOTNhMDE3YjQyNWQwMGUzOWM5YWZiZDA4MDIyZjFlOTU1NTQ5NDA2NmUyZWYxNDgxOTA4MWNmMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NWZkYTYxOTBjMThkMzlmYmYzZWJmMzhiZThkZjM0NDFmMGFjZGQwMjgxMzQxZWM2MzFjZTlhZTQ1NWI0NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/JpaEntitiesMustNotBeFinal.java#L20-L70",
+          "version": "repo-lines-v1:sha256:ddb83738bf3787320debdfc69b5cd453d7a935c0d77f0f97483dad31b66df998:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNGY4ZWU5Njk0NWFmYjk1M2IxZTIwZWE1NTJhYWUwNWU5OWY4YmVkNTUwMWRmNTI2ZTQ4YzI4ZGVhMWExYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwN2IwZTZlMzg0NDZkZmM0YmY5MjQ4ZmY1MzJlOGI3NzI4ODRhNmMzYzdlYzNlN2RhOWQ0ZTlkMDU2Y2Q1ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java#L160-L212",
@@ -63,7 +63,7 @@
           "version": "repo-lines-v1:sha256:198be656ff97e5b80dc0b9173809ad946faa7d5730e29c7f17eabb9beb0bec88:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMWU5NmNkMjQ0NWU3NjRjOTg3YmVjOGQ2MDM1OTZjMTNlNjY1YTMzMDU1MTA2MzFhMWFkZjI4OWU2OTJkZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/TransactionalMethodsShouldRollBackForCheckedExceptions.java#L38-L49",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/TransactionalMethodsShouldRollBackForCheckedExceptions.java#L43-L54",
           "version": "repo-lines-v1:sha256:7600b2f7cc092555f7a019f9467c29fc7b6f1ca0854db6e85d3beded28c290dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNDlkYzY1M2Q5ZTVkOGUyODU4NmVlNmFkZmJkM2E1OGQ5MjY0YTMwNjEzNWE5NTAzNGY5YjMyNjkyMGQ1OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NmUyNmE2YjhmZDdhNzgzMjE3ODFlNmZmZDFjMThkNTRmOWIwODgzNWU4ZjE3NjMxZDhiMDZjYmQ1MDdlN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMmNkNDdjODNhNjQxNjkxYTlhYzlkYjlkMTBmNmJjYzAyOTRmMjc5YTcxYTE3ODljN2MwNzMyNDg4NjI0NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOTMxZDM5MzM1ODBmZTAwNWU1YWNhZTM1YzlhNjBmZTk1ODYxYmMzZDMzZTg1ZmZhM2I3ZmRiZTk0YTE1NDYifQ"
         },
         {
@@ -85,6 +85,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-25T21:32:02.665Z"
+    "at": "2026-12-27T02:25:51.205Z"
   }
 }

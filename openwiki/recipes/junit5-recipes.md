@@ -19,7 +19,7 @@ sources:
 generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-25T21:32:02.665Z
+    at: 2026-12-27T02:25:51.205Z
 ---
 
 # JUnit 5 recipes

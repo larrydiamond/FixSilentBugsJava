@@ -10,10 +10,10 @@ sources:
     resource: repo://build.gradle.kts
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
+generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-25T21:32:02.665Z
+    at: 2026-12-27T02:25:51.205Z
 ---
 
 # Quickstart
@@ -35,7 +35,8 @@ that compiles and runs but quietly does the wrong thing:
   exception with no `throw`).
 
 A separate group of code cleanups removes duplicate `printStackTrace()` calls, tightens field modifiers, and removes
-annotations with no effect (`@ResponseBody` in a `@RestController`, Bean Validation constraints on static fields).
+annotations with no effect (`@ResponseBody` in a `@RestController`, Bean Validation constraints on static fields), and
+rewrites regular expressions into simpler forms that match the same text (`a{1}`, `[0-9]`, `cat|dog|cat`).
 
 ## Build and run
 
@@ -54,6 +55,7 @@ The recipes to activate are:
 - **One group:** `FixSilentJUnit5Bugs`, `FixSilentSpringProxyBugs`, `FixSilentConcurrencyBugs` or
   `FixSilentComparisonAndValueBugs`.
 - **`CodeCleanups`** runs the cleanups. `FixSilentBugs` does not include it.
+- **`SimplifyRegularExpressions`** runs only the regex cleanups. `CodeCleanups` includes it.
 
 ## Where things are
 
@@ -79,9 +81,10 @@ The recipes to activate are:
 | Work on `return null` in `Optional` methods | [Optional null recipe](recipes/optional-null-recipe.md) |
 | Work on double-checked locking, thread-unsafe static formatters, `volatile` counters, or `synchronized` overrides, accessor pairs, `readObject` and scheduled pool sizes | [Concurrency recipes](recipes/concurrency-recipes.md) |
 | Work on exceptions missing from error logs, or duplicate `printStackTrace()` | [Logging recipes](recipes/logging-recipes.md) |
-| Work on a SonarQube rule recipe: `compareTo` results, `BigDecimal.equals`, `Set.of` duplicates, regex arguments, `toString` null, missing `throw`, `nextInt`, π and e | [Comparison and value recipes](recipes/comparison-and-value-recipes.md) |
+| Work on a SonarQube rule recipe: `compareTo` results, `BigDecimal.equals`, `Set.of` duplicates, regex arguments, case-insensitive non-ASCII regexes, `toString` null, missing `throw`, `nextInt`, π and e | [Comparison and value recipes](recipes/comparison-and-value-recipes.md) |
 | Work on `static`/`final` field cleanups, or the scanning recipe | [Field modifier recipes](recipes/field-modifier-recipes.md) |
 | Work on removing `@ResponseBody` from `@RestController` or constraints from static fields | [Annotation cleanup recipes](recipes/annotation-cleanup-recipes.md) |
+| Work on simplifying regex literals, or the regex parser behind them | [Regex cleanup recipes](recipes/regex-cleanup-recipes.md) |
 | Add a recipe for a new ArchitectureUnitTests, SonarQube or code cleanup rule | [Adding or changing a recipe](workflows/adding-a-recipe.md) |
 | Write or debug a recipe test, or raise the mutation floors | [Recipe tests and mutation testing](testing/recipe-tests.md) |
 | Change the build, CI, SonarQube, signing or the Maven Central bundle | [Build, CI and quality analysis](operations/build-and-ci.md) |

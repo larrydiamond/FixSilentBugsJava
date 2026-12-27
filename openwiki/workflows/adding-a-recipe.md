@@ -12,14 +12,16 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-4b84f771f39da8553834e2f1
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java
+  - id: openwiki-source-753609f27196c06f51036e0f
+    resource: repo://src/main/java/com/ldiamond/fixsilentbugs/RegexLiterals.java
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
   - id: openwiki-source-73ef383ebe0087a8d499c07c
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
-generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
+generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-25T21:32:02.665Z
+    at: 2026-12-27T02:25:51.205Z
 ---
 
 # Adding or changing a recipe
@@ -62,6 +64,9 @@ Add a public `Recipe` subclass in `com.ldiamond.fixsilentbugs`, following the [c
   annotation with OpenRewrite's `RemoveAnnotationVisitor` and call `maybeRemoveImport`, as the annotation cleanups do. See [Shared helpers](../architecture/shared-helpers.md).
 - Use `Enclosing` to find the method a `return` belongs to, and `RegexArguments` for `String` methods that take a regular
   expression.
+- For a recipe that rewrites regex literals into an equivalent form, extend `RegexLiterals` and implement only `rewrite`
+  on the parsed `Regex`; the base class finds the calls, reads the flags and checks that the result compiles. See
+  [Regex cleanup recipes](../recipes/regex-cleanup-recipes.md#adding-a-regex-recipe).
 - Make the visitor idempotent: running it on its own output must change nothing.
 
 If an existing rule's annotation list changed, update the matching list in `SpringProxiedAnnotations` (or
@@ -71,7 +76,8 @@ If an existing rule's annotation list changed, update the matching list in `Spri
 
 Add the recipe's fully qualified name to the right group in
 `src/main/resources/META-INF/rewrite/fix-silent-bugs.yml`: a bug-fix group listed under `FixSilentBugs` (or `FixSilentBugs`
-itself), or `CodeCleanups`. A new bug-fix group must be added to `FixSilentBugs`'s `recipeList`; nothing else is. Order
+itself), or `CodeCleanups`. A regex cleanup goes in `SimplifyRegularExpressions`, which `CodeCleanups` runs. A new bug-fix
+group must be added to `FixSilentBugs`'s `recipeList`; nothing else is. Order
 within a group matters when one fix enables another. For example, the visibility recipes run before the self-invocation
 recipe.
 
@@ -115,3 +121,4 @@ npx @finos/calm-cli validate -a calm.json -f pretty
 - [Architecture overview](../architecture/overview.md)
 - [Recipe tests and mutation testing](../testing/recipe-tests.md)
 - [Comparison and value recipes](../recipes/comparison-and-value-recipes.md)
+- [Regex cleanup recipes](../recipes/regex-cleanup-recipes.md)

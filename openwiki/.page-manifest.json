@@ -2,53 +2,53 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/architecture/overview.md": {
-      "pageVersion": "sha256:904061fa72aa87a03dbfa8b9adea244e08e91d28abfd8993739b59053e99ea11",
+      "pageVersion": "sha256:c9b98cb417738ab808eea8eb8c5b301aa16400dbb2cbd5a23e0e833b09491e00",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/architecture/shared-helpers.md": {
+      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
+      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053",
       "pageVersion": "sha256:018fd9b1f7859971d9fd252e602c24960001c5757ce0cfc72dc732b58c692fba",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64"
     },
     "/openwiki/operations/build-and-ci.md": {
+      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
+      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053",
       "pageVersion": "sha256:853687ca685cfac021c731f7b42e61e562564659363df6a57bbc708081302903",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64"
     },
     "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:ab689cb0cd68d80122ca54b75aa18f41c2e81b43fdebb6b475b8c94dd3e70060",
+      "pageVersion": "sha256:b71df38667c0afe61a173b44ce02ba7654a0ff4b7f6c906a539891a5273be676",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/recipes/annotation-cleanup-recipes.md": {
-      "pageVersion": "sha256:54ad75c23d2ec364b0e24cc5287c0c7e995cb56878e9067e13fa61fa303ee6f8",
+      "pageVersion": "sha256:c3fe548f42643e447f304c4a1128cdf9fae27136428a86300bb8020dab464bee",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/recipes/comparison-and-value-recipes.md": {
-      "gitHead": "1bd27937a6febdda63fb6ca0484a1881b8961fab",
-      "sourceFingerprint": "sha256:cc90184e67ad092d8b705c2c7c6c3a945c528e40e2808b6f3970892ae73f332e",
-      "pageVersion": "sha256:f813b3c27ef34a39a279f776f3ce867b3cf9bc08c092e9c84aa5ec6cc29b6c87",
+      "pageVersion": "sha256:acf0c4deff9f78542a34a0ca87829c6ff99a51a119e0514c3a20feead6ba920c",
       "completedBy": "claude-code",
-      "completedRunId": "24de6cb5-227b-42ad-8411-7db4dd948722"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/recipes/concurrency-recipes.md": {
-      "pageVersion": "sha256:597574ebb996c8c1534979870649b67e96f071403527e28348b6ede89317eca1",
+      "pageVersion": "sha256:15f243a330ffa4abe4331b1d7dcef5d815d513e6a9cbd921f4e9d116158543c4",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/recipes/field-modifier-recipes.md": {
       "gitHead": "d680c54333754f5e1084ff5a8b1b5b9c60cca0c6",
@@ -58,18 +58,18 @@
       "completedRunId": "f5a10f8d-ed35-41f2-8ce5-317d1c632b3c"
     },
     "/openwiki/recipes/junit5-recipes.md": {
-      "pageVersion": "sha256:c5b76179f13da19ea50dd0a80fb228834fc6e8f25d593040869ad1cf481323c7",
+      "pageVersion": "sha256:3bd47d8014e89ca7d1bffcec60112a9ad9dd48ca5a492e9cc841ba42516e2eaf",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/recipes/logging-recipes.md": {
-      "pageVersion": "sha256:cc005e51f5b24052d7004f463accdf489b8dd31504c5c83cf248f42a42ec9bd7",
+      "pageVersion": "sha256:be80641121c2fde22ec81c73474cdbc2ca2236846d680e37a022d8ecc436f26d",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/recipes/optional-null-recipe.md": {
       "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
@@ -78,19 +78,26 @@
       "completedBy": "claude-code",
       "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6"
     },
-    "/openwiki/recipes/spring-and-jpa-subclassing-recipes.md": {
-      "pageVersion": "sha256:c9788f0bf8ebc35eef2a618d43a4640bba63733c1b25362a97dc0ec36e7ee3cd",
+    "/openwiki/recipes/regex-cleanup-recipes.md": {
+      "pageVersion": "sha256:434cd45f7a43a979335dc8af03c620ff8ce43827be93c678aa3f39481225159c",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
+    },
+    "/openwiki/recipes/spring-and-jpa-subclassing-recipes.md": {
+      "pageVersion": "sha256:1d9744c3531e954a8f527c503be65b242808c0fd05d5d83c053ed673a89908ac",
+      "completedBy": "claude-code",
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/recipes/spring-proxy-visibility-recipes.md": {
+      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
+      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053",
       "pageVersion": "sha256:8ddc483111a1c75abff8c82fed2b8a4b2437f2e689c3553952665651c0cca845",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64"
     },
     "/openwiki/recipes/spring-self-invocation-recipe.md": {
       "gitHead": "1d0cd0fc65a4ae28da29dac05478e8129bfcad4d",
@@ -100,18 +107,18 @@
       "completedRunId": "f03e551b-9b0d-4db6-af02-e0095e57afe6"
     },
     "/openwiki/testing/recipe-tests.md": {
-      "pageVersion": "sha256:a6e3b041381c1d5b9be629ca1ddc33f6510a8f3ce2460ba5f2bc4c44ab53875a",
+      "pageVersion": "sha256:4b618f9a6d6393fdcf93fa282a4d07efde2530ecaf8b441bf976e5cdbf2b218e",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     },
     "/openwiki/workflows/adding-a-recipe.md": {
-      "pageVersion": "sha256:2a4010724fafeffda598f9ea190e8edb778b2d039568c77e6ef4b1d5e192e4d0",
+      "pageVersion": "sha256:c04a61434ede9fa8b62075e1f11347777fd32b985917d53b99b1dba38273ad98",
       "completedBy": "claude-code",
-      "completedRunId": "3183b46e-0500-4482-9799-80f40a488c64",
-      "gitHead": "3812d89150b3bb34711cc54a23c43f1d4ae8b643",
-      "sourceFingerprint": "sha256:2d0f6f942e8fbb59137d4e3e19ce2029ff00c9103dd856a6809a330dcfe6e053"
+      "completedRunId": "538b6f30-913a-4cef-bcf8-e927237a6b8a",
+      "gitHead": "e572136f27716d3e68a581f6a87617084e00822d",
+      "sourceFingerprint": "sha256:02bfaa56f25d0b36fdcec6677dbfd613e9cd82e501a64c15f5273683f148bfc3"
     }
   }
 }
