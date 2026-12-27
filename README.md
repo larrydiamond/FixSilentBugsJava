@@ -1,6 +1,6 @@
 # FixSilentBugsJava
 
-**We don't warn, we fix**
+**We fix code, not spew warnings**
 
 [![Maven Central Version](https://img.shields.io/maven-central/v/com.ldiamond/fixsilentbugsjava)](https://central.sonatype.com/artifact/com.ldiamond/fixsilentbugsjava)
 [![GitHub Release](https://img.shields.io/github/v/release/larrydiamond/FixSilentBugsJava)](https://github.com/larrydiamond/FixSilentBugsJava/releases)
