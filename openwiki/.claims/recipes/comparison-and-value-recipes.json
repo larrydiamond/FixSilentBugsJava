@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f813b3c27ef34a39a279f776f3ce867b3cf9bc08c092e9c84aa5ec6cc29b6c87",
+  "pageVersion": "sha256:404d046c38934220ae5607f9b917dc243d736e620e08069e704053e58e91df4d",
   "claims": [
     {
       "id": "claim_4d9c59c3127647b280cb0e7edc7becff",
-      "statement": "FixSilentComparisonAndValueBugs runs ten recipes and is itself run by FixSilentBugs.",
+      "statement": "FixSilentComparisonAndValueBugs runs eleven recipes and is itself run by FixSilentBugs.",
       "evidence": [
         {
           "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L19",
           "version": "repo-lines-v1:sha256:6509b37aa788bd3f95a14230b02a983e2338e1549accafaecdd0f768738da809:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyOTcyYjVkNjI2NDNhMjM3MjIwMzRiZDQ3ZGEyMzE0NGExYTYzZDIwZjkyMjAyYjI2N2Y3ODYyMjk5ODViNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxY2RiYzNkMDczZjc3ZjMyMTk5MGQ1MGMzY2E4NDA2MzNlZDY0YzEzYmUzZWI5OTUwYTI2N2QwNjAzZWM3NDEifQ"
         },
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L64-L86",
-          "version": "repo-lines-v1:sha256:28ef4fb1ac9b66a8ac5a66d567873421ecb37c47130603ebbede5915c88d30e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDJmYzcwMDllZWI2MTE3ZDBlNzgyYjY1MjYxOGZmZWVkODMyYTNmMDM0NDIxMmVhZjI0OWIwMzkyZmQ4ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjM0NThjMjM3ZDAwNWU0N2NmMzU5MWU2NDlkMmJkOWI1Yzk1YTQ1YzQ0YmZlYjMwOWM1OTA5Mjg3MDU3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2N2ZkYzg0YjA2ODQxMWJjMWY4ODE5NjdjNDgwZmIwZTc1YWRlY2JhNTkyYjhhODI1YTUyMzcxM2E2ZWQyNGMifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L81-L105",
+          "version": "repo-lines-v1:sha256:074367a64e26c41471d69769d2a4cd827d2f01c25403bdbe7e94991c72e602f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmY2I4MWQ2NWUxMDYyZjU4YmJlYzg3MzIzZDE1NGJkYWM1MzExMGY2NDg1Mjg0NTE2MDVjOTlkNzg3MDYwZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMzkzNzNkMTNlNGY5MjdiMDRjYzVkYWY5OTdmMTkzMzY4OWNiYzRmZGE1Y2RhMWUxM2EzZWJhZmY3ZjQ3ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2N2ZkYzg0YjA2ODQxMWJjMWY4ODE5NjdjNDgwZmIwZTc1YWRlY2JhNTkyYjhhODI1YTUyMzcxM2E2ZWQyNGMifQ"
         }
       ]
     },
@@ -75,8 +75,8 @@
       "statement": "RandomIntegersShouldUseNextInt rewrites an int cast of nextDouble() or nextFloat() times a positive int literal, on a java.util.Random or subclass, into nextInt(bound).",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RandomIntegersShouldUseNextInt.java#L42-L94",
-          "version": "repo-lines-v1:sha256:5b4af38ba7ca35875da5bcdd6dad2a8b502ce6079ed179be475ee348de347e5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RandomIntegersShouldUseNextInt.java#L42-L109",
+          "version": "repo-lines-v1:sha256:ead8d941ee75e85a276dcb5e2addc6e1d34bc77a0173160990839f00d9947a41:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -113,10 +113,24 @@
           "version": "repo-lines-v1:sha256:57cd923fccd3c088d8567a0d25f5e50c10c58a84975db8e93b5651a2c1dcddab:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNWFjNTk5MTg2MGE1ZGUxOTg4NjVlMzQ0ZmNhYmM3YzgzYzdlM2E5ZGZjNWVmZThjODFiODE3ZmVjZTg3MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_b44e690bc0db4aabba675d531f97bcbc",
+      "statement": "CaseInsensitiveRegexShouldUseUnicodeCase changes a regex literal containing a non-ASCII letter by adding Pattern.UNICODE_CASE to a Pattern.compile call whose readable flags include CASE_INSENSITIVE but neither UNICODE_CASE nor UNICODE_CHARACTER_CLASS, and by adding u after i in inline flag groups that turn on i without u or U; text blocks and literals with \\u escapes are left alone.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/CaseInsensitiveRegexShouldUseUnicodeCase.java#L45-L96",
+          "version": "repo-lines-v1:sha256:eda4e523b982ef487c1181e23b8a4972b3fd4684348ed6db22d8a7dd25ee4a42:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RegexSimplificationsTest.java#L237-L292",
+          "version": "repo-lines-v1:sha256:45ceabc8331dafe559d4ca3b1a6f01a7e8be0c01235e1954089f93a8bf1644de:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMTkyN2MzYThiMzBjMTU3YWIxODYzZmY5ZDI3YWI0ZTg1N2E3ZDdhOGJkMzQwYWU2Y2VkNmU0ODYxMDljOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDgyOGEwMzdhYzFjODE1MzViMWQ1NTAwODMyMzIzYmZiYjg2NmEzYTNmODdlN2E2OGMxM2EyYmFlNTZmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-24T03:08:49.838Z"
+    "at": "2026-12-28T15:26:13.735Z"
   }
 }

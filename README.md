@@ -1,10 +1,11 @@
 # FixSilentBugsJava
 
-**We don't warn, we fix**
+**Fix code don't spew warnings**
 
 [![Maven Central Version](https://img.shields.io/maven-central/v/com.ldiamond/fixsilentbugsjava)](https://central.sonatype.com/artifact/com.ldiamond/fixsilentbugsjava)
 [![GitHub Release](https://img.shields.io/github/v/release/larrydiamond/FixSilentBugsJava)](https://github.com/larrydiamond/FixSilentBugsJava/releases)
 [![GitHub License](https://img.shields.io/github/license/larrydiamond/FixSilentBugsJava)](https://github.com/larrydiamond/FixSilentBugsJava/blob/main/LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=bugs)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 [![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
 [![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=larrydiamond_FixSilentBugsJava&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=larrydiamond_FixSilentBugsJava)
@@ -39,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    rewrite("com.ldiamond:fixsilentbugsjava:3.0.0")
+    rewrite("com.ldiamond:fixsilentbugsjava:4.0.0")
 }
 
 rewrite {
@@ -53,7 +54,7 @@ Then run `./gradlew rewriteDryRun` to preview the changes, or `./gradlew rewrite
 
 ```
 mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
-  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:3.0.0 \
+  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:4.0.0 \
   -Drewrite.activeRecipes=com.ldiamond.fixsilentbugs.FixSilentBugs
 ```
 
@@ -102,6 +103,7 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `CreatedExceptionsShouldBeThrown` | Adds the missing `throw` to a statement that only creates a `RuntimeException` or `Error` | Sonar `S3984` |
 | `RandomIntegersShouldUseNextInt` | Replaces `(int) (random.nextDouble() * 6)` with `random.nextInt(6)` | Sonar `S2140` |
 | `HardCodedMathConstantsShouldUseMathFields` | Replaces `3.14`, `3.14159`, `2.718` and other cut-short π and e with `Math.PI` and `Math.E` | Sonar `S9133` |
+| `CaseInsensitiveRegexShouldUseUnicodeCase` | Adds `UNICODE_CASE` (or `u` to `(?i)`) when a case-insensitive regex contains non-ASCII letters | Sonar `S5866` |
 
 `CodeCleanups` is a separate group of cleanups rather than bug fixes, so `FixSilentBugs` does not run it:
 
@@ -112,6 +114,16 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `PublicStaticFieldsShouldBeFinal` | Makes `public static` fields `final` when nothing in the repository reassigns them | A `public static` field that isn't `final` is a global variable any code can overwrite |
 | `RemoveResponseBodyInRestController` | Removes `@ResponseBody` from `@RestController` classes and their methods | Sonar `S6837` |
 | `BeanValidationConstraintsShouldNotBeOnStaticFields` | Removes `@NotNull`, `@Valid` and other Bean Validation constraints from static fields, which are never validated | Sonar `S8954` |
+| **`SimplifyRegularExpressions`** (group) | | |
+| `RedundantRegexQuantifiersShouldBeRemoved` | Removes `{1}` and `{1,1}` | Sonar `S6396` |
+| `RegexQuantifiersAndClassesShouldBeConcise` | Uses `*`, `+`, `?`, `{n}`, `\d`, `\D`, `\w` and `\W` for their long forms | Sonar `S6353` |
+| `SingleCharacterClassesShouldBeReplaced` | Replaces `[a]` with `a` and `[.]` with `\.` | Sonar `S6397` |
+| `SuperfluousNonCapturingGroupsShouldBeRemoved` | Removes `(?:...)` groups that group nothing | Sonar `S6395` |
+| `EmptyRegexGroupsShouldBeRemoved` | Removes empty `(?:)` groups | Sonar `S6331` |
+| `DuplicateCharactersInRegexClassesShouldBeRemoved` | Removes characters a class already holds, as in `[aab]` or `[0-95]` | Sonar `S5869` |
+| `SingleCharacterAlternationsShouldBeClasses` | Replaces `a\|b\|c` with `[abc]` | Sonar `S6035` |
+| `RepeatedRegexSpacesShouldUseQuantifier` | Replaces several spaces in a row with ` {n}` | Sonar `S6326` |
+| `RedundantRegexAlternativesShouldBeRemoved` | Removes an alternative that repeats an earlier one, as in `cat\|dog\|cat` | Sonar `S5855` |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
@@ -855,6 +867,22 @@ double area = Math.PI * r * r;
 A `double` literal counts when its digits are the start of π (at least `3.14`) or of e (at least `2.718`). Rounded
 values such as `3.1416` and `float` literals are left alone.
 
+### `CaseInsensitiveRegexShouldUseUnicodeCase`
+
+Before:
+
+```java
+Pattern city = Pattern.compile("zürich", Pattern.CASE_INSENSITIVE);   // doesn't match "ZÜRICH"
+```
+
+After:
+
+```java
+Pattern city = Pattern.compile("zürich", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+```
+
+Inline flags are fixed the same way: `(?i)` becomes `(?iu)`. ASCII-only regexes are left alone.
+
 ### `RemovePrintStackTraceOfLoggedException`
 
 Before:
@@ -956,6 +984,29 @@ private static String region;
 
 Covers the Jakarta and javax `constraints` packages, Hibernate Validator's constraints, and `@Valid`.
 
+### `SimplifyRegularExpressions`
+
+The nine regex cleanups each make one kind of change. Together:
+
+| Before | After | Recipe |
+|---|---|---|
+| `"ab{1}c"` | `"abc"` | `RedundantRegexQuantifiersShouldBeRemoved` |
+| `"[0-9]{1,}"` | `"\\d+"` | `RegexQuantifiersAndClassesShouldBeConcise` |
+| `"[.]"` | `"\\."` | `SingleCharacterClassesShouldBeReplaced` |
+| `"(?:abc)def"` | `"abcdef"` | `SuperfluousNonCapturingGroupsShouldBeRemoved` |
+| `"a(?:)b"` | `"ab"` | `EmptyRegexGroupsShouldBeRemoved` |
+| `"[0-95]"` | `"[0-9]"` | `DuplicateCharactersInRegexClassesShouldBeRemoved` |
+| `"x(?:y\|z)+"` | `"x[yz]+"` | `SingleCharacterAlternationsShouldBeClasses` |
+| `"a   b"` | `"a {3}b"` | `RepeatedRegexSpacesShouldUseQuantifier` |
+| `"cat\|dog\|cat"` | `"cat\|dog"` | `RedundantRegexAlternativesShouldBeRemoved` |
+
+Only string literals passed to `Pattern.compile`, `Pattern.matches`, `String.matches`, `split`, `replaceAll` and
+`replaceFirst` are changed. The recipes leave a regex alone when it uses syntax they don't parse (such as `\Q...\E`,
+hexadecimal or Unicode escapes, or nested and intersected classes), the `LITERAL` or `COMMENTS` flag, or flags that
+aren't `Pattern` constants. They also leave alone any change that would renumber capturing groups or merge a back
+reference with a following digit. Every rewritten regex is checked to compile, and every rewritten character class is
+checked to match exactly the same characters as before.
+
 ## Code cleanup rules that OpenRewrite already fixes
 
 These code cleanup rules already have an OpenRewrite recipe, so this project does not repeat them:
@@ -1001,3 +1052,6 @@ We have done this intentionally to ease use of this project.
 For any inquiries or support, feel free to contact us at ldiamond AT ldiamond DOT com.   
 
 This project is not owned by Moderne (the owner of OpenRewrite) nor do we own Moderne.   They don't yet know we exist.   No ownership relationship or management relationship exists.
+
+## Copyright
+Copyright 2026, 2027 Larry Diamond.   All rights reserved

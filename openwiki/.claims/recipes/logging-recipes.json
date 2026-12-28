@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cc005e51f5b24052d7004f463accdf489b8dd31504c5c83cf248f42a42ec9bd7",
+  "pageVersion": "sha256:be80641121c2fde22ec81c73474cdbc2ca2236846d680e37a022d8ecc436f26d",
   "claims": [
     {
       "id": "claim_f59086d2e5524440ac2e380bc17ce48b",
@@ -41,8 +41,8 @@
       "statement": "CatchBlockErrorLogsMustIncludeException belongs to FixSilentBugs while RemovePrintStackTraceOfLoggedException belongs to CodeCleanups.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L121",
-          "version": "repo-lines-v1:sha256:b4c6749b301d1d7dd35c47769b52c3593e7c86e1b45d4260ff851393f96204c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3M2FiYjU3ZGU5MGVlOWQ4OWVkYWZjNTE0Nzk0MjQzZmVhMDljMzliMWM0NTA2YmQ1ZTQwNWNjNzY1MTJhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MzU2M2M4MDFmOGY2ZTBmNzlmMTc5ZGJiMmIxYjMyMjc5ZmIxN2FhMjkwMjUwMTAyNDE4MWM1ZmI5ZGY2ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L124",
+          "version": "repo-lines-v1:sha256:7e96169ec9033e1eb4610a3cd7226d73c8eb8d461efac46fee7e9e663bce6597:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YzUzN2ZiYWJlZDdlZWRhZDFmOWE1NzkxM2JkNDhhOGJhMWJkMjk0YmNlNGVkYzRhODI4NzlmZDg1M2UyNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U4MmRjNGI3NzUxOGQwZDE5MmY3M2ViOGMwMGViOGYzMjk4N2Q4NmJkMmQ3ZTgyMmMzZjg5NjI0OTI0ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2VmNWVhMDA4ZjIwMjUyNDdkNjc4OWJmMmVlMzVkMGFjNWNmZGI2Y2Q1MmFjNDE4ZTZkYjA4ZjkzNDdhMDgifQ"
         },
         {
           "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L13-L19",
@@ -53,6 +53,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-25T21:32:02.665Z"
+    "at": "2026-12-27T02:25:51.205Z"
   }
 }

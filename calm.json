@@ -35,7 +35,7 @@
       "unique-id": "composite-recipes",
       "node-type": "service",
       "name": "Composite recipes",
-      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs every bug fix, FixSilentJUnit5Bugs, FixSilentSpringProxyBugs, FixSilentConcurrencyBugs and FixSilentComparisonAndValueBugs run one group, and CodeCleanups runs the cleanups that are not bug fixes. They are the names consumers activate."
+      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs every bug fix, FixSilentJUnit5Bugs, FixSilentSpringProxyBugs, FixSilentConcurrencyBugs and FixSilentComparisonAndValueBugs run one group, CodeCleanups runs the cleanups that are not bug fixes, and SimplifyRegularExpressions runs the regex cleanups on their own. They are the names consumers activate."
     },
     {
       "unique-id": "junit5-recipes",
@@ -74,10 +74,16 @@
       "description": "RemoveResponseBodyInRestController and BeanValidationConstraintsShouldNotBeOnStaticFields remove annotations that have no effect where they are. Cleanups rather than bug fixes."
     },
     {
+      "unique-id": "regex-cleanup-recipes",
+      "node-type": "service",
+      "name": "Regex cleanup recipes",
+      "description": "Nine recipes that rewrite regex string literals into simpler forms that match the same text, built on a small regex parser that leaves alone any regex it does not fully understand. Each rewrite is checked to compile, and rewritten character classes are checked character by character to match the same characters. Cleanups rather than bug fixes."
+    },
+    {
       "unique-id": "comparison-and-value-recipes",
       "node-type": "service",
       "name": "Comparison and value recipes",
-      "description": "Ten recipes for SonarQube Java rules whose code compiles and usually works but gives wrong answers for some inputs, such as compareTo results checked for exactly 1 or -1, BigDecimal compared with equals, \".\" used as a regular expression and exceptions created without throw. Each fix changes behaviour on purpose, to what the code evidently meant."
+      "description": "Eleven recipes for SonarQube Java rules whose code compiles and usually works but gives wrong answers for some inputs, such as compareTo results checked for exactly 1 or -1, BigDecimal compared with equals, \".\" used as a regular expression and exceptions created without throw. Each fix changes behaviour on purpose, to what the code evidently meant."
     },
     {
       "unique-id": "field-modifier-recipes",
@@ -138,7 +144,8 @@
             "logging-recipes",
             "field-modifier-recipes",
             "comparison-and-value-recipes",
-            "annotation-cleanup-recipes"
+            "annotation-cleanup-recipes",
+            "regex-cleanup-recipes"
           ]
         }
       }
@@ -212,6 +219,16 @@
         }
       },
       "description": "CodeCleanups runs the annotation cleanup recipes."
+    },
+    {
+      "unique-id": "composite-runs-regex-cleanup-recipes",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "regex-cleanup-recipes" }
+        }
+      },
+      "description": "SimplifyRegularExpressions, and CodeCleanups through it, run the regex cleanup recipes."
     },
     {
       "unique-id": "composite-runs-comparison-and-value-recipes",

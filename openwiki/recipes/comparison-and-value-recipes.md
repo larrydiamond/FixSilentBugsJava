@@ -1,13 +1,15 @@
 ---
 type: recipe-family
 title: Comparison and value recipes
-description: The FixSilentComparisonAndValueBugs group, ten recipes that each fix one SonarQube Java rule about code that compiles and usually works but gives wrong answers for some inputs; what each matches, what it leaves alone, and the behaviour each fix changes on purpose.
+description: The FixSilentComparisonAndValueBugs group, eleven recipes that each fix one SonarQube Java rule about code that compiles and usually works but gives wrong answers for some inputs; what each matches, what it leaves alone, and the behaviour each fix changes on purpose.
 tags: [recipes, sonarqube, rspec, comparisons, regex, bugs]
 sources:
   - id: openwiki-source-5a7023311b8e75aef3e9bc91
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/BareDotShouldNotBeUsedAsRegex.java
   - id: openwiki-source-d0fde33e0565280ceaf11c88
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/BigDecimalEqualsShouldBeCompareTo.java
+  - id: openwiki-source-c8efde294ba13b8e0ebc4daa
+    resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CaseInsensitiveRegexShouldUseUnicodeCase.java
   - id: openwiki-source-4b84f771f39da8553834e2f1
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java
   - id: openwiki-source-75fa61aa58e448a6b95ee9ec
@@ -28,15 +30,17 @@ sources:
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/ToStringShouldNotReturnNull.java
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-24T00:21:10.444Z" }
+  - id: openwiki-source-db5cf93e7e469cf1c39bce35
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/RegexSimplificationsTest.java
+generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-24T03:08:49.838Z
+    at: 2026-12-28T15:26:13.735Z
 ---
 
 # Comparison and value recipes
 
-`FixSilentComparisonAndValueBugs`, in `META-INF/rewrite/fix-silent-bugs.yml`, runs ten recipes. `FixSilentBugs` runs the
+`FixSilentComparisonAndValueBugs`, in `META-INF/rewrite/fix-silent-bugs.yml`, runs eleven recipes. `FixSilentBugs` runs the
 group, so a consumer who activates the top-level recipe gets all of them. Each recipe fixes one
 [SonarQube Java rule](https://rules.sonarsource.com/java/) that had no OpenRewrite or Moderne recipe, and returns that
 rule's id, such as `RSPEC-S2200`, from `getTags`.
@@ -46,7 +50,7 @@ that returns -2, a `BigDecimal` with a different scale, a Windows file separator
 **changes behaviour on purpose**, to what the code evidently meant. That is the difference from the cleanups in
 `CodeCleanups`, which never change what the code does.
 
-None of the ten has a `UsesType` or `UsesMethod` precondition. Each checks the method, type or literal at the node it
+None of the eleven has a `UsesType` or `UsesMethod` precondition. Each checks the method, type or literal at the node it
 visits, using OpenRewrite type attribution, so a project's own class named `Random` or `BigDecimal` is not touched.
 
 ## Comparisons
@@ -111,6 +115,7 @@ alone.
 |---|---|---|---|
 | `BareDotShouldNotBeUsedAsRegex` | S9353 | The literal `"."` as the first argument of `String.split`, `replaceAll` or `replaceFirst` | `"\\."` |
 | `PipeAndFileSeparatorShouldBeQuotedInRegex` | S2639 | The literal `"\|"`, or `File.separator` on its own, as the first argument of the same methods | `"\\|"`, or `Pattern.quote(File.separator)` with an import of `java.util.regex.Pattern` |
+| `CaseInsensitiveRegexShouldUseUnicodeCase` | S5866 | A regex string literal containing a letter outside ASCII, passed to `Pattern.compile`, `Pattern.matches`, `String.matches`, `split`, `replaceAll` or `replaceFirst`, that is case-insensitive through `CASE_INSENSITIVE` or an inline `(?i)` | Adds `\| Pattern.UNICODE_CASE` to the flags, or `u` after the `i` of each inline flag group |
 
 `"."` matches any character, so `"a.b.c".split(".")` returns an empty array. `"|"` is an empty alternation, so
 `split("|")` splits between every character. `File.separator` is `"\"` on Windows, an incomplete escape: the code works on
@@ -119,17 +124,25 @@ methods and for building the escaped literal (see [Shared helpers](../architectu
 `String.replace` and `contains` take plain text, so they are never changed. `File.separator` is only quoted when it is the
 whole argument; inside a concatenation it is left alone.
 
+Without `UNICODE_CASE`, `CASE_INSENSITIVE` folds only ASCII letters, so `Pattern.compile("café", CASE_INSENSITIVE)`
+matches `CAFé` but not `CAFÉ`. `CaseInsensitiveRegexShouldUseUnicodeCase` uses the call list and
+flag reading of `RegexLiterals`, the base of the [regex cleanup recipes](regex-cleanup-recipes.md), but is not a cleanup:
+it changes what the regex matches. Flags it can't read, `UNICODE_CASE` or `UNICODE_CHARACTER_CLASS` already set, text
+blocks and literals written with `\u` escapes are left alone.
+
 ## Tests
 
-The recipes are tested in three classes, each with positive cases and a test of what must be left alone:
+The recipes are tested in four classes, each with positive cases and a test of what must be left alone:
 
 - **`ComparisonsTest`:** both `compareTo` recipes and `BigDecimalEqualsShouldBeCompareTo`, including `compare` in a
   `Comparator`, a statically imported `MIN_VALUE`, `MIN_VALUE` in a ternary, `Objects.equals` and `equals` on other types.
 - **`ValuesTest`:** the five value recipes, including `Map.of` keys repeated with different values, `List.of`,
   `Set.of(array)`, repeated method calls, checked exceptions, anonymous exception subclasses, statements followed by
   others, variable bounds, a `long` cast, and rounded or `float` constants.
-- **`RegexArgumentsTest`:** the two regular-expression recipes, including already escaped patterns, `String.replace`,
-  and `File.pathSeparator`.
+- **`RegexArgumentsTest`:** `BareDotShouldNotBeUsedAsRegex` and `PipeAndFileSeparatorShouldBeQuotedInRegex`, including
+  already escaped patterns, `String.replace`, and `File.pathSeparator`.
+- **`RegexSimplificationsTest`:** `CaseInsensitiveRegexShouldUseUnicodeCase`, including inline flags and regexes that
+  are ASCII-only or already Unicode-aware, alongside the regex cleanup recipes.
 
 No test runs the `FixSilentComparisonAndValueBugs` composite itself. See [Recipe tests](../testing/recipe-tests.md).
 
@@ -137,5 +150,6 @@ No test runs the `FixSilentComparisonAndValueBugs` composite itself. See [Recipe
 
 - [Architecture overview](../architecture/overview.md)
 - [Shared helpers](../architecture/shared-helpers.md)
+- [Regex cleanup recipes](regex-cleanup-recipes.md)
 - [Recipe tests and mutation testing](../testing/recipe-tests.md)
 - [Adding or changing a recipe](../workflows/adding-a-recipe.md)

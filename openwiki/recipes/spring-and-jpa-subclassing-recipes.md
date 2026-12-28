@@ -3,9 +3,6 @@ type: recipe-family
 title: Spring and JPA subclassing and rollback recipes
 description: The four SonarQube recipes in FixSilentSpringProxyBugs, RequestMappingMethodsMustNotBePrivate (S3751), ConfigurationClassesMustNotBeFinal (S9021), JpaEntitiesMustNotBeFinal (S8947) and TransactionalMethodsShouldRollBackForCheckedExceptions (S8989); what each changes, what it leaves alone, and how the rollback recipe edits the annotation.
 tags: [recipes, spring, jpa, hibernate, transactions, proxies, sonarqube]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-25T21:32:02.665Z
 sources:
   - id: openwiki-source-32baeef83a3f6dcaa20de319
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/ConfigurationClassesMustNotBeFinal.java
@@ -20,6 +17,9 @@ sources:
   - id: openwiki-source-a92d6748f9dcc649bf585f45
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java
 generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-27T02:25:51.205Z
 ---
 
 # Spring and JPA subclassing and rollback recipes

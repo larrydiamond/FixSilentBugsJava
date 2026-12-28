@@ -3,9 +3,6 @@ type: recipe-family
 title: Annotation cleanup recipes
 description: RemoveResponseBodyInRestController (SonarQube S6837) and BeanValidationConstraintsShouldNotBeOnStaticFields (S8954), the CodeCleanups recipes that remove annotations with no effect where they are written.
 tags: [recipes, annotations, spring, bean-validation, cleanup, sonarqube]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-25T21:32:02.665Z
 sources:
   - id: openwiki-source-aa917c379db25ec3b522487e
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/BeanValidationConstraintsShouldNotBeOnStaticFields.java
@@ -15,7 +12,10 @@ sources:
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
   - id: openwiki-source-a92d6748f9dcc649bf585f45
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java
-generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
+generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-27T02:25:51.205Z
 ---
 
 # Annotation cleanup recipes
@@ -58,7 +58,7 @@ each recipe's single RSPEC tag.
 
 ## Related pages
 
-- [Field modifier recipes](field-modifier-recipes.md), the other `CodeCleanups` recipes
+- [Field modifier recipes](field-modifier-recipes.md) and [Regex cleanup recipes](regex-cleanup-recipes.md), the other `CodeCleanups` recipes
 - [Logging recipes](logging-recipes.md)
 - [Spring and JPA subclassing and rollback recipes](spring-and-jpa-subclassing-recipes.md)
 - [Shared helpers](../architecture/shared-helpers.md)

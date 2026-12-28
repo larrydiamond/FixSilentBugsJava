@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:597574ebb996c8c1534979870649b67e96f071403527e28348b6ede89317eca1",
+  "pageVersion": "sha256:15f243a330ffa4abe4331b1d7dcef5d815d513e6a9cbd921f4e9d116158543c4",
   "claims": [
     {
       "id": "claim_05b86fccfadb4a3e94048a353f3df919",
@@ -71,8 +71,8 @@
       "statement": "VolatileCompoundOperationsShouldUseAtomics converts only private, volatile, non-final, unannotated int or long fields declared alone that are updated with ++, --, += or -= and never used with another compound operator or assigned inside a larger expression.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/VolatileCompoundOperationsShouldUseAtomics.java#L67-L118",
-          "version": "repo-lines-v1:sha256:931fb8be03c225cd19f178dcf42d9e65780bb893b7e5d491745648b8ca8b7aab:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MDg4M2RjYzQ1NWNiNGUwODk3NDkxNzMwZmVhYmQzOWM3MTRhYTRmYTUzZTc4MzA1YThkN2ViMWQyZjYxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5YjhkYTZlNWYyMGQzNzI3ZDI4NmY0OTMxNWU1YmYwMTY5ZjVkM2UzMDgzZTYxNTZmMjMyYzVkYTRkNTZjMzcifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/VolatileCompoundOperationsShouldUseAtomics.java#L72-L151",
+          "version": "repo-lines-v1:sha256:98bad50d8d2c142d3a0007d524ed181afa6d2b21c2851b8e44b8ade2145a706b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjOGIzNDYwNjkxZmYxYjBkMDI4MWViOGM0OTJkYTdjNmFkOWI1NDk3YjA3ZjU3OTcxNWYxY2ExMWMwYjE1MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5MDc3MDkzOTliNzEyYzZhNDcxYTg4MmYzMjE5N2RmZDA0ZDM5YTE0ODgyNWYyNjhiMTIxYzg1MjNhYTQxMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlNTI4YTE0MDEwM2I4MjFiNzNhNTYwZDhiOGMyY2QyOTVhNmY0NDgxNzhmMWU2ZGRiNzQ5ZjNmMmEwOTY5NjUifQ"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SynchronizationTest.java#L87-L117",
@@ -85,7 +85,7 @@
       "statement": "VolatileCompoundOperationsShouldUseAtomics rewrites increments and decrements to incrementAndGet, getAndIncrement, decrementAndGet and getAndDecrement, += and -= to addAndGet, plain assignment to set and reads to get, and redeclares the field final without volatile.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/VolatileCompoundOperationsShouldUseAtomics.java#L137-L255",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/VolatileCompoundOperationsShouldUseAtomics.java#L171-L289",
           "version": "repo-lines-v1:sha256:ef1c753ea887219b9a7f5b1a80c06354b43cc58aa2cdac9af9034bb70753757a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2OTkwYjIzZTU3OTI5OGFiNmQwYjgyMTQ0MGY4NjI0ZWRiY2VjZDgxOGM4NTI5ZDFjNzc3N2NkODE3YjE4NzBlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlNmIwNDQ5MTQ2OTcyMmU4MzYzYTk0ZTQwNDQ1MzhlMDEzYTJhMjE3ZTM2YjFlNTY4YmE2MGFjYjdiNGM4ZjJlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiYjYxMTVhMDczNTJkOTFlMzQ5NTFlNGJkMWU5MDc0M2VlNzEwOTJmZDMzMmZhODhmYzkzNThmMGU0MGQ3MGU3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MiwiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzNzk0ZDAyYTgxMjE5NDRkMTc2ZDI2NWU5YmI5Y2M1OWY2YWI4OTBiY2FkZjhhZWZkZWJkYmJiNGYyZWE4NDQ0In0"
         }
       ]
@@ -95,12 +95,16 @@
       "statement": "DoubleCheckedLockingShouldAssignLast replaces the field assignment inside the inner null check with a local variable, renames later uses to that local, and appends the field assignment as the last statement; it leaves blocks alone when a return, throw, break, continue, lambda or reassignment of the field follows the assignment, or when nothing after it uses the field.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingShouldAssignLast.java#L164-L217",
-          "version": "repo-lines-v1:sha256:631afb03f1dca58226717ad45fa21c2d81ffdbbb2fef3a0472c3d9f29939b6e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkOTc5NzZhMzdkMmU1NGRlYTNmNGY3NzkwZGZiNmNiMjcyZjJiZTk0ZWY3NTU0ZjA1YjYyMTkxYTFkNTljNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NjY3MDlmMjgwYjJkZGEzMzk3NDQwOGMzODNiZjMwOGIyZTcxOGM3YTc2YmVjY2Y4MjhjNjUxYjZlNWYxZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYWQ5ZTQ4ZDZmNmFjNTM1YmQ3M2YwOGZhMjJjZDA0ODFlZTE2ODU2M2Y4NDkzNjIyYjRhMWM5ZTE2YjIyZmUifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingShouldAssignLast.java#L153-L205",
+          "version": "repo-lines-v1:sha256:9d81663ec8e9e977236a4bc409cf60e198020c7624cedaaab99bce5e0a512724:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMzc1NmJlZWZlYzg0YzAyMjBiNDk2MmRiNzMzN2Q2MTA3YWRjZTkzMTA0ZjJiOGYwMDI3Njc2ZjUwZDU3Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YmU2YzdkZGVlZDc0OTBiZmEwZjNjNmJlMzEyOGU4ZmI3YmExZDIzYzFhMmVhMzdjM2UyZjE0NTJlMWVlMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1Y2I0YWFlNjlmYmVjNjY4MDNiZDJjYjViYjYxNTM1ZDNlZGU5N2RmODI2ZGFkNTI2M2U2Y2FiMjg5ZDMwMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxYTkyYWRiMTIwYTY1YTQzYzViOGRjMmEyNDY0NDlmNmRiM2U4NjMzODFmZThjYjg3ZDAwOWE0NWRlZDZjMjkifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingShouldAssignLast.java#L53-L115",
-          "version": "repo-lines-v1:sha256:405237226f89db72956f95e14a036f42dd4542ac9c1f2f3646b7a4a374b85415:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNGQ3MDY5ZDRmN2NjOTYyZTA4MTA0M2Q4ODk2NzU1OGVmNzI5OGY4NjkzM2U3NmQ3ZGY2YzRlYmQ1NDEzMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMGYxYmE1YWE5MDgwNjIwZjg2NmVhNWFjYzg2OTA4ZDM1MmExZTQyZDEyMzBiODk1ZDMwNjc1ZmFkZDkwNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MDg4M2RjYzQ1NWNiNGUwODk3NDkxNzMwZmVhYmQzOWM3MTRhYTRmYTUzZTc4MzA1YThkN2ViMWQyZjYxZmYifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingShouldAssignLast.java#L228-L257",
+          "version": "repo-lines-v1:sha256:e2baa6af3b16f36e79fd776242320837c9e2b1522d85473c1a6e466cfaad6208:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYWQ5ZTQ4ZDZmNmFjNTM1YmQ3M2YwOGZhMjJjZDA0ODFlZTE2ODU2M2Y4NDkzNjIyYjRhMWM5ZTE2YjIyZmUifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingShouldAssignLast.java#L54-L94",
+          "version": "repo-lines-v1:sha256:95115afff80dffeb5245a56625babc7abc9b16e856b7cdf5a6c36148bf7936f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlM2VmOTQ0NjY3YTRmNDI5NWE0YzVkZjU2MWYzZDZmZTBiMzJiOGQ4NjQwYWJlMjJiNmFjMThjYjNiZTlkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNmMzM2E2MTM1OTNlNmJkMGMxMWU0ZDUxZmIxNGIyNmNkZmIyZTFkNzU1MDU4OWIwMDk5MGFmZTY3ZDU2ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyY2RiZWU3OTc0YTcxMjQwZWJhOTlhOTdmMjVhNjIyYzkyMDI5YmVlYjU3N2JhZGYxMDhiOTg3ZWI1YzI4Y2YifQ"
         }
       ]
     },
@@ -119,8 +123,8 @@
       "statement": "GettersAndSettersShouldBeSynchronizedInPairs makes the other accessor synchronized only when a simple single-statement getter and setter of the same field differ in whether they are synchronized.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/GettersAndSettersShouldBeSynchronizedInPairs.java#L44-L111",
-          "version": "repo-lines-v1:sha256:63d49a7f5ce7e4e380801358cb7c0610c09ce37c22e73f6a40993f27ffd39114:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZDQzMTk0NzlhZTI2NjI0ZDc2OGY1NmJjYzQ1YzllZjNiMjYzMDVhMjAwNmFlZGI3N2ZjMTFmN2I4Y2E4MmEifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/GettersAndSettersShouldBeSynchronizedInPairs.java#L45-L128",
+          "version": "repo-lines-v1:sha256:812b7cd675874260cd53aed247b3f6a90219163ebb89b51e93505571eeef9c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNDE3ZjU4MzE3OTdiMzVkZjEzNzEyZmZkZWY3Y2QzMTM5YTUxY2MzZjc1MTYxN2FiNTM1YTk3ZjQxZTUwNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZDQzMTk0NzlhZTI2NjI0ZDc2OGY1NmJjYzQ1YzllZjNiMjYzMDVhMjAwNmFlZGI3N2ZjMTFmN2I4Y2E4MmEifQ"
         }
       ]
     },
@@ -129,7 +133,7 @@
       "statement": "ReadObjectShouldNotBeSynchronized removes synchronized only from readObject methods with a single java.io.ObjectInputStream parameter.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ReadObjectShouldNotBeSynchronized.java#L35-L55",
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ReadObjectShouldNotBeSynchronized.java#L29-L49",
           "version": "repo-lines-v1:sha256:bd4924d85722f71595c9462d88c593bf3f1e18e9ee15248c818cb58d7a9346fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3YTA1YzJjMTRkNjFmODMxYzFmNmNiYTBhYjliOWNjNjc0MDQzMjFkN2E3Y2RmZjg4ZDYzZWZkZDAzYTQ1ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
@@ -139,8 +143,8 @@
       "statement": "ScheduledThreadPoolMaximumSizeShouldNotBeSet deletes setMaximumPoolSize statements whose receiver is a ScheduledThreadPoolExecutor and keeps the call on a plain ThreadPoolExecutor.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ScheduledThreadPoolMaximumSizeShouldNotBeSet.java#L41-L56",
-          "version": "repo-lines-v1:sha256:6589a1a659061af6f24f0bf316c825efb8da8dca3283718f4fceea7143fa0274:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5N2VlNTVjZGY3M2E3NTE5ZWY3MzY5MWU2YjVlZDZhMWEyZDVmZjI2M2UyM2Y4NTBjMWZkMmY0Mjg5NmE2OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ScheduledThreadPoolMaximumSizeShouldNotBeSet.java#L36-L57",
+          "version": "repo-lines-v1:sha256:4c6352f03276e5198b6fb2580273951f2e2c2b785e5cfa66cc7fd95f480ee3ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5N2VlNTVjZGY3M2E3NTE5ZWY3MzY5MWU2YjVlZDZhMWEyZDVmZjI2M2UyM2Y4NTBjMWZkMmY0Mjg5NmE2OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SynchronizationTest.java#L602-L633",
@@ -151,6 +155,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-25T21:32:02.665Z"
+    "at": "2026-12-27T02:25:51.205Z"
   }
 }
