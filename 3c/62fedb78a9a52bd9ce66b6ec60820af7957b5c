@@ -1,0 +1,21 @@
+openwiki/.last-update.json
+  s_e10a1c23b595ea::t_28dbd51d6ef3d9 2,4
+openwiki/.page-manifest.json
+  s_e10a1c23b595ea::t_18eb5f9538a2bb 19-20,23,40-41,44,82-83,86,110-111,114,117-118,121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3c62fedb78a9a52bd9ce66b6ec60820af7957b5c",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "unknown"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
