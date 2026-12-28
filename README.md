@@ -1051,3 +1051,6 @@ We have done this intentionally to ease use of this project.
 For any inquiries or support, feel free to contact us at ldiamond AT ldiamond DOT com.   
 
 This project is not owned by Moderne (the owner of OpenRewrite) nor do we own Moderne.   They don't yet know we exist.   No ownership relationship or management relationship exists.
+
+## Copyright
+Copyright 2026, 2027 Larry Diamond.   All rights reserved
