@@ -1,0 +1,21 @@
+build.gradle.kts
+  s_e10a1c23b595ea::t_e4e0cd677bbb18 11
+README.md
+  s_e10a1c23b595ea::t_e4e0cd677bbb18 42,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed137dd090f61f24091118a0f5fbd815d9a8ea0c",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
