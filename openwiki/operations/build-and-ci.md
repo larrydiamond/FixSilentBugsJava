@@ -12,10 +12,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-e620d7484b72a53c7fa812cd
     resource: repo://settings.gradle.kts
-generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
+generated: { by: "claude-code", at: "2026-12-28T15:26:13.735Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-25T21:32:02.665Z
+    at: 2026-12-28T15:26:13.735Z
 ---
 
 # Build, CI and quality analysis
@@ -56,7 +56,7 @@ See [Recipe tests and mutation testing](../testing/recipe-tests.md).
 requires: name, description, URL, the Apache 2.0 licence, developer and SCM details.
 
 The library is published on Maven Central as `com.ldiamond:fixsilentbugsjava`, and consumers resolve it from there. The
-build version is `3.0.0`, set in `build.gradle.kts` and repeated in the README's Gradle and Maven snippets.
+build version is `4.0.0`, set in `build.gradle.kts` and repeated in the README's Gradle and Maven snippets.
 `./gradlew publishToMavenLocal` installs a build into `~/.m2` for trying unreleased changes in a consumer build that adds
 `mavenLocal()`. For a release the build prepares a Central Portal bundle rather than publishing directly:
 

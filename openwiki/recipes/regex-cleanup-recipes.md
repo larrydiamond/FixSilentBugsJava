@@ -3,9 +3,6 @@ type: recipe-family
 title: Regex cleanup recipes
 description: The SimplifyRegularExpressions group, nine SonarQube cleanup recipes that rewrite regex string literals into simpler forms matching the same text; how the RegexLiterals base class finds and rewrites literals, how the Regex parser refuses syntax it does not understand, and the checks that keep every rewrite equivalent.
 tags: [recipes, sonarqube, rspec, regex, cleanup]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-27T02:25:51.205Z
 sources:
   - id: openwiki-source-ea9450ac321e88c03bcf8804
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/DuplicateCharactersInRegexClassesShouldBeRemoved.java
@@ -29,7 +26,10 @@ sources:
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/RegexParserTest.java
   - id: openwiki-source-db5cf93e7e469cf1c39bce35
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/RegexSimplificationsTest.java
-generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
+generated: { by: "claude-code", at: "2026-12-28T15:26:13.735Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-28T15:26:13.735Z
 ---
 
 # Regex cleanup recipes
@@ -91,7 +91,8 @@ expression into records:
 
 Its rule is to refuse what it doesn't fully understand. `parse` returns null for `\Q..\E`, nested or intersected character
 classes (`[a[b]]`, `[a&&b]`), reversed ranges, `\x41`, `\u0041`, octal and control escapes, named characters, incomplete
-groups and quantifiers on nothing. Any of these means the regex stays as written.
+groups, quantifiers on nothing and a `\p` or `\P` with no property name after it. Any of these means the regex stays as
+written.
 
 `Regex.transform` and `Regex.transformTerms` apply a rewrite to every alternation or term, innermost first. That's how one
 recipe reaches groups nested at any depth.

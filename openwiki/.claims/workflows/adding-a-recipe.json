@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c04a61434ede9fa8b62075e1f11347777fd32b985917d53b99b1dba38273ad98",
+  "pageVersion": "sha256:70b2bdc3b3da58ec5f1f070fce510a97d92037be7467c65cf88e549a7683ce40",
   "claims": [
     {
       "id": "claim_208a73d7f1a240409224bf81d9c9ea4b",
@@ -77,8 +77,8 @@
       "statement": "A regex cleanup recipe extends RegexLiterals and implements only rewrite, and is registered in SimplifyRegularExpressions, which CodeCleanups runs.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexLiterals.java#L21-L61",
-          "version": "repo-lines-v1:sha256:e54deb60a646fd03e0973c9a9b8949a46b2d573e2112a724a75eda08c67cd9b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMjg0OTEwNTFlMWY1OGE5ZjhkYTk4MjVmZTdmNDlkYmFkY2NlOGZjOTQwZjRiNTY4YjI1YWJkNDc4ODIzYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMGFhNzIyOTc0ZWQwYmJkNTE5NmQwZGQwY2VjMTcwZTFhM2YwZGY2MjM1MjI0YTYwNmU5ODM5ZTVkYWU1MDEifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexLiterals.java#L21-L62",
+          "version": "repo-lines-v1:sha256:8e6e0322d989a88cde7ace691cdfd78eaa4b1f857b8b7fda4e4256c292754c3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNDg4NDRiZmVmNWEzZDBjOTU2YTk5N2IxZWJiNDljZjk5YThhNzM1OTAzZGE4MjJmMzk0MzI3MTY4ZWU4YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlM2Q0OGEyMDE2OTNjYWUzMjVjYWRmNTM5N2JjMWU3NjVkNDcwZjcxMWI1MTE4MzQwNjhkOTNkMDM2Njg4ZTMifQ"
         },
         {
           "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L118-L149",
@@ -89,6 +89,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-27T02:25:51.205Z"
+    "at": "2026-12-28T15:26:13.735Z"
   }
 }

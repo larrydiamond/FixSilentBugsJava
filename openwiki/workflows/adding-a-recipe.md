@@ -21,7 +21,7 @@ sources:
 generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-27T02:25:51.205Z
+    at: 2026-12-28T15:26:13.735Z
 ---
 
 # Adding or changing a recipe
