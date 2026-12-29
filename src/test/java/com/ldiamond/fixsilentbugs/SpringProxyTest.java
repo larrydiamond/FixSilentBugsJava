@@ -2,10 +2,18 @@ package com.ldiamond.fixsilentbugs;
 
 import org.junit.jupiter.api.Test;
 import org.openrewrite.DocumentExample;
+import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.JavaParser;
+import org.openrewrite.java.tree.J;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.openrewrite.java.Assertions.java;
 
 class SpringProxyTest implements RewriteTest {
@@ -487,6 +495,325 @@ class SpringProxyTest implements RewriteTest {
 
                   @Async
                   public void send(String message) {
+                  }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
+    void describesTheSelfInvocationRecipe() {
+        SpringProxiedMethodsShouldNotBeCalledInsideSameClass recipe = new SpringProxiedMethodsShouldNotBeCalledInsideSameClass();
+        assertEquals("Call Spring-proxied methods through the bean's proxy", recipe.getDisplayName());
+        assertEquals(Set.of("SPRING_PROXIED_METHODS_SHOULD_NOT_BE_CALLED_INSIDE_SAME_CLASS"), recipe.getTags());
+    }
+
+    @Test
+    void recognisesBeansThroughCustomStereotypes() {
+        rewriteRun(
+          spec -> spec.recipe(new SpringProxiedMethodsShouldNotBeCalledInsideSameClass()),
+          java(
+            """
+              import java.lang.annotation.Retention;
+              import java.lang.annotation.RetentionPolicy;
+              import org.springframework.stereotype.Service;
+
+              @Retention(RetentionPolicy.RUNTIME)
+              @Service
+              @interface UseCase {
+              }
+              """
+          ),
+          java(
+            """
+              import org.springframework.transaction.annotation.Transactional;
+
+              @UseCase
+              class Checkout {
+                  void run() {
+                      pay();
+                  }
+
+                  @Transactional
+                  public void pay() {
+                  }
+              }
+              """,
+            """
+              import org.springframework.beans.factory.annotation.Autowired;
+              import org.springframework.context.annotation.Lazy;
+              import org.springframework.transaction.annotation.Transactional;
+
+              @UseCase
+              class Checkout {
+                  private Checkout self;
+
+                  @Autowired
+                  void setSelf(@Lazy Checkout self) {
+                      this.self = self;
+                  }
+
+                  void run() {
+                      self.pay();
+                  }
+
+                  @Transactional
+                  public void pay() {
+                  }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
+    void onlyMarksClassesWhoseAnnotationsAreNotStereotypes() {
+        rewriteRun(
+          spec -> spec.recipe(new SpringProxiedMethodsShouldNotBeCalledInsideSameClass()),
+          java(
+            """
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Deprecated
+              class Legacy {
+                  void run() {
+                      save();
+                  }
+
+                  @Transactional
+                  public void save() {
+                  }
+              }
+              """,
+            """
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Deprecated
+              class Legacy {
+                  void run() {
+                      /*~~(This call bypasses the Spring proxy, so the annotation on the called method has no effect. The class is not annotated as a Spring bean, so a self reference could not be injected automatically.)~~>*/save();
+                  }
+
+                  @Transactional
+                  public void save() {
+                  }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
+    void keepsTheTypeParametersOfAGenericBean() {
+        rewriteRun(
+          spec -> spec.recipe(new SpringProxiedMethodsShouldNotBeCalledInsideSameClass()),
+          java(
+            """
+              import org.springframework.stereotype.Service;
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Service
+              class Store<K, V> {
+                  void putAll(K key, V value) {
+                      put(key, value);
+                  }
+
+                  @Transactional
+                  public void put(K key, V value) {
+                  }
+              }
+              """,
+            """
+              import org.springframework.beans.factory.annotation.Autowired;
+              import org.springframework.context.annotation.Lazy;
+              import org.springframework.stereotype.Service;
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Service
+              class Store<K, V> {
+                  private Store<K, V> self;
+
+                  @Autowired
+                  void setSelf(@Lazy Store<K, V> self) {
+                      this.self = self;
+                  }
+
+                  void putAll(K key, V value) {
+                      self.put(key, value);
+                  }
+
+                  @Transactional
+                  public void put(K key, V value) {
+                  }
+              }
+              """,
+            spec -> spec.afterRecipe(cu -> {
+                List<J.Identifier> selects = new ArrayList<>();
+                new JavaIsoVisitor<List<J.Identifier>>() {
+                    @Override
+                    public J.MethodInvocation visitMethodInvocation(J.MethodInvocation method, List<J.Identifier> found) {
+                        if (method.getSelect() instanceof J.Identifier select && "self".equals(select.getSimpleName())) {
+                            found.add(select);
+                        }
+                        return super.visitMethodInvocation(method, found);
+                    }
+                }.visit(cu, selects);
+                assertFalse(selects.isEmpty());
+                for (J.Identifier select : selects) {
+                    assertEquals("self", select.getFieldType() == null ? null : select.getFieldType().getName(),
+                            "the new select refers to the self field");
+                }
+            })
+          )
+        );
+    }
+
+    @Test
+    void picksTheNextFreeNameWhenSeveralAreTaken() {
+        rewriteRun(
+          spec -> spec.recipe(new SpringProxiedMethodsShouldNotBeCalledInsideSameClass()),
+          java(
+            """
+              import org.springframework.stereotype.Service;
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Service
+              class Mailer {
+                  void run(String self, String self2) {
+                      send();
+                  }
+
+                  @Transactional
+                  public void send() {
+                  }
+              }
+              """,
+            """
+              import org.springframework.beans.factory.annotation.Autowired;
+              import org.springframework.context.annotation.Lazy;
+              import org.springframework.stereotype.Service;
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Service
+              class Mailer {
+                  private Mailer self3;
+
+                  @Autowired
+                  void setSelf3(@Lazy Mailer self3) {
+                      this.self3 = self3;
+                  }
+
+                  void run(String self, String self2) {
+                      self3.send();
+                  }
+
+                  @Transactional
+                  public void send() {
+                  }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
+    void doesNotReuseASelfFieldThatIsNotInjected() {
+        rewriteRun(
+          spec -> spec.recipe(new SpringProxiedMethodsShouldNotBeCalledInsideSameClass()),
+          java(
+            """
+              import org.springframework.stereotype.Service;
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Service
+              class Billing {
+                  @Deprecated
+                  private Billing previous;
+
+                  void run() {
+                      charge();
+                  }
+
+                  @Transactional
+                  public void charge() {
+                  }
+              }
+              """,
+            """
+              import org.springframework.beans.factory.annotation.Autowired;
+              import org.springframework.context.annotation.Lazy;
+              import org.springframework.stereotype.Service;
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Service
+              class Billing {
+                  private Billing self;
+
+                  @Autowired
+                  void setSelf(@Lazy Billing self) {
+                      this.self = self;
+                  }
+
+                  @Deprecated
+                  private Billing previous;
+
+                  void run() {
+                      self.charge();
+                  }
+
+                  @Transactional
+                  public void charge() {
+                  }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
+    void leavesCallsToMethodsWithoutProxiedAnnotationsAlone() {
+        rewriteRun(
+          spec -> spec.recipe(new SpringProxiedMethodsShouldNotBeCalledInsideSameClass()),
+          java(
+            """
+              import org.springframework.stereotype.Service;
+              import org.springframework.transaction.annotation.Transactional;
+
+              @Service
+              class Reports {
+                  void run() {
+                      old();
+                  }
+
+                  @Deprecated
+                  public void old() {
+                  }
+
+                  @Transactional
+                  public void unused() {
+                  }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
+    void leavesInterfacesAlone() {
+        rewriteRun(
+          spec -> spec.recipe(new SpringProxiedMethodsShouldNotBeCalledInsideSameClass()),
+          java(
+            """
+              import org.springframework.transaction.annotation.Transactional;
+
+              interface Accounts {
+                  default void run() {
+                      save();
+                  }
+
+                  @Transactional
+                  default void save() {
                   }
               }
               """
