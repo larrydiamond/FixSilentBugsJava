@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:911233743ab4bb46157cdb5bbbf42d58d30dcb6b27b86f03b8d26b67e5f00d54",
+  "pageVersion": "sha256:88412c87789a6025a78439bbae4fd9ec2e777dfd1045f5b43b2e8e1deda4f33c",
   "claims": [
     {
       "id": "claim_f9af99986bd641b795030d96b792832c",
@@ -31,8 +31,8 @@
       "statement": "RedundantRecordMembersShouldBeRemoved removes an empty compact constructor, a canonical constructor whose parameters match the components in name, type and order and that assigns each component once from its parameter, and a public no-argument accessor that only returns its component with the component's type; members with comments or annotations other than @Override are kept.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RedundantRecordMembersShouldBeRemoved.java#L44-L140",
-          "version": "repo-lines-v1:sha256:b43630b9d78ac955cf2f8be61fe68272c163f0389d423b5384ffa67c042cf51a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RedundantRecordMembersShouldBeRemoved.java#L45-L141",
+          "version": "repo-lines-v1:sha256:ff55a28f849ce1122a7bf4560a6a53e86e73364aa476e56e03c071c25e137393:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RedundantJavaCodeTest.java#L12-L121",
@@ -59,8 +59,8 @@
       "statement": "RecordsShouldNotSetSerialVersionUidToZero removes only a static final serialVersionUID initialized to 0 in a record and without a comment.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RecordsShouldNotSetSerialVersionUidToZero.java#L36-L58",
-          "version": "repo-lines-v1:sha256:e341954bfe211f7c3703a5470c3808a1164fa913479a02448124627f16d12ae5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RecordsShouldNotSetSerialVersionUidToZero.java#L37-L59",
+          "version": "repo-lines-v1:sha256:b37a6a632f04ae4aa38d86012c7e810a6eae4c017affea68ab0e1ce6acdbb672:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RedundantJavaCodeTest.java#L174-L212",
@@ -101,8 +101,8 @@
       "statement": "ArrayInitializersShouldUseShorthand drops new T[] from a declaration's initializer only when the declaration does not use var, the array has an initializer and no dimension sizes, and the variable's type is the array's type.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ArrayInitializersShouldUseShorthand.java#L39-L64",
-          "version": "repo-lines-v1:sha256:cd5cafc2250da14ac3105d4fcebd3605ea2dbd71178ef58a279c8cd621039bdc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/ArrayInitializersShouldUseShorthand.java#L40-L65",
+          "version": "repo-lines-v1:sha256:49f8f083a1e7c4c76c985379518d5dff02fe66fc5a934bd52941116cc6f43ada:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RedundantJavaCodeTest.java#L309-L348",
@@ -129,8 +129,8 @@
       "statement": "RedundantAbstractMethodsShouldBeRemoved removes an abstract method of an abstract class only when the method it overrides is declared by an interface with the same return type and thrown exceptions, and the declaration has no comment and no annotation other than @Override.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RedundantAbstractMethodsShouldBeRemoved.java#L41-L83",
-          "version": "repo-lines-v1:sha256:d0b9c9753c85d130aba542d612f52811066790ff6d14fd5c410fadf930c330c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RedundantAbstractMethodsShouldBeRemoved.java#L42-L84",
+          "version": "repo-lines-v1:sha256:5232461ad8e5fbe26f30c2a2f41b39adf720addba854560421e7b107d3a5d36c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RedundantJavaCodeTest.java#L419-L511",
@@ -157,8 +157,8 @@
       "statement": "None of the redundant code recipes uses a precondition; each checks the node it visits.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RedundantRecordMembersShouldBeRemoved.java#L44-L68",
-          "version": "repo-lines-v1:sha256:5c104a8d84188f95745a93dff147e018541f1cf407c0cc3fdb5a78ce133ed2ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5Y2RjNDNjMmNhOGY3NGFhYWVhNWRhNjI3ZDQwOTY0MzcxMGQ3ODliNWU2NjY4ZGZlMjQwNWIxODdjNjQ2M2MifQ"
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RedundantRecordMembersShouldBeRemoved.java#L45-L69",
+          "version": "repo-lines-v1:sha256:8bdd30242feb402c19d28b475289b0485c8bbf82d6e695ad01b64fbf0e82c326:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Yzk4Y2JkNTBkZTIyYWE1Yzg1MTY3ODk0ZDQ4Njc5MWZlOGFhMzYyNTdiYzgzOGY5NjljMDFjMjBlY2QwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTQ2ZTEwMWU1ZTc4ZDkwYTUxMGM2OWYyNjZlZjc2NTQwZDMwOWIxYjgyMjY5NWI1MzE3MmVkMmNhYTAyNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5Y2RjNDNjMmNhOGY3NGFhYWVhNWRhNjI3ZDQwOTY0MzcxMGQ3ODliNWU2NjY4ZGZlMjQwNWIxODdjNjQ2M2MifQ"
         },
         {
           "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RedundantSupertypesShouldBeRemoved.java#L44-L50",
@@ -169,6 +169,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-30T01:50:47.327Z"
+    "at": "2026-12-30T14:35:13.253Z"
   }
 }

@@ -29,7 +29,7 @@ sources:
 generated: { by: "claude-code", at: "2026-12-30T01:50:47.327Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-30T01:50:47.327Z
+    at: 2026-12-30T14:35:13.253Z
 ---
 
 # Regex cleanup recipes

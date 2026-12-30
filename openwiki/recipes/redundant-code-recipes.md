@@ -3,9 +3,6 @@ type: recipe-family
 title: Redundant code recipes
 description: The RemoveRedundantJavaCode group, nine SonarQube cleanup recipes run by CodeCleanups that remove declarations and syntax repeating what Java already implies, such as generated record members, permits clauses, extends Object and break at the end of an arrow case; what each removes and what each leaves alone.
 tags: [recipes, sonarqube, rspec, cleanup, records, sealed]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-30T01:50:47.327Z
 sources:
   - id: openwiki-source-6586744b92bcce05b900f1b3
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/ArrayInitializersShouldUseShorthand.java
@@ -32,6 +29,9 @@ sources:
   - id: openwiki-source-73ef383ebe0087a8d499c07c
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
 generated: { by: "claude-code", at: "2026-12-30T01:50:47.327Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-30T14:35:13.253Z
 ---
 
 # Redundant code recipes
