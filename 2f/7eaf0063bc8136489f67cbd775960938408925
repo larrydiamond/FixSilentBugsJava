@@ -1,0 +1,25 @@
+src/main/java/com/ldiamond/fixsilentbugs/RecordsShouldNotSetSerialVersionUidToZero.java
+  s_e10a1c23b595ea::t_66cd93fc0b594d 11,45-46
+src/main/java/com/ldiamond/fixsilentbugs/RedundantRecordMembersShouldBeRemoved.java
+  s_e10a1c23b595ea::t_66cd93fc0b594d 18,60-61
+src/main/java/com/ldiamond/fixsilentbugs/RedundantAbstractMethodsShouldBeRemoved.java
+  s_e10a1c23b595ea::t_66cd93fc0b594d 14,50-51
+src/main/java/com/ldiamond/fixsilentbugs/ArrayInitializersShouldUseShorthand.java
+  s_e10a1c23b595ea::t_66cd93fc0b594d 13,49,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f7eaf0063bc8136489f67cbd775960938408925",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
