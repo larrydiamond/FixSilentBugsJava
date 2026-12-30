@@ -47,33 +47,48 @@ public class RandomIntegersShouldUseNextInt extends Recipe {
                 if (cast.getClazz().getTree().getType() != JavaType.Primitive.Int) {
                     return cast;
                 }
-                Expression inside = cast.getExpression();
-                while (true) {
-                    if (inside instanceof J.Parentheses<?> parentheses && parentheses.getTree() instanceof Expression e) {
-                        inside = e;
-                    } else if (inside instanceof J.ControlParentheses<?> parentheses && parentheses.getTree() instanceof Expression e) {
-                        inside = e;
-                    } else {
-                        break;
-                    }
-                }
-                if (!(inside instanceof J.Binary product) || product.getOperator() != J.Binary.Type.Multiplication) {
-                    return cast;
-                }
-                J.MethodInvocation random = randomCall(product.getLeft());
-                J.Literal bound = positiveIntLiteral(product.getRight());
-                if (random == null || bound == null) {
-                    random = randomCall(product.getRight());
-                    bound = positiveIntLiteral(product.getLeft());
-                }
-                if (random == null || bound == null || random.getSelect() == null) {
+                Expression[] arguments = nextIntArguments(unwrap(cast.getExpression()));
+                if (arguments == null) {
                     return cast;
                 }
                 return JavaTemplate.builder("#{any(java.util.Random)}.nextInt(#{any(int)})")
                         .build()
-                        .apply(getCursor(), cast.getCoordinates().replace(), random.getSelect(), bound.withPrefix(Space.EMPTY));
+                        .apply(getCursor(), cast.getCoordinates().replace(), (Object[]) arguments);
             }
         };
+    }
+
+    /*
+     * The expression inside any number of parentheses.
+     */
+    private static Expression unwrap(Expression expression) {
+        if (expression instanceof J.Parentheses<?> parentheses && parentheses.getTree() instanceof Expression inside) {
+            return unwrap(inside);
+        }
+        if (expression instanceof J.ControlParentheses<?> parentheses && parentheses.getTree() instanceof Expression inside) {
+            return unwrap(inside);
+        }
+        return expression;
+    }
+
+    /*
+     * For "random.nextDouble() * n" or "n * random.nextDouble()", with n a positive int literal: the Random and the bound to
+     * pass to nextInt. Otherwise null.
+     */
+    private static Expression @Nullable [] nextIntArguments(Expression expression) {
+        if (!(expression instanceof J.Binary product) || product.getOperator() != J.Binary.Type.Multiplication) {
+            return null;
+        }
+        J.MethodInvocation random = randomCall(product.getLeft());
+        J.Literal bound = positiveIntLiteral(product.getRight());
+        if (random == null || bound == null) {
+            random = randomCall(product.getRight());
+            bound = positiveIntLiteral(product.getLeft());
+        }
+        if (random == null || bound == null || random.getSelect() == null) {
+            return null;
+        }
+        return new Expression[]{random.getSelect(), bound.withPrefix(Space.EMPTY)};
     }
 
     private static J.@Nullable MethodInvocation randomCall(Expression expression) {

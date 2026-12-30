@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c1d1aebb33f04340bd964cc92ccc14db87e9af102ca6249f97674690ececc0cd",
+  "pageVersion": "sha256:be80641121c2fde22ec81c73474cdbc2ca2236846d680e37a022d8ecc436f26d",
   "claims": [
     {
       "id": "claim_f59086d2e5524440ac2e380bc17ce48b",
@@ -41,18 +41,18 @@
       "statement": "CatchBlockErrorLogsMustIncludeException belongs to FixSilentBugs while RemovePrintStackTraceOfLoggedException belongs to CodeCleanups.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L13-L18",
-          "version": "repo-lines-v1:sha256:4ea2722e6904c0d8f1969464de5e9062102046aca130d1282e2ae718be70434f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYwZGY4OWQxYjgyNGRmMzAxN2VlOWQzOTYyMjI2ODk3NTRmNTdkZDEwODNhZmIzZTY3MjlhNGQxYTI5MDIzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY1MWM0NzJiM2RiYjgwZWVlZDBmZmZlY2Q0MmZlOTM1MGJjODUwNjczZTA4MGM3YzMwZWE0Njk1ZDUxZTY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjZGJjM2QwNzNmNzdmMzIxOTkwZDUwYzNjYTg0MDYzM2VkNjRjMTNiZTNlYjk5NTBhMjY3ZDA2MDNlYzc0MSJ9"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L124",
+          "version": "repo-lines-v1:sha256:7e96169ec9033e1eb4610a3cd7226d73c8eb8d461efac46fee7e9e663bce6597:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YzUzN2ZiYWJlZDdlZWRhZDFmOWE1NzkxM2JkNDhhOGJhMWJkMjk0YmNlNGVkYzRhODI4NzlmZDg1M2UyNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U4MmRjNGI3NzUxOGQwZDE5MmY3M2ViOGMwMGViOGYzMjk4N2Q4NmJkMmQ3ZTgyMmMzZjg5NjI0OTI0ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2VmNWVhMDA4ZjIwMjUyNDdkNjc4OWJmMmVlMzVkMGFjNWNmZGI2Y2Q1MmFjNDE4ZTZkYjA4ZjkzNDdhMDgifQ"
         },
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L63-L75",
-          "version": "repo-lines-v1:sha256:9b8117289709300e7ed31f215f2a39f229b4ace63c9fa9192fa7ef77ad8f5de5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2ZWMyMTQzYzgzNWU3OWNmOGU2MjY0N2VlZTc5M2U5ZDFjYTBjYWU1NmQ2MjYwZTQ4NjQ0NjhiYWNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmY2MzNDRmYTk0ZDdlMTA5MjFjMDZhNDhiZWU4ZDg3ZWMzZmMzYjA2NDAyNWQ0YmJmNDU5YjYxMWZmY2M1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjM0NThjMjM3ZDAwNWU0N2NmMzU5MWU2NDlkMmJkOWI1Yzk1YTQ1YzQ0YmZlYjMwOWM1OTA5Mjg3MDU3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L13-L19",
+          "version": "repo-lines-v1:sha256:75bc6ea1c16ee60baeef03da415b7342707f24515b0c6f0fc4560bdb4e868b4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyNmMxYjdiMjU0YTVlMTE1OTc3N2UwNzAyYjMxN2Q2YTk4MGViMzEwYjI2ZTdkOGMzOWNmNTJmMjFhOGQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI5NzJiNWQ2MjY0M2EyMzcyMjAzNGJkNDdkYTIzMTQ0YTFhNjNkMjBmOTIyMDJiMjY3Zjc4NjIyOTk4NWI1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY1MWM0NzJiM2RiYjgwZWVlZDBmZmZlY2Q0MmZlOTM1MGJjODUwNjczZTA4MGM3YzMwZWE0Njk1ZDUxZTY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjZGJjM2QwNzNmNzdmMzIxOTkwZDUwYzNjYTg0MDYzM2VkNjRjMTNiZTNlYjk5NTBhMjY3ZDA2MDNlYzc0MSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-22T01:47:45.056Z"
+    "at": "2026-12-27T02:25:51.205Z"
   }
 }

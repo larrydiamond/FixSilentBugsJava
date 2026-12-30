@@ -1,16 +1,18 @@
 ---
 type: architecture
 title: Architecture overview
-description: How the FixSilentBugsJava recipe library is organized into imperative OpenRewrite recipes, declarative composite recipes and shared helpers, and how it relates to the ArchitectureUnitTests rules and code cleanup rules it implements.
+description: How the FixSilentBugsJava recipe library is organized into imperative OpenRewrite recipes, declarative composite recipes and shared helpers, and how it relates to the ArchitectureUnitTests rules, SonarQube Java rules and code cleanup rules it implements.
 tags: [architecture, openrewrite, recipes, overview]
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-22T23:08:43.125Z
+    at: 2026-12-27T02:25:51.205Z
 sources:
   - id: openwiki-source-5332caa67e8393f94a11deae
     resource: repo://calm.json
   - id: openwiki-source-1b48da841f79f97d931935b7
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/AsyncMethodsMustBePublic.java
+  - id: openwiki-source-c8efde294ba13b8e0ebc4daa
+    resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CaseInsensitiveRegexShouldUseUnicodeCase.java
   - id: openwiki-source-50431486230e3a31e1ebc434
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/CatchBlockErrorLogsMustIncludeException.java
   - id: openwiki-source-ddd4dbc444bd33a086d71f3b
@@ -27,63 +29,87 @@ sources:
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsShouldNotBeCalledInsideSameClass.java
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-22T01:47:45.056Z" }
+generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
 ---
 
 # Architecture overview
 
 FixSilentBugsJava (`com.ldiamond:fixsilentbugsjava`) is a library of [OpenRewrite](https://docs.openrewrite.org) recipes.
-The recipes implement two sets of rules:
+The recipes implement these sets of rules:
 
 - The rules of [ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests), the companion library whose
   ArchUnit rules detect silent bugs: JUnit 5 tests that never run, Spring proxy annotations that are ignored, `Optional`
   methods that return null.
+- [SonarQube's Java rules](https://rules.sonarsource.com/java/) that report code which compiles and usually works but gives
+  wrong answers for some inputs, such as a `compareTo` result checked for exactly `-1` or `BigDecimal` compared with
+  `equals`. Only rules with no OpenRewrite or Moderne recipe are implemented, and each recipe is tagged with its RSPEC id.
+- [SonarQube's Java rules](https://rules.sonarsource.com/java/) on annotations and threads: a JUnit test with competing
+  test annotations, Spring and JPA classes that cannot be subclassed, `@Transactional` that commits on a checked exception,
+  `volatile` counters, synchronization that is missing or has no effect, and annotations that do nothing where they are.
 - Code cleanup rules: unsafe sharing between threads, error logs that lose the exception, and field modifiers. Only the
   ones OpenRewrite lacked are implemented here; the README lists the existing OpenRewrite recipes that cover the rest.
+- [SonarQube's Java rules](https://rules.sonarsource.com/java/) on regular expressions that can be written more simply,
+  such as `a{1}`, `[0-9]` or `cat|dog|cat`. These are cleanups: each rewrite matches exactly the same text.
 
 The library has no runtime of its own; an OpenRewrite build plugin in the consumer's build loads it and runs the recipes over
-the consumer's sources. `calm.json` at the repository root models these systems in FINOS CALM, with ArchitectureUnitTests as the one external rule source.
+the consumer's sources. `calm.json` at the repository root models these systems in FINOS CALM, with ArchitectureUnitTests as the one external rule source; SonarQube appears there only as the CI analysis service, and the SonarQube and code cleanup rules have no node of their own.
 
 ## Layers
 
 | Layer | Where | Role |
 |---|---|---|
-| Composite recipes | `src/main/resources/META-INF/rewrite/fix-silent-bugs.yml` | The names consumers activate: `FixSilentBugs` (every bug fix), the groups `FixSilentJUnit5Bugs`, `FixSilentSpringProxyBugs`, `FixSilentConcurrencyBugs`, and the separate `CodeCleanups` |
+| Composite recipes | `src/main/resources/META-INF/rewrite/fix-silent-bugs.yml` | The names consumers activate: `FixSilentBugs` (every bug fix), the groups `FixSilentJUnit5Bugs`, `FixSilentSpringProxyBugs`, `FixSilentConcurrencyBugs`, `FixSilentComparisonAndValueBugs`, and the separate `CodeCleanups`, which also runs `SimplifyRegularExpressions` |
 | Imperative recipes | `src/main/java/com/ldiamond/fixsilentbugs/*.java` (public classes) | One `Recipe` (or `ScanningRecipe`) subclass per fix |
-| Shared helpers | `MethodModifiers`, `FieldModifiers`, `JUnit5TestMethods`, `SpringProxiedAnnotations` (package-private) | Formatting-preserving modifier edits, field identity, and the annotation lists that define which methods are in scope |
+| Shared helpers | `ClassModifiers`, `MethodModifiers`, `FieldModifiers`, `JUnit5TestMethods`, `SpringProxiedAnnotations`, `Enclosing`, `RegexArguments`, `RegexLiterals`, `Regex`, `RegexSplicing` (package-private) | Formatting-preserving modifier edits on classes, methods and fields, class and method annotation checks, field identity, the annotation lists that define which methods are in scope, the method a `return` belongs to, the `String` methods that take a regular expression, and the base class, parser and splicing helper shared by the regex cleanup recipes |
 
 ## Composite structure
 
 `FixSilentBugs` runs the bug fixes only: `FixSilentJUnit5Bugs`, `FixSilentSpringProxyBugs`,
-`OptionalMethodsShouldNotReturnNull`, `FixSilentConcurrencyBugs` and `CatchBlockErrorLogsMustIncludeException`.
+`OptionalMethodsShouldNotReturnNull`, `FixSilentConcurrencyBugs`, `CatchBlockErrorLogsMustIncludeException` and
+`FixSilentComparisonAndValueBugs`. The fixes in that last group change behaviour on purpose, to what the code evidently
+meant: a `BigDecimal` comparison that now ignores scale, a `throw` that was missing.
 
 `CodeCleanups` is deliberately outside `FixSilentBugs`. Its recipes change style or remove noise rather than fix code that
 silently misbehaves, so a consumer who activates `FixSilentBugs` does not get them unless they also activate `CodeCleanups`.
+Its last entry is the composite `SimplifyRegularExpressions`, the nine regex cleanups, which a consumer can also activate
+on its own.
 
 Within `FixSilentSpringProxyBugs` the order matters: the visibility recipes run before the self-invocation recipe, so a
-method made overridable first is then reached through the proxy.
+method made overridable first is then reached through the proxy. The four SonarQube recipes in that group
+(`RequestMappingMethodsMustNotBePrivate`, `ConfigurationClassesMustNotBeFinal`, `JpaEntitiesMustNotBeFinal`,
+`TransactionalMethodsShouldRollBackForCheckedExceptions`) run after it and are independent of each other.
+
+`FixSilentJUnit5Bugs` also runs `TestMethodsShouldNotHaveCompetingAnnotations`, and `FixSilentConcurrencyBugs` runs six
+SonarQube recipes after the two code cleanup ones. `CodeCleanups` gained the two annotation cleanups,
+`RemoveResponseBodyInRestController` and `BeanValidationConstraintsShouldNotBeOnStaticFields`.
 
 ## Recipe families
 
 | Family | Recipes | Composite | Page |
 |---|---|---|---|
-| JUnit 5 | `JUnit5TestsCantBeStatic`, `JUnit5TestsCantBePrivate` | `FixSilentJUnit5Bugs` | [JUnit 5 recipes](../recipes/junit5-recipes.md) |
+| JUnit 5 | `JUnit5TestsCantBeStatic`, `JUnit5TestsCantBePrivate`, `TestMethodsShouldNotHaveCompetingAnnotations` (SonarQube) | `FixSilentJUnit5Bugs` | [JUnit 5 recipes](../recipes/junit5-recipes.md) |
 | Spring proxy visibility | `AsyncMethodsMustBePublic`, `SpringProxiedMethodsMustNotBePrivateFinalOrStatic` | `FixSilentSpringProxyBugs` | [Spring proxy visibility recipes](../recipes/spring-proxy-visibility-recipes.md) |
 | Spring self-invocation | `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` | `FixSilentSpringProxyBugs` | [Spring self-invocation recipe](../recipes/spring-self-invocation-recipe.md) |
+| Spring and JPA subclassing and rollback (SonarQube) | `RequestMappingMethodsMustNotBePrivate`, `ConfigurationClassesMustNotBeFinal`, `JpaEntitiesMustNotBeFinal`, `TransactionalMethodsShouldRollBackForCheckedExceptions` | `FixSilentSpringProxyBugs` | [Spring and JPA subclassing and rollback recipes](../recipes/spring-and-jpa-subclassing-recipes.md) |
 | Optional | `OptionalMethodsShouldNotReturnNull` | `FixSilentBugs` | [Optional null recipe](../recipes/optional-null-recipe.md) |
-| Concurrency (code cleanup) | `DoubleCheckedLockingFieldsMustBeVolatile`, `StaticFormatsAndCalendarsMustBeThreadLocal` | `FixSilentConcurrencyBugs` | [Concurrency recipes](../recipes/concurrency-recipes.md) |
+| Concurrency (code cleanup and SonarQube) | `DoubleCheckedLockingFieldsMustBeVolatile`, `StaticFormatsAndCalendarsMustBeThreadLocal`; SonarQube: `VolatileCompoundOperationsShouldUseAtomics`, `DoubleCheckedLockingShouldAssignLast`, `OverridesOfSynchronizedMethodsShouldBeSynchronized`, `GettersAndSettersShouldBeSynchronizedInPairs`, `ReadObjectShouldNotBeSynchronized`, `ScheduledThreadPoolMaximumSizeShouldNotBeSet` | `FixSilentConcurrencyBugs` | [Concurrency recipes](../recipes/concurrency-recipes.md) |
 | Logging (code cleanup) | `CatchBlockErrorLogsMustIncludeException` (bug fix), `RemovePrintStackTraceOfLoggedException` (cleanup) | `FixSilentBugs` / `CodeCleanups` | [Logging recipes](../recipes/logging-recipes.md) |
+| Comparisons and values (SonarQube) | `CompareToResultsShouldNotBeCheckedForSpecificValues`, `CompareToShouldNotReturnIntegerMinValue`, `BigDecimalEqualsShouldBeCompareTo`, `ImmutableCollectionFactoriesShouldNotHaveDuplicates`, `BareDotShouldNotBeUsedAsRegex`, `PipeAndFileSeparatorShouldBeQuotedInRegex`, `ToStringShouldNotReturnNull`, `CreatedExceptionsShouldBeThrown`, `RandomIntegersShouldUseNextInt`, `HardCodedMathConstantsShouldUseMathFields`, `CaseInsensitiveRegexShouldUseUnicodeCase` | `FixSilentComparisonAndValueBugs` | [Comparison and value recipes](../recipes/comparison-and-value-recipes.md) |
 | Field modifiers (code cleanup) | `FinalFieldsWithConstantValuesShouldBeStatic`, `PublicStaticFieldsShouldBeFinal` | `CodeCleanups` | [Field modifier recipes](../recipes/field-modifier-recipes.md) |
+| Annotation cleanups (SonarQube) | `RemoveResponseBodyInRestController`, `BeanValidationConstraintsShouldNotBeOnStaticFields` | `CodeCleanups` | [Annotation cleanup recipes](../recipes/annotation-cleanup-recipes.md) |
+| Regex cleanups (SonarQube) | `RedundantRegexQuantifiersShouldBeRemoved`, `RegexQuantifiersAndClassesShouldBeConcise`, `SingleCharacterClassesShouldBeReplaced`, `SuperfluousNonCapturingGroupsShouldBeRemoved`, `EmptyRegexGroupsShouldBeRemoved`, `DuplicateCharactersInRegexClassesShouldBeRemoved`, `SingleCharacterAlternationsShouldBeClasses`, `RepeatedRegexSpacesShouldUseQuantifier`, `RedundantRegexAlternativesShouldBeRemoved` | `SimplifyRegularExpressions`, run by `CodeCleanups` | [Regex cleanup recipes](../recipes/regex-cleanup-recipes.md) |
 
 ## Common recipe shape
 
 Most imperative recipes follow the same pattern:
 
 1. `getDisplayName`/`getDescription` explain the bug. ArchitectureUnitTests recipes return the rule keys they fix from
-   `getTags`; code cleanup recipes tag a topic such as `concurrency` or `logging`.
+   `getTags`, SonarQube recipes return their `RSPEC-Snnnn` id, and code cleanup recipes tag a topic such as `concurrency`
+   or `logging`.
 2. `getVisitor` wraps a `JavaIsoVisitor` in a precondition (`UsesType` or `UsesMethod`, combined with `Preconditions.or`
    where several types qualify), so a source file is only visited when it references the relevant API. The double-checked
-   locking and field modifier recipes have no precondition, because the code they look for uses no particular type.
+   locking, field modifier and SonarQube recipes have no precondition; they check the method, annotation or type at each
+   node instead.
 3. The visitor matches on fully qualified types via OpenRewrite type attribution, not on simple names, so a project's own
    annotation or class that happens to be called `Test`, `Nullable` or `Logger` is not touched.
 4. When a change cannot be made safely, the recipe either leaves the code alone or attaches a `SearchResult` marker
@@ -106,5 +132,9 @@ The code cleanup recipes choose the fix that is safe in the most code: double-ch
 ## Related pages
 
 - [Shared helpers](shared-helpers.md)
+- [Spring and JPA subclassing and rollback recipes](../recipes/spring-and-jpa-subclassing-recipes.md)
+- [Annotation cleanup recipes](../recipes/annotation-cleanup-recipes.md)
+- [Comparison and value recipes](../recipes/comparison-and-value-recipes.md)
+- [Regex cleanup recipes](../recipes/regex-cleanup-recipes.md)
 - [Adding or changing a recipe](../workflows/adding-a-recipe.md)
 - [Recipe tests and mutation testing](../testing/recipe-tests.md)

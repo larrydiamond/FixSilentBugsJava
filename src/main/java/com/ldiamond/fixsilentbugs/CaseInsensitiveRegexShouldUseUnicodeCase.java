@@ -10,6 +10,7 @@ import org.openrewrite.java.MethodMatcher;
 import org.openrewrite.java.tree.J;
 
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -55,7 +56,7 @@ public class CaseInsensitiveRegexShouldUseUnicodeCase extends Recipe {
                 String withInlineFlag = withUnicodeCaseInline(regex);
                 if (!withInlineFlag.equals(regex)) {
                     J.Literal rewritten = literal.withValue(withInlineFlag).withValueSource(RegexLiterals.javaString(withInlineFlag));
-                    m = m.withArguments(ListUtils.mapFirst(m.getArguments(), first -> rewritten));
+                    m = m.withArguments(Objects.requireNonNull(ListUtils.mapFirst(m.getArguments(), first -> rewritten)));
                 }
                 Set<String> flags = RegexLiterals.flags(m);
                 if (COMPILE_WITH_FLAGS.matches(m) && flags != null && flags.contains("CASE_INSENSITIVE") &&

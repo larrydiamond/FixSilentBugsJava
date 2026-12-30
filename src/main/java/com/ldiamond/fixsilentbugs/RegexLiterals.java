@@ -14,6 +14,7 @@ import org.openrewrite.java.tree.JavaType;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
@@ -55,7 +56,8 @@ abstract class RegexLiterals extends Recipe {
                 if (flags == null || flags.contains("LITERAL") || flags.contains("COMMENTS")) {
                     return m;
                 }
-                return m.withArguments(ListUtils.mapFirst(m.getArguments(), regex -> rewriteLiteral(regex, flags)));
+                return m.withArguments(Objects.requireNonNull(
+                    ListUtils.mapFirst(m.getArguments(), regex -> rewriteLiteral(regex, flags))));
             }
         };
     }

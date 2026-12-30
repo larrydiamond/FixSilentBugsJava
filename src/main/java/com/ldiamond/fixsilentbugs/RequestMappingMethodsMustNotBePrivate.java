@@ -39,11 +39,6 @@ public class RequestMappingMethodsMustNotBePrivate extends Recipe {
     }
 
     @Override
-    public Set<String> getTags() {
-        return Collections.singleton("RSPEC-S3751");
-    }
-
-    @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return new JavaIsoVisitor<>() {
             @Override
@@ -55,5 +50,10 @@ public class RequestMappingMethodsMustNotBePrivate extends Recipe {
                 return m;
             }
         };
+    }
+
+    @Override
+    public Set<String> getTags() {
+        return Collections.singleton("RSPEC-S3751");
     }
 }

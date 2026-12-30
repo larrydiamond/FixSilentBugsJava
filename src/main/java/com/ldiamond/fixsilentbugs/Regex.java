@@ -259,71 +259,92 @@ final class Regex {
 
         private String quantifier(Atom atom) {
             int start = position;
-            if (position < regex.length()) {
-                char c = regex.charAt(position);
-                if (c == '*' || c == '+' || c == '?') {
-                    position++;
-                } else if (c == '{') {
-                    int close = regex.indexOf('}', position);
-                    if (close < 0 || !regex.substring(position + 1, close).matches("\\d+(,\\d*)?")) {
-                        throw new Unsupported();
-                    }
-                    position = close + 1;
-                } else {
-                    return "";
-                }
-                if (position < regex.length() && (regex.charAt(position) == '?' || regex.charAt(position) == '+')) {
-                    position++;
-                }
-                if (atom instanceof Other other && ("^".equals(other.text()) || "$".equals(other.text()))) {
-                    throw new Unsupported();
-                }
+            if (!skipQuantifierBase()) {
+                return "";
+            }
+            if (at('?') || at('+')) {
+                position++;
+            }
+            if (atom instanceof Other other && ("^".equals(other.text()) || "$".equals(other.text()))) {
+                throw new Unsupported();
             }
             return regex.substring(start, position);
+        }
+
+        /*
+         * Moves past *, +, ? or {n,m}, returning false when there is no quantifier here.
+         */
+        private boolean skipQuantifierBase() {
+            if (at('*') || at('+') || at('?')) {
+                position++;
+                return true;
+            }
+            if (!at('{')) {
+                return false;
+            }
+            int close = regex.indexOf('}', position);
+            if (close < 0 || !regex.substring(position + 1, close).matches("\\d+(,\\d*)?")) {
+                throw new Unsupported();
+            }
+            position = close + 1;
+            return true;
         }
 
         private Atom group() {
             int start = position;
             position++;
-            String open;
-            if (regex.startsWith("?", position)) {
-                if (regex.startsWith("?:", position) || regex.startsWith("?=", position) || regex.startsWith("?!", position) ||
-                    regex.startsWith("?>", position)) {
-                    position += 2;
-                } else if (regex.startsWith("?<=", position) || regex.startsWith("?<!", position)) {
-                    position += 3;
-                } else if (regex.startsWith("?<", position)) {
-                    int close = regex.indexOf('>', position);
-                    if (close < 0) {
-                        throw new Unsupported();
-                    }
-                    position = close + 1;
-                } else {
-                    // Inline flags: (?i) on their own, or (?i:...) as a group
-                    int i = position + 1;
-                    while (i < regex.length() && (Character.isLetter(regex.charAt(i)) || regex.charAt(i) == '-')) {
-                        i++;
-                    }
-                    if (i >= regex.length() || i == position + 1) {
-                        throw new Unsupported();
-                    }
-                    if (regex.charAt(i) == ')') {
-                        position = i + 1;
-                        return new Other(regex.substring(start, position));
-                    }
-                    if (regex.charAt(i) != ':') {
-                        throw new Unsupported();
-                    }
-                    position = i + 1;
-                }
+            if (regex.startsWith("?", position) && skipGroupPrefix()) {
+                return new Other(regex.substring(start, position));
             }
-            open = regex.substring(start, position);
+            String open = regex.substring(start, position);
             Alternation body = alternation();
-            if (position >= regex.length() || regex.charAt(position) != ')') {
+            if (!at(')')) {
                 throw new Unsupported();
             }
             position++;
             return new Group(open, body);
+        }
+
+        /*
+         * Moves past the "?..." that follows "(", returning true when it was inline flags on their own, such as (?i).
+         */
+        private boolean skipGroupPrefix() {
+            if (startsWithAny("?:", "?=", "?!", "?>")) {
+                position += 2;
+                return false;
+            }
+            if (startsWithAny("?<=", "?<!")) {
+                position += 3;
+                return false;
+            }
+            if (regex.startsWith("?<", position)) {
+                int close = regex.indexOf('>', position);
+                if (close < 0) {
+                    throw new Unsupported();
+                }
+                position = close + 1;
+                return false;
+            }
+            return skipInlineFlags();
+        }
+
+        /*
+         * Moves past inline flags: (?i) on their own, returning true, or the start of (?i:...) as a group, returning false.
+         */
+        private boolean skipInlineFlags() {
+            int i = position + 1;
+            while (i < regex.length() && (Character.isLetter(regex.charAt(i)) || regex.charAt(i) == '-')) {
+                i++;
+            }
+            if (i >= regex.length() || i == position + 1) {
+                throw new Unsupported();
+            }
+            char end = regex.charAt(i);
+            if (end != ')' && end != ':') {
+                throw new Unsupported();
+            }
+            position = i + 1;
+            return end == ')';
         }
 
         private Atom escape() {
@@ -333,32 +354,28 @@ final class Regex {
             char next = regex.charAt(position + 1);
             int start = position;
             position += 2;
-            if ("tnrfae".indexOf(next) >= 0) {
-                int codePoint = "\t\n\r\f\u0007\u001b".charAt("tnrfae".indexOf(next));
-                return new Literal(regex.substring(start, position), codePoint);
+            int control = "tnrfae".indexOf(next);
+            if (control >= 0) {
+                return new Literal(regex.substring(start, position), "\t\n\r\f\u0007\u001b".charAt(control));
             }
-            boolean backReference = next >= '1' && next <= '9';
-            if ("dDsSwWhHvVbBAGZzRX".indexOf(next) >= 0 || backReference) {
-                if (backReference) {
-                    while (position < regex.length() && Character.isDigit(regex.charAt(position))) {
-                        position++;
-                    }
+            if ("dDsSwWhHvVbBAGZzRX".indexOf(next) >= 0) {
+                return new Other(regex.substring(start, position));
+            }
+            if (next >= '1' && next <= '9') {
+                while (position < regex.length() && Character.isDigit(regex.charAt(position))) {
+                    position++;
                 }
                 return new Other(regex.substring(start, position));
             }
-            if (next == 'p' || next == 'P' || next == 'k') {
-                char open = next == 'k' ? '<' : '{';
-                char close = next == 'k' ? '>' : '}';
-                if (position < regex.length() && regex.charAt(position) == open) {
-                    int end = regex.indexOf(close, position);
-                    if (end < 0) {
-                        throw new Unsupported();
-                    }
-                    position = end + 1;
-                } else if (next == 'k') {
+            if (next == 'p' || next == 'P') {
+                if (!skipBracketed('{', '}')) {
+                    skipPropertyLetter();
+                }
+                return new Other(regex.substring(start, position));
+            }
+            if (next == 'k') {
+                if (!skipBracketed('<', '>')) {
                     throw new Unsupported();
-                } else {
-                    position++;
                 }
                 return new Other(regex.substring(start, position));
             }
@@ -369,44 +386,76 @@ final class Regex {
             return new Literal(regex.substring(start, position), next);
         }
 
+        /*
+         * Moves past text from open to close, such as {Alpha} or <name>, returning false when open is not next.
+         */
+        private boolean skipBracketed(char open, char close) {
+            if (!at(open)) {
+                return false;
+            }
+            int end = regex.indexOf(close, position);
+            if (end < 0) {
+                throw new Unsupported();
+            }
+            position = end + 1;
+            return true;
+        }
+
+        /*
+         * Moves past the one-letter property name in an escape such as \pL, refusing a \p or \P at the end.
+         */
+        private void skipPropertyLetter() {
+            if (position >= regex.length()) {
+                throw new Unsupported();
+            }
+            position++;
+        }
+
         private Atom charClass() {
             int start = position;
             position++;
-            boolean negated = false;
-            if (position < regex.length() && regex.charAt(position) == '^') {
-                negated = true;
+            boolean negated = at('^');
+            if (negated) {
                 position++;
             }
             List<ClassItem> items = new ArrayList<>();
-            boolean first = true;
-            while (true) {
-                if (position >= regex.length()) {
+            // A ] straight after [ or [^ is a literal, so the first item is read before looking for the end
+            items.add(classItem());
+            while (!at(']')) {
+                items.add(classItem());
+            }
+            position++;
+            return new CharClass(regex.substring(start, position), negated, Collections.unmodifiableList(items));
+        }
+
+        private ClassItem classItem() {
+            if (position >= regex.length() || at('[') || regex.startsWith("&&", position)) {
+                throw new Unsupported();
+            }
+            int itemStart = position;
+            int from = classCharacter();
+            int to = from;
+            if (from >= 0 && position + 1 < regex.length() && at('-') && regex.charAt(position + 1) != ']') {
+                position++;
+                to = classCharacter();
+                if (to < from) {
                     throw new Unsupported();
-                }
-                char c = regex.charAt(position);
-                if (c == ']' && !first) {
-                    position++;
-                    break;
-                }
-                first = false;
-                if (c == '[' || regex.startsWith("&&", position)) {
-                    throw new Unsupported();
-                }
-                int itemStart = position;
-                int from = classCharacter();
-                if (from >= 0 && position + 1 < regex.length() && regex.charAt(position) == '-' &&
-                    regex.charAt(position + 1) != ']') {
-                    position++;
-                    int to = classCharacter();
-                    if (to < 0 || to < from) {
-                        throw new Unsupported();
-                    }
-                    items.add(new ClassItem(regex.substring(itemStart, position), from, to));
-                } else {
-                    items.add(new ClassItem(regex.substring(itemStart, position), from, from));
                 }
             }
-            return new CharClass(regex.substring(start, position), negated, Collections.unmodifiableList(items));
+            return new ClassItem(regex.substring(itemStart, position), from, to);
+        }
+
+        private boolean at(char c) {
+            return position < regex.length() && regex.charAt(position) == c;
+        }
+
+        private boolean startsWithAny(String... prefixes) {
+            for (String prefix : prefixes) {
+                if (regex.startsWith(prefix, position)) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /*

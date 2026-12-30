@@ -26,6 +26,13 @@ public class JpaEntitiesMustNotBeFinal extends Recipe {
         return "JPA entity classes and methods should not be `final`";
     }
 
+    private static boolean isInEntity(Cursor cursor) {
+        Object parent = cursor.getParentTreeCursor().getValue();
+        return parent instanceof J.Block &&
+               cursor.getParentTreeCursor().getParentTreeCursor().getValue() instanceof J.ClassDeclaration classDecl &&
+               ClassModifiers.hasAnyAnnotation(classDecl, ENTITIES);
+    }
+
     @Override
     public String getDescription() {
         return "Removes `final` from `@Entity` classes and from their instance methods that are not private, so that the JPA " +
@@ -59,12 +66,5 @@ public class JpaEntitiesMustNotBeFinal extends Recipe {
                 return m;
             }
         };
-    }
-
-    private static boolean isInEntity(Cursor cursor) {
-        Object parent = cursor.getParentTreeCursor().getValue();
-        return parent instanceof J.Block &&
-               cursor.getParentTreeCursor().getParentTreeCursor().getValue() instanceof J.ClassDeclaration classDecl &&
-               ClassModifiers.hasAnyAnnotation(classDecl, ENTITIES);
     }
 }

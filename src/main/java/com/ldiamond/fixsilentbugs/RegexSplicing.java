@@ -44,7 +44,7 @@ final class RegexSplicing {
     private static boolean joinsBackReference(Regex.@Nullable Term before, Regex.@Nullable Term after) {
         return before != null && after != null && before.quantifier().isEmpty() &&
                before.atom() instanceof Regex.Other other && other.text().matches("\\\\\\d+") &&
-               after.atom().print().length() > 0 && Character.isDigit(after.atom().print().charAt(0));
+               !after.atom().print().isEmpty() && Character.isDigit(after.atom().print().charAt(0));
     }
 
     /**

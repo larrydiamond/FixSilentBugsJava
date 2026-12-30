@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4b4d9f1fd1d977652ab48627eefa5bba3770fffbfa25660797146b3649217373",
+  "claims": [
+    {
+      "id": "claim_5ec22283684e43a58e9f6f4eb9f7a4b2",
+      "statement": "SimplifyRegularExpressions runs nine regex cleanup recipes and is run by CodeCleanups as its last entry, not by FixSilentBugs.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L19",
+          "version": "repo-lines-v1:sha256:6509b37aa788bd3f95a14230b02a983e2338e1549accafaecdd0f768738da809:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyOTcyYjVkNjI2NDNhMjM3MjIwMzRiZDQ3ZGEyMzE0NGExYTYzZDIwZjkyMjAyYjI2N2Y3ODYyMjk5ODViNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxY2RiYzNkMDczZjc3ZjMyMTk5MGQ1MGMzY2E4NDA2MzNlZDY0YzEzYmUzZWI5OTUwYTI2N2QwNjAzZWM3NDEifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L124",
+          "version": "repo-lines-v1:sha256:7e96169ec9033e1eb4610a3cd7226d73c8eb8d461efac46fee7e9e663bce6597:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YzUzN2ZiYWJlZDdlZWRhZDFmOWE1NzkxM2JkNDhhOGJhMWJkMjk0YmNlNGVkYzRhODI4NzlmZDg1M2UyNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U4MmRjNGI3NzUxOGQwZDE5MmY3M2ViOGMwMGViOGYzMjk4N2Q4NmJkMmQ3ZTgyMmMzZjg5NjI0OTI0ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2VmNWVhMDA4ZjIwMjUyNDdkNjc4OWJmMmVlMzVkMGFjNWNmZGI2Y2Q1MmFjNDE4ZTZkYjA4ZjkzNDdhMDgifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L125-L149",
+          "version": "repo-lines-v1:sha256:067f7544ee8910ba06a98e13a26cc71c5d6ea6105c90bb36aea2e557410314e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzMxNzE5MjExYTJmNzYxYTg0ZjQ5MzhiMWI1MDA3NTE0Yzk1NTQxZDk5NzllOWNjN2FiZWYzYWY2YTFmOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkYjA0NjFjOWQ5MDMyMDFiM2E3NGRkODQ4YmNlMjU2OWRjNGZmNGUzNjE0YzYyMTFiZDBhNTVmMGU2NzVkNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05d010b0882a486c95b784a95da00d66",
+      "statement": "RegexLiterals only rewrites the first argument of Pattern.compile, Pattern.matches, String.matches, split, replaceAll or replaceFirst, and skips calls whose flags are not 0 or a bitwise-or of Pattern constants, or include LITERAL or COMMENTS.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexLiterals.java#L28-L103",
+          "version": "repo-lines-v1:sha256:4062af2ba15015bb07fb440fdf4490588aa96dc45da0d4d0cad43ba3ff612fc2:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YzE0NzAwNjJjNjIwMzk2YTliMWRhMWI1ZjAyZDQ4NDJkNmYxODU0YmI3Y2UzZDIxZmY3NDQxZDkxMmZhNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmNTQ2N2IyM2E2NzMzYWVlZTI5NDkyNTQyY2Q3NDdiMTZiNWE4MWIwOGJiNjk4MjhlNTQ4YWNmYmE4NmQxMDEifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RegexSimplificationsTest.java#L180-L235",
+          "version": "repo-lines-v1:sha256:459fe3c13af029f671022d1e13dcc0872c79316b1ec94c06628f3d5b4fb47ae1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZmQ5NzIzNzYwYjUzYTRmN2Q0ZWFhNjFlYWZhMzFhYjlhYjIzZDMzMDVjNTZjYjQ2MDU4ZDIxZjUyNzEwMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZTc1OTFlMjMxNzZjZDdkMDA0NWYxZmMxMWM2OWVlZmQyOGE2NDhhNzQwZjdkYmNjZTQ3MDQwYzY2MWEzYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01ca2dd06d0c488ba6e7e796a2c86418",
+      "statement": "RegexLiterals rewrites only plain double-quoted string literals without Unicode escapes or the (?x) flag, whose parse prints back to the original regex, and drops a rewrite that is unchanged or does not compile.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexLiterals.java#L105-L135",
+          "version": "repo-lines-v1:sha256:9d62f6210acfb153b006a10c592d543913fa4b5434d4a3d69fafd8ffea4c7c0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmODU2NDkwN2M0OWM4ZGFiZGUzZTI0Y2FkMjdiMjE4OTJlN2M5NGE3ZmYxZmU2NzBjMDlhMWVmNzllNmNjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMWU5NmNkMjQ0NWU3NjRjOTg3YmVjOGQ2MDM1OTZjMTNlNjY1YTMzMDU1MTA2MzFhMWFkZjI4OWU2OTJkZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YTQ0N2M1MDU1Y2FiM2RlNTYxNjE1MTk5MDc0OGE4MGMxNjJkOTZiZTkzYTNmYWU4ODAzZWNlYjdjZDU2NjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_deee93f1a7b04c55a126e3f1d7b87206",
+      "statement": "Regex.parse returns null for syntax it does not fully handle, such as \\Q..\\E, nested or intersected character classes and hex, Unicode, octal or control escapes, so the regex is left as written.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/Regex.java#L10-L15",
+          "version": "repo-lines-v1:sha256:57d78cf03179199c76d2099c2e5d5c260e96ef527202a7327e29439a9385bff8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRhZDcxMjRlN2VhMjJmZGI5N2MxMmE2MjM3M2ZiZGEzYjg0ZWI5MTI0ZjY0NWZiZGJlZDQwNTJlYTRmYjJhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc2YWMxZjUxOTYxNmQ3NzkwMzdkYThhY2VlZmI0YTljZThjMTY4NzZjM2QzZGU1YzZjMGRiZDkwNjU2YmMxZiJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/Regex.java#L123-L134",
+          "version": "repo-lines-v1:sha256:901fbb21fb019b8558c021791865f8b086e56301310e5b46faf414c24634456a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmY2E1NzljODk4MTkyYTUxNTQ2YTA0YTFiODBkOTVhZDRiYjdhN2UwNzc3YmI1MDAwM2Y1YWM5NTljNWUyMWIifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RegexParserTest.java#L33-L40",
+          "version": "repo-lines-v1:sha256:d78648e53b10f9cc463f334bbfd4076e0edb811531472e8f47ab7c3c7fa34a79:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNlZTNjNmRjNjIyYzYyMDNiNzhkNDMxZjRiZTYwNzhmYmM1YjU4Mjc4ZmY5OWY2YmM0OTRjZDM1YTk0YjFkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjczYmEyOWI1ZjQ4YmQ0ZTBiYmMwYmQyMDkxMDQzMDFhNWM2NjRhMzEyYTI4ODYxNjIwMWNmZDI1YWI5YmM4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNkMjA2MTRkODYxOGNjOGUwNDY2ZjZkOGZkNTA5YjhhZTM0NGE3MjFjNTBkMDU1ZDlkOWYwMGM4YTFlZmRiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_245c53c9e67c4dd2ac0ebe9140920a5b",
+      "statement": "sameCharacters compiles the old and new character class under the call's CASE_INSENSITIVE, UNICODE_CASE and UNICODE_CHARACTER_CLASS flags and compares them on every Basic Multilingual Plane character; the concise-class, single-character-class and duplicate-character recipes change a class only when it passes.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/DuplicateCharactersInRegexClassesShouldBeRemoved.java#L28-L47",
+          "version": "repo-lines-v1:sha256:00d249e8514c928ddf4d94a4b06a6fc85ca4e056849436288020d76e11b1b203:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNGI0MjZmODBiNTViOTQ1MTRjOGUxMDQ1NDNlZGQ0OGZhMTQ0NGRiMjFkNDI2OGNhMmY4YTczZDQ2ODZhMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMzkxNjhlMWY2Mzk1Yjc4NjI4OGRhYTY1MjEwNTg4OGM2ZWYzMmQxNjFkZDU5OGZhMDQ2OWQ2ZGQwYmVhYzAifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexLiterals.java#L137-L165",
+          "version": "repo-lines-v1:sha256:a4f35a6b1951ec8e5fa8104bb749941c47083c33740aa9d13f1c2aaa5893a689:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwZTdlYWQ4YmEwZmNjMjg2ZjAwOWNiNjVmNTYxNDQxNzVkZTc4NTNlMWZkYjExYzM3OWNjYTgzMDBkMzA1YzEifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexQuantifiersAndClassesShouldBeConcise.java#L30-L40",
+          "version": "repo-lines-v1:sha256:a23f56ec51e7d85b440d5d3491fb336237d07d47bde318f48f273d23b2acf727:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMTZiNzE4OTA0MDk0N2VmNDE0NTU5ZDc2OTVkNDY1OWFmOWMzMDQ4NTgwMDU3ZTI1ODAwNzY2YTdhMTc0MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiMzI1NGQ2MjY4NzU0ODE5MDZlYmVkYjk3ZGRlM2E5Zjk2Y2VjZGU2ZmVjZTQ5YjYxMmE2YWUxZThjZmQ3YTMifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/SingleCharacterClassesShouldBeReplaced.java#L26-L36",
+          "version": "repo-lines-v1:sha256:c4273d4cb56957d681a1818764944b1cc24c7f59f7efb820e0c66dc4d45fb654:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZGJmNzE1NzI4YWZlZDBiZjFhMTdkNjc1ZjMyNWZlMWRjNzRmNzlmNjNkNjc4OWYxOWJmY2UzODE2ODk4ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZWVjYmRjYjI3YmEzMjUzYjUxMDg0MDhlZDU0MzQ3MTUxZmVhMjE5ODViZjY1MzMzODcwOTRhMjViM2QwNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhMjg2MzQ3ZmNlNmM1MTM4YTA0Y2FjNTMzOGU4MTFkOGJlNjY3ZTZhMzhjOTc5MDk0NzM2ZDg1YmQ1OGU2NzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ca0eeea234e43b89f99f07214302585",
+      "statement": "The regex cleanups keep group numbering: only non-capturing empty groups are removed, repeated alternatives containing a capturing group are kept, and RegexSplicing will not unwrap a group when that would join a back reference to a following digit.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/EmptyRegexGroupsShouldBeRemoved.java#L28-L36",
+          "version": "repo-lines-v1:sha256:5bae0780b51d6016c9342a0fdda04b6a782322e7015537c235b4b3bc0839970a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMmIzMTFhYmU4NzU3MmU4YTdjYzBkOTk2YTY1ODQ0MDc2ZTUyMzJkMjFiN2E4NTQ3NWY5YjQwNTViNzQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTljMTM1OTA2NjU2MzIzZDFjNWVhNDE2NTRlZTY2YWZiNTg1YWNkY2ZhZWFjYTEyMWQ1ZTMwYmYxOTNlZWRkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAxNGRmYWRhOTI2YWE4MTA5NDE2ZGIwZTdkY2E3Yzc5MGI1YzViYzNlZTMwMGNlYTVkZGMxYjNiYmVkODJiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RedundantRegexAlternativesShouldBeRemoved.java#L29-L40",
+          "version": "repo-lines-v1:sha256:f5c8a8dac82962b62c431e1c74820bb78f149bdf313be01d7104f2b183f01f30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzJiMzExYWJlODc1NzJlOGE3Y2MwZDk5NmE2NTg0NDA3NmU1MjMyZDIxYjdhODU0NzVmOWI0MDU1Yjc0OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZDAxM2E4ZjNiODA0ODUzMDIzZWM5OTA5ZTA4NDUxOGQ4MzhmNTFiMzdlMjBjZDBkNmY1NTIxMzQyOTcxMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/RegexSplicing.java#L17-L48",
+          "version": "repo-lines-v1:sha256:188a8f7020d0bc853b07ca320180b92d79492eca7fe90c105a9295541bcae3da:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNTY1MjBlOGJhNjI0MTFlMzI3Yjk1ZWY3OTBlNDgyM2JiNTMwMzM1MTk4YWQwMjE3ZjE2MjlhMmIzNjE4NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmYWI3M2Q3ZThkMjE0OTBlNDQ4YTgzYjU2MjNkOTI5MTJjYmNiNTU1MDc2OWViOTNjM2I3MjljN2ZkNGM1ZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_76587d8bb2f74caba9ea79a6d4677e3c",
+      "statement": "Regex.parse refuses a \\p or \\P escape with no property name after it, so a regex ending in one is left as written instead of making the recipe fail.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/fixsilentbugs/Regex.java#L355-L412",
+          "version": "repo-lines-v1:sha256:4441ae30fdff1e80a827227acfbf274f96f10c4c8fc713bbe3b9b3c9f7023270:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNjQxOTQ3ZTA3YjU3YTQ3NTMwMDU0YTk4ZTc4ODllMjhmYjJkZTMyODE0ZWJjMTk1YWRhNGQ4OTMwZmNmYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MzNmNDA5NGUxNDNjMDVmMGUxMDdlOTIwN2I1YjhjOGY0Y2EyOTYzMDc3NzhmOGFmZjA1YjI3MGY1ZGEyNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5MjkzNTM5N2EwOWM1ZTJiNjE4MThhMGU3Mjc1YmExMzU2NTJhNzdkYWIxOTQyNDYzZDI1ODY0YzMxYzZjNDUifQ"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RegexParserTest.java#L33-L40",
+          "version": "repo-lines-v1:sha256:d78648e53b10f9cc463f334bbfd4076e0edb811531472e8f47ab7c3c7fa34a79:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNlZTNjNmRjNjIyYzYyMDNiNzhkNDMxZjRiZTYwNzhmYmM1YjU4Mjc4ZmY5OWY2YmM0OTRjZDM1YTk0YjFkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjczYmEyOWI1ZjQ4YmQ0ZTBiYmMwYmQyMDkxMDQzMDFhNWM2NjRhMzEyYTI4ODYxNjIwMWNmZDI1YWI5YmM4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNkMjA2MTRkODYxOGNjOGUwNDY2ZjZkOGZkNTA5YjhhZTM0NGE3MjFjNTBkMDU1ZDlkOWYwMGM4YTFlZmRiMyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.8.0",
+    "at": "2026-12-28T15:26:13.735Z"
+  }
+}

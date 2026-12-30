@@ -3,17 +3,19 @@ type: recipe
 title: Spring proxy visibility recipes
 description: AsyncMethodsMustBePublic and SpringProxiedMethodsMustNotBePrivateFinalOrStatic, which make methods with proxy-applied Spring annotations overridable so the annotations take effect, and mark static ones for manual review.
 tags: [spring, proxies, async, transactional, recipes, modifiers]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-12-20T20:21:57.629Z
 sources:
   - id: openwiki-source-1b48da841f79f97d931935b7
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/AsyncMethodsMustBePublic.java
   - id: openwiki-source-e3710d3afc3e133a0ab64a72
     resource: repo://src/main/java/com/ldiamond/fixsilentbugs/SpringProxiedMethodsMustNotBePrivateFinalOrStatic.java
+  - id: openwiki-source-b5d32f2dc9c9279557733426
+    resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
   - id: openwiki-source-2bef26374561a8277bb8349b
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java
-generated: { by: "claude-code", at: "2026-12-20T20:21:57.629Z" }
+generated: { by: "claude-code", at: "2026-12-25T21:32:02.665Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-25T21:32:02.665Z
 ---
 
 # Spring proxy visibility recipes
@@ -23,7 +25,9 @@ the annotated method. If the method can't be overridden, the annotation is silen
 security check. A `final` method is worse, because it runs on the proxy instance, whose injected fields are null.
 
 Both recipes are part of `FixSilentSpringProxyBugs` and run before the
-[self-invocation recipe](spring-self-invocation-recipe.md).
+[self-invocation recipe](spring-self-invocation-recipe.md). The group's four SonarQube recipes, which make controllers,
+configuration classes and entities subclassable and fix `@Transactional`'s rollback rule, run after it; see
+[Spring and JPA subclassing and rollback recipes](spring-and-jpa-subclassing-recipes.md).
 
 ## AsyncMethodsMustBePublic
 
@@ -64,4 +68,5 @@ A `private final` method becomes `public`. Methods without a proxied annotation 
 ## Related pages
 
 - [Spring self-invocation recipe](spring-self-invocation-recipe.md)
+- [Spring and JPA subclassing and rollback recipes](spring-and-jpa-subclassing-recipes.md)
 - [Shared helpers](../architecture/shared-helpers.md)
