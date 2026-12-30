@@ -1,0 +1,64 @@
+openwiki/recipes/regex-cleanup-recipes.md
+  s_e10a1c23b595ea::t_fe84dda851bff3 42-43
+  s_e10a1c23b595ea::t_c6a706e3f11b30 144
+  s_e10a1c23b595ea::t_842918337e52f2 29,32
+openwiki/recipes/annotation-cleanup-recipes.md
+  s_e10a1c23b595ea::t_c5419a964e40fd 61-62
+  s_e10a1c23b595ea::t_5556f87f44fa7c 15,18
+openwiki/workflows/adding-a-recipe.md
+  s_e10a1c23b595ea::t_34810282b6fbd0 79-80
+  s_e10a1c23b595ea::t_40b43f61cedcd3 21,24
+openwiki/quickstart.md
+  s_e10a1c23b595ea::t_c6f8c10bb4e7cd 59-60,90
+  s_e10a1c23b595ea::t_d5e93483dc0753 13,16
+openwiki/testing/recipe-tests.md
+  s_e10a1c23b595ea::t_941799c287562e 59,72,78-80,126-128
+  s_e10a1c23b595ea::t_74309bae0330f8 29-30,45,48
+openwiki/architecture/overview.md
+  s_e10a1c23b595ea::t_1dcc1143a62646 61,74-75,101,140
+  s_e10a1c23b595ea::t_9a76d851af91ef 8,32
+openwiki/recipes/redundant-code-recipes.md
+  s_e10a1c23b595ea::t_7017ec56616063 1-90,94-102
+  s_e10a1c23b595ea::t_9049ffe4dc1718 92-93
+  s_e10a1c23b595ea::t_6915d2a6dd0f91 91
+openwiki/recipes/logging-recipes.md
+  s_e10a1c23b595ea::t_700c7dc1fd9c63 18
+openwiki/.claims/architecture/overview.json
+  s_e10a1c23b595ea::t_78e27925fe5179 3,73,80-81,125,134,159,172,176-185,190
+openwiki/.claims/quickstart.json
+  s_e10a1c23b595ea::t_3b8a997f397866 3,7,10-11,48
+openwiki/.claims/recipes/annotation-cleanup-recipes.json
+  s_e10a1c23b595ea::t_93a86a529b2e4c 3,48-49,56
+openwiki/.claims/recipes/logging-recipes.json
+  s_e10a1c23b595ea::t_eeece7a9089798 3,44-45,56
+openwiki/.claims/recipes/redundant-code-recipes.json
+  s_e10a1c23b595ea::t_e9626c22e10cf2 1-174
+openwiki/.claims/recipes/regex-cleanup-recipes.json
+  s_e10a1c23b595ea::t_afee2718795ef3 3,7,14-15,18-19,122
+openwiki/.claims/testing/recipe-tests.json
+  s_e10a1c23b595ea::t_81abcb09f30c7f 3,30,58,124-125,179,182-183,204-213,218
+openwiki/.claims/workflows/adding-a-recipe.json
+  s_e10a1c23b595ea::t_2bc6e3af4252db 3,10-11,30-31,40,51,70-71,84-99,106
+openwiki/.last-update.json
+  s_e10a1c23b595ea::t_f5f66892b19af5 2,4
+openwiki/.page-manifest.json
+  s_e10a1c23b595ea::t_0f709c57115ff3 5,7-9,26,28-30,33,35-37,68,70-72,81-87,89,91-93,117,119-121,124,126-128
+openwiki/recipes/index.md
+  s_e10a1c23b595ea::t_1aed9776d305f0 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "05b8e949838fef46f71155b5ae0e3dbb333102d6",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
