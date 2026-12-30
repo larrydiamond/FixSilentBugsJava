@@ -18,10 +18,10 @@ sources:
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
   - id: openwiki-source-73ef383ebe0087a8d499c07c
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
-generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
+generated: { by: "claude-code", at: "2026-12-30T01:50:47.327Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-28T15:26:13.735Z
+    at: 2026-12-30T01:50:47.327Z
 ---
 
 # Adding or changing a recipe
@@ -76,7 +76,8 @@ If an existing rule's annotation list changed, update the matching list in `Spri
 
 Add the recipe's fully qualified name to the right group in
 `src/main/resources/META-INF/rewrite/fix-silent-bugs.yml`: a bug-fix group listed under `FixSilentBugs` (or `FixSilentBugs`
-itself), or `CodeCleanups`. A regex cleanup goes in `SimplifyRegularExpressions`, which `CodeCleanups` runs. A new bug-fix
+itself), or `CodeCleanups`. A regex cleanup goes in `SimplifyRegularExpressions`, and a recipe that removes code
+repeating what Java already implies goes in `RemoveRedundantJavaCode`; `CodeCleanups` runs both. A new bug-fix
 group must be added to `FixSilentBugs`'s `recipeList`; nothing else is. Order
 within a group matters when one fix enables another. For example, the visibility recipes run before the self-invocation
 recipe.

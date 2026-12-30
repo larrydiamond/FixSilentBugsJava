@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a447ddddb878d7eb905dc85cccb6daf595f111c572bbaa181cf1b15570d9ec9e",
+  "pageVersion": "sha256:1152104eea53281d2cea843c87a7d2a271425c3607fb0edc48b39e468a30ed27",
   "claims": [
     {
       "id": "claim_d12e50ffac1f4343b0868137f205c1ec",
@@ -27,7 +27,7 @@
           "version": "repo-lines-v1:sha256:5dfe6460baed6b2de88a5624b9b7efb338f76f96fe22175cdaf22693f0407204:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRmZTY0NjBiYWVkNmIyZGU4OGE1NjI0YjliN2VmYjMzOGY3NmY5NmZlMjIxNzVjZGFmMjI2OTNmMDQwNzIwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRmZTY0NjBiYWVkNmIyZGU4OGE1NjI0YjliN2VmYjMzOGY3NmY5NmZlMjIxNzVjZGFmMjI2OTNmMDQwNzIwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhiNDI3ZGRlZDg4ZWRhNmQ1OTlhZDE3ZjkwOWVlNzFmODBhNDFlODhhZjA1YWZmZWI0MjU1NjVhNTg1NGRmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ2MWJmYTAzMjFlYzY2ZDhhZGIwYzc0YWNiYWNiMDhlYjc5NjViZjE3ODZjNDZlN2ZlNjJmYzliM2E3Mzg3OSJ9"
         },
         {
-          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L11-L16",
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L19-L24",
           "version": "repo-lines-v1:sha256:bb1ab91af91de22cd0f705076ac05b43bf907a900097b1adefbf43476fa393c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTExMWFmNmFmY2RmNGNkZGU0Y2YxMmYxMDdhMGRkMzdmMWMwMDU4MDk0NGQ2ZDYzZGVkMTRiMWY1NzY1YzdmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzMTgwODhkNDhlZTM0YTQyYWJlOGJiYTA5Zjc3YTE5NTUzNzNmNGExNGVmODM5ZDgyYmE1YzczY2I5YTgxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBlNzU5MWUyMzE3NmNkN2QwMDQ1ZjFmYzExYzY5ZWVmZDI4YTY0OGE3NDBmN2RiY2NlNDcwNDBjNjYxYTNiOCJ9"
         }
       ]
@@ -55,7 +55,7 @@
           "version": "repo-lines-v1:sha256:77c63ccb904292b4d20c4dfaee4269cea44dd39cfd54fd3c9f7cc5456a9e2131:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZlNjc4MGE5N2E0NjA2ZGRlMDZjYWU5NTM2NTZjODU4OTE1YWRmM2YzNjkxNjI1YTEzZDRjNGMzMjQ0YWU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJkODI4YTAzN2FjMWM4MTUzNWIxZDU1MDA4MzIzMjNiZmJiODY2YTNhM2Y4N2U3YTY4YzEzYTJiYWU1NmZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc1NzZmNDkxZTJmMzBiYmJmYTk5OTc1MTY1MjFlN2ZmMzExNjYwNTcyNTVlYjNlOTE1MDYxZTZhMjkyYjI4OSJ9"
         },
         {
-          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L449-L453",
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java#L457-L461",
           "version": "repo-lines-v1:sha256:840686b79f686d59cbeb45bf927a1e33da8436cd0134087edbff78f98e0e2ce3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZlNjc4MGE5N2E0NjA2ZGRlMDZjYWU5NTM2NTZjODU4OTE1YWRmM2YzNjkxNjI1YTEzZDRjNGMzMjQ0YWU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJkODI4YTAzN2FjMWM4MTUzNWIxZDU1MDA4MzIzMjNiZmJiODY2YTNhM2Y4N2U3YTY4YzEzYTJiYWU1NmZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJlMjU5M2MzZTEyOGRlNmE4NTY3OTg5NzJlNTg2Y2VlMDE5ODAzYmJlY2RiNDlmZTA4Yjk3NWIxNDg1NDU1OSJ9"
         }
       ]
@@ -121,8 +121,8 @@
       "statement": "SonarRecipeMetadataTest is a parameterized test over every SonarQube recipe asserting that its only tag is its RSPEC id, its display name is not blank and its description ends with a full stop.",
       "evidence": [
         {
-          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java#L17-L63",
-          "version": "repo-lines-v1:sha256:e8cfe48856312d9dff717ae685fd7d1353c5b8a00b4767bb7a8223ca56312082:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZmU2NDYwYmFlZDZiMmRlODhhNTYyNGI5YjdlZmIzMzhmNzZmOTZmZTIyMTc1Y2RhZjIyNjkzZjA0MDcyMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4YjQyN2RkZWQ4OGVkYTZkNTk5YWQxN2Y5MDllZTcxZjgwYTQxZTg4YWYwNWFmZmViNDI1NTY1YTU4NTRkZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java#L17-L72",
+          "version": "repo-lines-v1:sha256:455f814cff936a36943bb5e077f3ac4fe1f6f0a7b65abf3a1661c904093f6490:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZmU2NDYwYmFlZDZiMmRlODhhNTYyNGI5YjdlZmIzMzhmNzZmOTZmZTIyMTc1Y2RhZjIyNjkzZjA0MDcyMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4YjQyN2RkZWQ4OGVkYTZkNTk5YWQxN2Y5MDllZTcxZjgwYTQxZTg4YWYwNWFmZmViNDI1NTY1YTU4NTRkZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -176,11 +176,11 @@
     },
     {
       "id": "claim_54333efe6da343bc81dba2f98fc5a1ba",
-      "statement": "The CodeCleanups composite test in FieldModifiersTest is the only test that loads SimplifyRegularExpressions, and no test runs FixSilentComparisonAndValueBugs as a composite.",
+      "statement": "The CodeCleanups composite test in FieldModifiersTest is the only test that loads SimplifyRegularExpressions and RemoveRedundantJavaCode, and no test runs FixSilentComparisonAndValueBugs as a composite.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L124",
-          "version": "repo-lines-v1:sha256:7e96169ec9033e1eb4610a3cd7226d73c8eb8d461efac46fee7e9e663bce6597:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YzUzN2ZiYWJlZDdlZWRhZDFmOWE1NzkxM2JkNDhhOGJhMWJkMjk0YmNlNGVkYzRhODI4NzlmZDg1M2UyNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U4MmRjNGI3NzUxOGQwZDE5MmY3M2ViOGMwMGViOGYzMjk4N2Q4NmJkMmQ3ZTgyMmMzZjg5NjI0OTI0ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2VmNWVhMDA4ZjIwMjUyNDdkNjc4OWJmMmVlMzVkMGFjNWNmZGI2Y2Q1MmFjNDE4ZTZkYjA4ZjkzNDdhMDgifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L125",
+          "version": "repo-lines-v1:sha256:c57eaea26167b2259e9372a63de6d3a80529116aeb1cfd7be3bd537577a79f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZTdmOTRhOGM0NTY1Y2FjYzJjMWUyOWQ4Y2NhMjQ4MjE3MGI2YTdmZjMyNjNiNmM4MGIzYWJhZDRiYjljNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U4MmRjNGI3NzUxOGQwZDE5MmY3M2ViOGMwMGViOGYzMjk4N2Q4NmJkMmQ3ZTgyMmMzZjg5NjI0OTI0ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2VmNWVhMDA4ZjIwMjUyNDdkNjc4OWJmMmVlMzVkMGFjNWNmZGI2Y2Q1MmFjNDE4ZTZkYjA4ZjkzNDdhMDgifQ"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/FieldModifiersTest.java#L146-L160",
@@ -201,10 +201,20 @@
           "version": "repo-lines-v1:sha256:8205c4bc0b0814d2ddc11a4858133f78daf62c21259a091ed16e5f7916ac5016:eyJzZWxlY3RlZExpbmVDb3VudCI6MjA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5ZTM5ZDRjYmU2OTQxMGY0NjYxNzVlZTllYWZiOTRmZDBkN2YzZTM5MGM1NzkyMWZkOGRhOWZlZWMxMDgxMWJjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyNzRhZTI4OWY2NDM2YWY3ZjlkZGY2MzhmNWNmZDIwZWZmZDFkODA0NTNlMmUzOTVkNTBlYzZiZGFlYjA5MzI1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
+    },
+    {
+      "id": "claim_8a6a25dca0e84fb78a5fa4b97f6ff155",
+      "statement": "RedundantJavaCodeTest covers the nine redundant code recipes, with separate tests of record members, permits clauses and abstract methods they must keep.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/RedundantJavaCodeTest.java#L9-L567",
+          "version": "repo-lines-v1:sha256:0a3191e1e8b7870d5bad83314e3f23bff858c0a31906a4acb59371a67e6cdd86:eyJzZWxlY3RlZExpbmVDb3VudCI6NTU5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYmRlZTAzNDE4MzgyMGY3ZDY1ZDA2ODMxNjlhNzlmODk4MDE0MDc5YmUxNWU1NDJiOTI3ZWEwNTU1NDZlOWE2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMjMxODA4OGQ0OGVlMzRhNDJhYmU4YmJhMDlmNzdhMTk1NTM3M2Y0YTE0ZWY4MzlkODJiYTVjNzNjYjlhODExIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-28T15:26:13.735Z"
+    "at": "2026-12-30T01:50:47.327Z"
   }
 }

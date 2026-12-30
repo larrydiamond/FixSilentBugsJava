@@ -12,10 +12,10 @@ sources:
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
   - id: openwiki-source-a92d6748f9dcc649bf585f45
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringAndJpaAnnotationsTest.java
-generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
+generated: { by: "claude-code", at: "2026-12-30T01:50:47.327Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-27T02:25:51.205Z
+    at: 2026-12-30T01:50:47.327Z
 ---
 
 # Annotation cleanup recipes
@@ -58,7 +58,8 @@ each recipe's single RSPEC tag.
 
 ## Related pages
 
-- [Field modifier recipes](field-modifier-recipes.md) and [Regex cleanup recipes](regex-cleanup-recipes.md), the other `CodeCleanups` recipes
+- [Field modifier recipes](field-modifier-recipes.md), [Regex cleanup recipes](regex-cleanup-recipes.md) and
+  [Redundant code recipes](redundant-code-recipes.md), the other `CodeCleanups` recipes
 - [Logging recipes](logging-recipes.md)
 - [Spring and JPA subclassing and rollback recipes](spring-and-jpa-subclassing-recipes.md)
 - [Shared helpers](../architecture/shared-helpers.md)

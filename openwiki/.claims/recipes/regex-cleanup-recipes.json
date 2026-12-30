@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4b4d9f1fd1d977652ab48627eefa5bba3770fffbfa25660797146b3649217373",
+  "pageVersion": "sha256:d9396a487627ba0bc9668b107d32140c880ae9a54bbb4cda2e2f8d95f100b2f1",
   "claims": [
     {
       "id": "claim_5ec22283684e43a58e9f6f4eb9f7a4b2",
-      "statement": "SimplifyRegularExpressions runs nine regex cleanup recipes and is run by CodeCleanups as its last entry, not by FixSilentBugs.",
+      "statement": "SimplifyRegularExpressions runs nine regex cleanup recipes and is run by CodeCleanups, after its own recipes and before RemoveRedundantJavaCode, not by FixSilentBugs.",
       "evidence": [
         {
           "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L19",
           "version": "repo-lines-v1:sha256:6509b37aa788bd3f95a14230b02a983e2338e1549accafaecdd0f768738da809:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyOTcyYjVkNjI2NDNhMjM3MjIwMzRiZDQ3ZGEyMzE0NGExYTYzZDIwZjkyMjAyYjI2N2Y3ODYyMjk5ODViNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxY2RiYzNkMDczZjc3ZjMyMTk5MGQ1MGMzY2E4NDA2MzNlZDY0YzEzYmUzZWI5OTUwYTI2N2QwNjAzZWM3NDEifQ"
         },
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L124",
-          "version": "repo-lines-v1:sha256:7e96169ec9033e1eb4610a3cd7226d73c8eb8d461efac46fee7e9e663bce6597:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YzUzN2ZiYWJlZDdlZWRhZDFmOWE1NzkxM2JkNDhhOGJhMWJkMjk0YmNlNGVkYzRhODI4NzlmZDg1M2UyNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U4MmRjNGI3NzUxOGQwZDE5MmY3M2ViOGMwMGViOGYzMjk4N2Q4NmJkMmQ3ZTgyMmMzZjg5NjI0OTI0ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2VmNWVhMDA4ZjIwMjUyNDdkNjc4OWJmMmVlMzVkMGFjNWNmZGI2Y2Q1MmFjNDE4ZTZkYjA4ZjkzNDdhMDgifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L125",
+          "version": "repo-lines-v1:sha256:c57eaea26167b2259e9372a63de6d3a80529116aeb1cfd7be3bd537577a79f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZTdmOTRhOGM0NTY1Y2FjYzJjMWUyOWQ4Y2NhMjQ4MjE3MGI2YTdmZjMyNjNiNmM4MGIzYWJhZDRiYjljNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U4MmRjNGI3NzUxOGQwZDE5MmY3M2ViOGMwMGViOGYzMjk4N2Q4NmJkMmQ3ZTgyMmMzZjg5NjI0OTI0ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2VmNWVhMDA4ZjIwMjUyNDdkNjc4OWJmMmVlMzVkMGFjNWNmZGI2Y2Q1MmFjNDE4ZTZkYjA4ZjkzNDdhMDgifQ"
         },
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L125-L149",
-          "version": "repo-lines-v1:sha256:067f7544ee8910ba06a98e13a26cc71c5d6ea6105c90bb36aea2e557410314e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzMxNzE5MjExYTJmNzYxYTg0ZjQ5MzhiMWI1MDA3NTE0Yzk1NTQxZDk5NzllOWNjN2FiZWYzYWY2YTFmOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkYjA0NjFjOWQ5MDMyMDFiM2E3NGRkODQ4YmNlMjU2OWRjNGZmNGUzNjE0YzYyMTFiZDBhNTVmMGU2NzVkNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L126-L150",
+          "version": "repo-lines-v1:sha256:067f7544ee8910ba06a98e13a26cc71c5d6ea6105c90bb36aea2e557410314e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzMxNzE5MjExYTJmNzYxYTg0ZjQ5MzhiMWI1MDA3NTE0Yzk1NTQxZDk5NzllOWNjN2FiZWYzYWY2YTFmOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYmY2YzNiZjM2NzczOWNlZWZiZmExNzAzZjJhNjUyYjkxYjU0MjMyMTEzYzJhODE1MzNkZGMyNmU0MmZlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2ZjE4ZWRlMWU1YWU1MTcyZjkyZWEyZWEwOTQxNGM1NjI2NGZhZjhlYTJkZDUzNWRiNWM5MTUzOTY1Zjc4YTcifQ"
         }
       ]
     },
@@ -119,6 +119,6 @@
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-28T15:26:13.735Z"
+    "at": "2026-12-30T01:50:47.327Z"
   }
 }

@@ -26,10 +26,10 @@ sources:
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/RegexParserTest.java
   - id: openwiki-source-db5cf93e7e469cf1c39bce35
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/RegexSimplificationsTest.java
-generated: { by: "claude-code", at: "2026-12-28T15:26:13.735Z" }
+generated: { by: "claude-code", at: "2026-12-30T01:50:47.327Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-28T15:26:13.735Z
+    at: 2026-12-30T01:50:47.327Z
 ---
 
 # Regex cleanup recipes
@@ -39,8 +39,8 @@ verified:
 returns that rule's id, such as `RSPEC-S6396`, from `getTags`.
 
 These are **cleanups, not bug fixes**: every rewrite matches exactly the same text as the regex it replaces. So the group is
-not part of `FixSilentBugs`. `CodeCleanups` runs it as its last entry, and a consumer can also activate
-`SimplifyRegularExpressions` on its own.
+not part of `FixSilentBugs`. `CodeCleanups` runs it after its own recipes and before `RemoveRedundantJavaCode`, and a
+consumer can also activate `SimplifyRegularExpressions` on its own.
 
 ## Recipes
 
@@ -141,6 +141,7 @@ class. Use `sameCharacters` when changing a character class, and keep capturing 
 ## Related pages
 
 - [Comparison and value recipes](comparison-and-value-recipes.md), including the regex bug fixes
+- [Redundant code recipes](redundant-code-recipes.md), the other SonarQube cleanup group run by `CodeCleanups`
 - [Annotation cleanup recipes](annotation-cleanup-recipes.md) and [Field modifier recipes](field-modifier-recipes.md), the
   other `CodeCleanups` recipes
 - [Shared helpers](../architecture/shared-helpers.md)

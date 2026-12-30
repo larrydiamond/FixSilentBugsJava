@@ -26,6 +26,8 @@ sources:
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/MethodModifiersTest.java
   - id: openwiki-source-f3c74631132429fc19fdc6ae
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/OptionalMethodsShouldNotReturnNullTest.java
+  - id: openwiki-source-35b133193f49fd79488b6952
+    resource: repo://src/test/java/com/ldiamond/fixsilentbugs/RedundantJavaCodeTest.java
   - id: openwiki-source-5462d8d4aa502516cfc82030
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/RegexArgumentsTest.java
   - id: openwiki-source-7694891eb2aac717c5b802ac
@@ -40,10 +42,10 @@ sources:
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java
   - id: openwiki-source-5fad7871fdeb1de9797a4625
     resource: repo://src/test/java/com/ldiamond/fixsilentbugs/ValuesTest.java
-generated: { by: "claude-code", at: "2026-12-28T15:26:13.735Z" }
+generated: { by: "claude-code", at: "2026-12-30T01:50:47.327Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-28T15:26:13.735Z
+    at: 2026-12-30T01:50:47.327Z
 ---
 
 # Recipe tests and mutation testing
@@ -54,7 +56,7 @@ verified:
 |---|---|
 | `JUnit5TestsTest` | `JUnit5TestsCantBeStatic`, `JUnit5TestsCantBePrivate`, the `FixSilentJUnit5Bugs` composite |
 | `CompetingTestAnnotationsTest` | `TestMethodsShouldNotHaveCompetingAnnotations` |
-| `SpringProxyTest` | `AsyncMethodsMustBePublic`, `SpringProxiedMethodsMustNotBePrivateFinalOrStatic`, `SpringProxiedMethodsShouldNotBeCalledInsideSameClass`, the `FixSilentSpringProxyBugs` composite |
+| `SpringProxyTest` | `AsyncMethodsMustBePublic`, `SpringProxiedMethodsMustNotBePrivateFinalOrStatic`, `SpringProxiedMethodsShouldNotBeCalledInsideSameClass` (including custom stereotypes, generic beans, name clashes, fields that are not injected and interfaces), the `FixSilentSpringProxyBugs` composite |
 | `OptionalMethodsShouldNotReturnNullTest` | `OptionalMethodsShouldNotReturnNull`, and the recipe running through the top-level `FixSilentBugs` composite |
 | `SpringAndJpaAnnotationsTest` | `RequestMappingMethodsMustNotBePrivate`, `ConfigurationClassesMustNotBeFinal`, `JpaEntitiesMustNotBeFinal`, `TransactionalMethodsShouldRollBackForCheckedExceptions`, `RemoveResponseBodyInRestController`, `BeanValidationConstraintsShouldNotBeOnStaticFields` |
 | `ConcurrencyTest` | `DoubleCheckedLockingFieldsMustBeVolatile`, `StaticFormatsAndCalendarsMustBeThreadLocal`, the `FixSilentConcurrencyBugs` composite |
@@ -67,13 +69,15 @@ verified:
 | `RegexArgumentsTest` | `BareDotShouldNotBeUsedAsRegex`, `PipeAndFileSeparatorShouldBeQuotedInRegex` |
 | `RegexParserTest` | The `Regex` parser and printer and the `RegexLiterals` helpers on their own, without a recipe: regexes that must print back exactly as written, syntax it must refuse, the structure it reads, `sameCharacters` under flags and `javaString` |
 | `RegexSimplificationsTest` | The nine regex cleanup recipes, the call, flag and literal checks they share through `RegexLiterals`, and `CaseInsensitiveRegexShouldUseUnicodeCase` |
+| `RedundantJavaCodeTest` | The nine redundant code recipes, with separate tests of the record members, `permits` clauses and abstract methods they must keep |
 | `SonarRecipeMetadataTest` | Every SonarQube recipe: one parameterized test asserting that its only tag is its `RSPEC-Snnnn` id, its display name is not blank and its description ends with a full stop |
 
 The code cleanup recipes start from a typical before-and-after example and add the cases each recipe must leave alone.
 The SonarQube test classes pair each recipe's positive test with one of the code it must leave alone. A new SonarQube
 recipe also needs a row in `SonarRecipeMetadataTest.recipes()`; nothing checks that every tagged recipe is listed there.
-No test runs the `FixSilentComparisonAndValueBugs` composite. `SimplifyRegularExpressions` is loaded only through the
-`CodeCleanups` composite test in `FieldModifiersTest`, whose samples contain no regex, so no test exercises it.
+No test runs the `FixSilentComparisonAndValueBugs` composite. `SimplifyRegularExpressions` and `RemoveRedundantJavaCode`
+are loaded only through the `CodeCleanups` composite test in `FieldModifiersTest`, whose samples contain neither a regex
+nor redundant code, so no test exercises either composite.
 A scanning recipe is tested with two `java(...)` sources in one `rewriteRun`, so the scan sees an assignment in the other file.
 
 ## How a recipe test works
@@ -119,8 +123,9 @@ still correct, result.
 - **PIT:** runs as part of `check`, so every `./gradlew build` and every CI run includes it. It mutates the recipe classes
   and reruns the tests; a mutation the tests don't catch "survives". The build fails below 77% mutation score, 88% line
   coverage or 83% test strength, under the measured 88%, 95% and 92%. Reports go to `build/reports/pitest/`. Most surviving and uncovered mutations are in
-  `SpringProxiedMethodsShouldNotBeCalledInsideSameClass`, `DoubleCheckedLockingShouldAssignLast` and `Regex`, which are
-  the best places to add tests before raising the floors. `MethodModifiersTest` brought `MethodModifiers` down to one
+  `DoubleCheckedLockingShouldAssignLast`, `Regex` and `FinalFieldsWithConstantValuesShouldBeStatic`, which are the best
+  places to add tests before raising the floors. `SpringProxyTest` leaves three mutations alive in
+  `SpringProxiedMethodsShouldNotBeCalledInsideSameClass`, none of which can change the recipe's output. `MethodModifiersTest` brought `MethodModifiers` down to one
   surviving mutation, a boundary that only matters for modifiers outside the canonical order.
 
 Run only the tests with `./gradlew test`, or only mutation testing with `./gradlew pitest`.
