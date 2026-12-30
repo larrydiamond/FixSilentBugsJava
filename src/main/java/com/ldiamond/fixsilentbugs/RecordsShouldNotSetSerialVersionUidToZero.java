@@ -8,6 +8,7 @@ import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.tree.J;
 
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -41,8 +42,8 @@ public class RecordsShouldNotSetSerialVersionUidToZero extends Recipe {
                 if (cd.getKind() != J.ClassDeclaration.Kind.Type.Record) {
                     return cd;
                 }
-                return cd.withBody(cd.getBody().withStatements(ListUtils.map(cd.getBody().getStatements(), statement ->
-                        isZeroSerialVersionUid(statement) ? null : statement)));
+                return cd.withBody(cd.getBody().withStatements(Objects.requireNonNull(ListUtils.map(cd.getBody().getStatements(), statement ->
+                        isZeroSerialVersionUid(statement) ? null : statement))));
             }
         };
     }

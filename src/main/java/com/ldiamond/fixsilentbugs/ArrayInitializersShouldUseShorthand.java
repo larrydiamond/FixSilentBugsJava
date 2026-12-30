@@ -10,6 +10,7 @@ import org.openrewrite.java.tree.Space;
 import org.openrewrite.java.tree.TypeUtils;
 
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -45,7 +46,7 @@ public class ArrayInitializersShouldUseShorthand extends Recipe {
                     declarations.getTypeExpression() instanceof J.Identifier identifier && "var".equals(identifier.getSimpleName())) {
                     return declarations;
                 }
-                return declarations.withVariables(ListUtils.map(declarations.getVariables(), variable -> {
+                return declarations.withVariables(Objects.requireNonNull(ListUtils.map(declarations.getVariables(), variable -> {
                     if (variable.getInitializer() instanceof J.NewArray newArray && newArray.getTypeExpression() != null &&
                         newArray.getInitializer() != null && newArray.getDimensions().stream()
                                 .allMatch(dimension -> dimension.getIndex() instanceof J.Empty) &&
@@ -57,7 +58,7 @@ public class ArrayInitializersShouldUseShorthand extends Recipe {
                         return variable.withInitializer(shorthand);
                     }
                     return variable;
-                }));
+                })));
             }
         };
     }

@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -56,8 +57,8 @@ public class RedundantRecordMembersShouldBeRemoved extends Recipe {
                     }
                     components.add(declaration);
                 }
-                return cd.withBody(cd.getBody().withStatements(ListUtils.map(cd.getBody().getStatements(), statement ->
-                        statement instanceof J.MethodDeclaration method && isRedundant(method, components) ? null : statement)));
+                return cd.withBody(cd.getBody().withStatements(Objects.requireNonNull(ListUtils.map(cd.getBody().getStatements(), statement ->
+                        statement instanceof J.MethodDeclaration method && isRedundant(method, components) ? null : statement))));
             }
         };
     }

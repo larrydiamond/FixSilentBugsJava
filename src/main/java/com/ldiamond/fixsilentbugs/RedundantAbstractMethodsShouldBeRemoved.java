@@ -11,6 +11,7 @@ import org.openrewrite.java.tree.TypeUtils;
 
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -46,8 +47,8 @@ public class RedundantAbstractMethodsShouldBeRemoved extends Recipe {
                 if (cd.getKind() != J.ClassDeclaration.Kind.Type.Class || !cd.hasModifier(J.Modifier.Type.Abstract)) {
                     return cd;
                 }
-                return cd.withBody(cd.getBody().withStatements(ListUtils.map(cd.getBody().getStatements(), statement ->
-                        statement instanceof J.MethodDeclaration method && repeatsInterfaceMethod(method) ? null : statement)));
+                return cd.withBody(cd.getBody().withStatements(Objects.requireNonNull(ListUtils.map(cd.getBody().getStatements(), statement ->
+                        statement instanceof J.MethodDeclaration method && repeatsInterfaceMethod(method) ? null : statement))));
             }
         };
     }
