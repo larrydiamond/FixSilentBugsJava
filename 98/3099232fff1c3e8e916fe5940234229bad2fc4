@@ -1,0 +1,146 @@
+src/main/java/com/ldiamond/fixsilentbugs/GettersAndSettersShouldBeSynchronizedInPairs.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 18,20,35-39,51,55-57,62-99
+  s_e10a1c23b595ea::t_7f15984da8b48f 100
+openwiki/.claims/recipes/annotation-cleanup-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-58
+openwiki/.claims/architecture/shared-helpers.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,20,34,108-191,196
+calm.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 8,20,32
+openwiki/.claims/recipes/spring-proxy-visibility-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,54-63,68
+openwiki/recipes/regex-cleanup-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-147
+openwiki/.claims/operations/build-and-ci.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,21,24-25,34-35,44,54,64,94,104,114-129,136
+openwiki/.claims/recipes/spring-and-jpa-subclassing-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-90
+openwiki/.claims/recipes/logging-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,44-45,48-49,56
+openwiki/operations/build-and-ci.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 15,18,36-37,47-49,58-59
+openwiki/.claims/recipes/regex-cleanup-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-124
+openwiki/.claims/workflows/adding-a-recipe.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,10-11,27,30-31,40,51-85,92
+openwiki/testing/recipe-tests.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 9-16,25-26,29-38,41-43,46,56,59,61,64-70,73-76,81-83,107-109,121-124,132
+src/main/java/com/ldiamond/fixsilentbugs/OverridesOfSynchronizedMethodsShouldBeSynchronized.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 23-26
+  s_e10a1c23b595ea::t_f8a934c67fc5a7 22
+src/main/java/com/ldiamond/fixsilentbugs/RegexLiterals.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 17,59-60
+src/main/java/com/ldiamond/fixsilentbugs/CompareToResultsShouldNotBeCheckedForSpecificValues.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 64,71-81
+README.md
+  s_e10a1c23b595ea::t_580be90cb99c78 128-136
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,19-21,24-25,43,57,70,73-75,77-84,86-94,96-106,110,112-116,118-126,1109-1111
+openwiki/.last-update.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 2,4
+src/main/java/com/ldiamond/fixsilentbugs/TransactionalMethodsShouldRollBackForCheckedExceptions.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 33-37
+openwiki/recipes/spring-and-jpa-subclassing-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-110
+src/main/java/com/ldiamond/fixsilentbugs/TestMethodsShouldNotHaveCompetingAnnotations.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 42-45
+  s_e10a1c23b595ea::t_8caa6e280c57cf 41
+openwiki/architecture/index.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 3-4
+src/main/java/com/ldiamond/fixsilentbugs/VolatileCompoundOperationsShouldUseAtomics.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 18,63-67,73-86,89-92,96-108,110-145,147-149,151
+src/test/java/com/ldiamond/fixsilentbugs/MethodModifiersTest.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-231
+src/main/java/com/ldiamond/fixsilentbugs/PipeAndFileSeparatorShouldBeQuotedInRegex.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 15,52-53
+src/main/java/com/ldiamond/fixsilentbugs/BareDotShouldNotBeUsedAsRegex.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 12,46
+src/test/java/com/ldiamond/fixsilentbugs/RegexParserTest.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 37
+openwiki/architecture/overview.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 4,8,14-15,32,38,43-48,51-52,55,61,63,68-70,74-75,78-84,90,93,95,97,99-100,107-108,111-112,135-138
+src/main/java/com/ldiamond/fixsilentbugs/ReadObjectShouldNotBeSynchronized.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 50-55
+openwiki/workflows/index.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 3
+openwiki/recipes/annotation-cleanup-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-64
+src/main/java/com/ldiamond/fixsilentbugs/CaseInsensitiveRegexShouldUseUnicodeCase.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 13,59
+openwiki/.claims/recipes/field-modifier-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,10-11,20,30-31,58
+openwiki/quickstart.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 13,16,22-24,27-29,31-35,37-39,44,55-56,58,76-77,79,82,84,86-88
+openwiki/recipes/junit5-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 4-5,11-16,19-22,29-30,36,49-56,66-68
+src/main/java/com/ldiamond/fixsilentbugs/CreatedExceptionsShouldBeThrown.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 15,50
+openwiki/.claims/testing/recipe-tests.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,7,9-12,18-27,65,68-69,78,100-203,208
+openwiki/recipes/concurrency-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 4-5,9-18,21-22,25-27,30,35-48,71-73,99-156,162-165
+src/main/java/com/ldiamond/fixsilentbugs/BeanValidationConstraintsShouldNotBeOnStaticFields.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 23-28
+openwiki/recipes/comparison-and-value-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-155
+openwiki/workflows/adding-a-recipe.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 4,13-16,19-21,24,30,35-36,44-48,55-57,63-69,79-80,93-95,102-104,123-124
+src/test/java/com/ldiamond/fixsilentbugs/SpringProxyTest.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 5,7,11-16,504-822
+openwiki/recipes/spring-proxy-visibility-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 11-12,15-18,28-30,71
+openwiki/recipes/logging-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 18
+src/main/java/com/ldiamond/fixsilentbugs/Regex.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 262-269,274-292,296-297,299,301,308-349,357-372,376-377,389-413,417-418,422-441,444-455,458
+src/main/java/com/ldiamond/fixsilentbugs/RegexSplicing.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 47
+openwiki/architecture/shared-helpers.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 4,7-10,17-18,21-24,27,29,41,51-61,72,97-116,123-124,126
+src/main/java/com/ldiamond/fixsilentbugs/JpaEntitiesMustNotBeFinal.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 29-35
+src/main/java/com/ldiamond/fixsilentbugs/ScheduledThreadPoolMaximumSizeShouldNotBeSet.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 13,42-43,48-53
+src/main/java/com/ldiamond/fixsilentbugs/RequestMappingMethodsMustNotBePrivate.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 54-58
+openwiki/.claims/recipes/junit5-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,44-67,72
+openwiki/.claims/recipes/comparison-and-value-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 1-136
+openwiki/recipes/field-modifier-recipes.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 16
+AGENTS.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 27-30
+openwiki/.claims/architecture/overview.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,7,10-11,17,20-21,73,76-81,87,90-91,121,125-173,180
+openwiki/.page-manifest.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 5-7,9,12-14,16,19-21,23,26-28,30-44,47-49,51,54-56,58,61-63,65,68-70,72,81-94,96-98,100,110-112,114,117-119,121
+src/main/java/com/ldiamond/fixsilentbugs/DoubleCheckedLockingShouldAssignLast.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 51-66,68-70,72-75,77-82,84-86,88-93,96-102,105,108-129,131-133,135-147,149-151,153-162,164-168,170-174,176-177,179,182-185,187-205,208-225,229,231-237,239-247,249-255,257-258
+  s_e10a1c23b595ea::t_49683b0ed03da0 259-260
+openwiki/.claims/quickstart.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,7,10-11,20-21,30,48
+build.gradle.kts
+  s_e10a1c23b595ea::t_69693e662d6a6b 11,87
+openwiki/recipes/index.md
+  s_e10a1c23b595ea::t_69693e662d6a6b 3-5,7,10-11
+src/main/java/com/ldiamond/fixsilentbugs/RandomIntegersShouldUseNextInt.java
+  s_e10a1c23b595ea::t_69693e662d6a6b 50-51,56,61-93
+openwiki/.claims/recipes/concurrency-recipes.json
+  s_e10a1c23b595ea::t_69693e662d6a6b 3,68-153,158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "983099232fff1c3e8e916fe5940234229bad2fc4",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
