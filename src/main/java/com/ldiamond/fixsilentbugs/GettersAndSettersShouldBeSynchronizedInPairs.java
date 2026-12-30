@@ -33,13 +33,13 @@ public class GettersAndSettersShouldBeSynchronizedInPairs extends Recipe {
     }
 
     @Override
-    public String getDisplayName() {
-        return "Getters and setters should be synchronized in pairs";
+    public Set<String> getTags() {
+        return Collections.singleton("RSPEC-S2886");
     }
 
     @Override
-    public Set<String> getTags() {
-        return Collections.singleton("RSPEC-S2886");
+    public String getDisplayName() {
+        return "Getters and setters should be synchronized in pairs";
     }
 
     @Override

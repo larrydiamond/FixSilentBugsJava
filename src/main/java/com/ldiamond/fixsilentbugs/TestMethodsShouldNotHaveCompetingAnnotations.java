@@ -34,13 +34,13 @@ public class TestMethodsShouldNotHaveCompetingAnnotations extends Recipe {
     }
 
     @Override
-    public Set<String> getTags() {
-        return Collections.singleton("RSPEC-S5967");
+    public String getDisplayName() {
+        return "Test methods should not have competing test annotations";
     }
 
     @Override
-    public String getDisplayName() {
-        return "Test methods should not have competing test annotations";
+    public Set<String> getTags() {
+        return Collections.singleton("RSPEC-S5967");
     }
 
     @Override
