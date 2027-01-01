@@ -142,11 +142,11 @@ public class MonthsAndDaysOfWeekShouldUseEnums extends Recipe {
         String day = dayName(number);
         String code;
         if (GET_MONTH_VALUE.matches(getter) && selectType != null && month != null) {
-            code = "#{any(" + selectType.getFullyQualifiedName() + ")}.getMonth()" + operator + "Month." + month;
+            code = placeholder(selectType.getFullyQualifiedName()) + ".getMonth()" + operator + "Month." + month;
         } else if (MONTH_GET_VALUE.matches(getter) && month != null) {
-            code = "#{any(" + MONTH + ")}" + operator + "Month." + month;
+            code = placeholder(MONTH) + operator + "Month." + month;
         } else if (DAY_OF_WEEK_GET_VALUE.matches(getter) && day != null) {
-            code = "#{any(" + DAY_OF_WEEK + ")}" + operator + "DayOfWeek." + day;
+            code = placeholder(DAY_OF_WEEK) + operator + "DayOfWeek." + day;
         } else {
             return comparison;
         }
@@ -154,6 +154,13 @@ public class MonthsAndDaysOfWeekShouldUseEnums extends Recipe {
                 .imports(MONTH, DAY_OF_WEEK)
                 .build()
                 .apply(cursor, comparison.getCoordinates().replace(), select);
+    }
+
+    /*
+     * A template placeholder for an expression of the type.
+     */
+    private static String placeholder(String type) {
+        return "#{any(" + type + ")}";
     }
 
     private static J constant(String enumType, String constant, Cursor cursor, Expression replaced) {

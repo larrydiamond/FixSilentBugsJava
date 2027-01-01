@@ -24,6 +24,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class ThreadLocalsShouldUseWithInitial extends Recipe {
 
+    private static final String THREAD_LOCAL = "java.lang.ThreadLocal";
+
     @Override
     public String getDisplayName() {
         return "`ThreadLocal.withInitial` should be used instead of overriding `initialValue`";
@@ -64,7 +66,7 @@ public class ThreadLocalsShouldUseWithInitial extends Recipe {
      */
     private static @Nullable Expression initialValue(J.NewClass newClass) {
         if (newClass.getBody() == null || newClass.getClazz() == null ||
-            !TypeUtils.isOfClassType(newClass.getClazz().getType(), "java.lang.ThreadLocal") ||
+            !TypeUtils.isOfClassType(newClass.getClazz().getType(), THREAD_LOCAL) ||
             newClass.getArguments().stream().anyMatch(argument -> !(argument instanceof J.Empty)) ||
             newClass.getBody().getStatements().size() != 1 || !newClass.getBody().getEnd().getComments().isEmpty() ||
             !(newClass.getBody().getStatements().get(0) instanceof J.MethodDeclaration method) ||
@@ -93,7 +95,7 @@ public class ThreadLocalsShouldUseWithInitial extends Recipe {
             public J.MethodInvocation visitMethodInvocation(J.MethodInvocation method, AtomicBoolean found) {
                 JavaType.Method type = method.getMethodType();
                 if (method.getSelect() == null &&
-                    (type == null || TypeUtils.isAssignableTo("java.lang.ThreadLocal", type.getDeclaringType()))) {
+                    (type == null || TypeUtils.isAssignableTo(THREAD_LOCAL, type.getDeclaringType()))) {
                     found.set(true);
                 }
                 return super.visitMethodInvocation(method, found);
@@ -118,6 +120,6 @@ public class ThreadLocalsShouldUseWithInitial extends Recipe {
             J.MethodDeclaration method = Enclosing.method(cursor.getParentTreeCursor());
             target = method == null || method.getMethodType() == null ? null : method.getMethodType().getReturnType();
         }
-        return TypeUtils.isOfClassType(target, "java.lang.ThreadLocal");
+        return TypeUtils.isOfClassType(target, THREAD_LOCAL);
     }
 }

@@ -68,7 +68,7 @@ public class SimpleStringFormatsShouldBeConcatenations extends Recipe {
                 StringBuilder code = new StringBuilder();
                 int next = 0;
                 for (String piece : pieces) {
-                    if (code.length() > 0) {
+                    if (!code.isEmpty()) {
                         code.append(" + ");
                     }
                     if (piece != null) {
@@ -107,10 +107,10 @@ public class SimpleStringFormatsShouldBeConcatenations extends Recipe {
                 text.append('%');
                 i++;
             } else if (i + 1 < body.length() && body.charAt(i + 1) == 's') {
-                if (text.length() == 0 && !pieces.isEmpty() && pieces.get(pieces.size() - 1) == null) {
+                if (text.isEmpty() && !pieces.isEmpty() && pieces.get(pieces.size() - 1) == null) {
                     return null;
                 }
-                if (text.length() > 0) {
+                if (!text.isEmpty()) {
                     pieces.add(text.toString());
                     text.setLength(0);
                 }
@@ -120,7 +120,7 @@ public class SimpleStringFormatsShouldBeConcatenations extends Recipe {
                 return null;
             }
         }
-        if (text.length() > 0) {
+        if (!text.isEmpty()) {
             pieces.add(text.toString());
         }
         return pieces;

@@ -73,8 +73,8 @@ public class OddnessChecksShouldWorkForNegativeNumbers extends Recipe {
 
     private static boolean isLiteral(Expression expression, long value) {
         return Expressions.unwrap(expression) instanceof J.Literal literal &&
-               (literal.getValue() instanceof Integer || literal.getValue() instanceof Long) &&
-               ((Number) literal.getValue()).longValue() == value;
+               literal.getValue() instanceof Number number && (number instanceof Integer || number instanceof Long) &&
+               number.longValue() == value;
     }
 
     private static J.Literal zero(J.Literal one) {

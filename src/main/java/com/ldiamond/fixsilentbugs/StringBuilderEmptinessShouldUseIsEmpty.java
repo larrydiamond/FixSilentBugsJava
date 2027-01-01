@@ -23,6 +23,8 @@ import java.util.Set;
  */
 public class StringBuilderEmptinessShouldUseIsEmpty extends Recipe {
 
+    private static final String STRING_BUILDER = "java.lang.StringBuilder";
+    private static final String STRING_BUFFER = "java.lang.StringBuffer";
     private static final MethodMatcher TO_STRING = new MethodMatcher("java.lang.Object toString()", true);
     private static final MethodMatcher LENGTH = new MethodMatcher("java.lang.CharSequence length()", true);
     private static final MethodMatcher STRING_IS_EMPTY = new MethodMatcher("java.lang.String isEmpty()");
@@ -88,8 +90,8 @@ public class StringBuilderEmptinessShouldUseIsEmpty extends Recipe {
             }
 
             private J emptinessCheck(Expression builder, boolean negated, J replaced) {
-                String type = TypeUtils.isAssignableTo("java.lang.StringBuffer", builder.getType()) ?
-                        "java.lang.StringBuffer" : "java.lang.StringBuilder";
+                String type = TypeUtils.isAssignableTo(STRING_BUFFER, builder.getType()) ?
+                        STRING_BUFFER : STRING_BUILDER;
                 return JavaTemplate.builder((negated ? "!" : "") + "#{any(" + type + ")}.isEmpty()")
                         .build()
                         .apply(getCursor(), ((Expression) replaced).getCoordinates().replace(), builder);
@@ -120,8 +122,8 @@ public class StringBuilderEmptinessShouldUseIsEmpty extends Recipe {
     }
 
     private static boolean isBuilder(Expression expression) {
-        return TypeUtils.isAssignableTo("java.lang.StringBuilder", expression.getType()) ||
-               TypeUtils.isAssignableTo("java.lang.StringBuffer", expression.getType());
+        return TypeUtils.isAssignableTo(STRING_BUILDER, expression.getType()) ||
+               TypeUtils.isAssignableTo(STRING_BUFFER, expression.getType());
     }
 
     private static boolean isEmptyString(Expression expression) {

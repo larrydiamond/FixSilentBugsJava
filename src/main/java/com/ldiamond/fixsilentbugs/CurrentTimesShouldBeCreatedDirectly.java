@@ -34,24 +34,39 @@ public class CurrentTimesShouldBeCreatedDirectly extends Recipe {
     /*
      * For each java.time type whose now() result is converted: the types that from() can always build from it.
      */
+    private static final String JAVA_TIME = "java.time.";
+    private static final String CLOCK = JAVA_TIME + "Clock";
+
+    // Simple names of the java.time types that have both now() and from()
+    private static final String INSTANT = "Instant";
+    private static final String LOCAL_DATE = "LocalDate";
+    private static final String LOCAL_DATE_TIME = "LocalDateTime";
+    private static final String LOCAL_TIME = "LocalTime";
+    private static final String MONTH_DAY = "MonthDay";
+    private static final String OFFSET_DATE_TIME = "OffsetDateTime";
+    private static final String OFFSET_TIME = "OffsetTime";
+    private static final String YEAR = "Year";
+    private static final String YEAR_MONTH = "YearMonth";
+    private static final String ZONED_DATE_TIME = "ZonedDateTime";
+
     private static final Map<String, Set<String>> CONVERTIBLE = new HashMap<>();
 
     static {
-        List<String> dateTimeParts = Arrays.asList("LocalDate", "LocalTime", "LocalDateTime", "YearMonth", "Year", "MonthDay");
+        List<String> dateTimeParts = Arrays.asList(LOCAL_DATE, LOCAL_TIME, LOCAL_DATE_TIME, YEAR_MONTH, YEAR, MONTH_DAY);
         Set<String> fromOffset = new HashSet<>(dateTimeParts);
-        fromOffset.addAll(Arrays.asList("OffsetDateTime", "OffsetTime", "Instant"));
+        fromOffset.addAll(Arrays.asList(OFFSET_DATE_TIME, OFFSET_TIME, INSTANT));
         // ZonedDateTime.from(OffsetDateTime.now()) has the offset as its zone, where ZonedDateTime.now() has the region
         Set<String> fromZoned = new HashSet<>(fromOffset);
-        fromZoned.add("ZonedDateTime");
-        CONVERTIBLE.put("ZonedDateTime", fromZoned);
-        CONVERTIBLE.put("OffsetDateTime", fromOffset);
-        CONVERTIBLE.put("LocalDateTime", new HashSet<>(dateTimeParts));
-        CONVERTIBLE.put("LocalDate", new HashSet<>(Arrays.asList("LocalDate", "YearMonth", "Year", "MonthDay")));
-        CONVERTIBLE.put("LocalTime", Collections.singleton("LocalTime"));
-        CONVERTIBLE.put("OffsetTime", new HashSet<>(Arrays.asList("LocalTime", "OffsetTime")));
-        CONVERTIBLE.put("YearMonth", new HashSet<>(Arrays.asList("YearMonth", "Year")));
-        CONVERTIBLE.put("Year", Collections.singleton("Year"));
-        CONVERTIBLE.put("MonthDay", Collections.singleton("MonthDay"));
+        fromZoned.add(ZONED_DATE_TIME);
+        CONVERTIBLE.put(ZONED_DATE_TIME, fromZoned);
+        CONVERTIBLE.put(OFFSET_DATE_TIME, fromOffset);
+        CONVERTIBLE.put(LOCAL_DATE_TIME, new HashSet<>(dateTimeParts));
+        CONVERTIBLE.put(LOCAL_DATE, new HashSet<>(Arrays.asList(LOCAL_DATE, YEAR_MONTH, YEAR, MONTH_DAY)));
+        CONVERTIBLE.put(LOCAL_TIME, Collections.singleton(LOCAL_TIME));
+        CONVERTIBLE.put(OFFSET_TIME, new HashSet<>(Arrays.asList(LOCAL_TIME, OFFSET_TIME)));
+        CONVERTIBLE.put(YEAR_MONTH, new HashSet<>(Arrays.asList(YEAR_MONTH, YEAR)));
+        CONVERTIBLE.put(YEAR, Collections.singleton(YEAR));
+        CONVERTIBLE.put(MONTH_DAY, Collections.singleton(MONTH_DAY));
     }
 
     @Override
@@ -95,7 +110,7 @@ public class CurrentTimesShouldBeCreatedDirectly extends Recipe {
                             .apply(getCursor(), m.getCoordinates().replace());
                 }
                 Expression argument = nowArguments.get(0);
-                String type = TypeUtils.isAssignableTo("java.time.Clock", argument.getType()) ? "java.time.Clock" : "java.time.ZoneId";
+                String type = TypeUtils.isAssignableTo(CLOCK, argument.getType()) ? CLOCK : "java.time.ZoneId";
                 return JavaTemplate.builder(select + ".now(#{any(" + type + ")})")
                         .contextSensitive()
                         .build()
@@ -111,8 +126,8 @@ public class CurrentTimesShouldBeCreatedDirectly extends Recipe {
     private static @Nullable List<Expression> nowArguments(J.MethodInvocation source, String target) {
         if ((AT_ZONE.matches(source) || AT_OFFSET.matches(source)) && source.getSelect() != null &&
             Expressions.unwrap(source.getSelect()) instanceof J.MethodInvocation instant && INSTANT_NOW.matches(instant)) {
-            String converted = AT_ZONE.matches(source) ? "ZonedDateTime" : "OffsetDateTime";
-            return CONVERTIBLE.get(converted).contains(target) && !"Instant".equals(target) ? source.getArguments() : null;
+            String converted = AT_ZONE.matches(source) ? ZONED_DATE_TIME : OFFSET_DATE_TIME;
+            return CONVERTIBLE.get(converted).contains(target) && !INSTANT.equals(target) ? source.getArguments() : null;
         }
         String sourceType = javaTimeType(source);
         if (sourceType == null || !"now".equals(source.getSimpleName()) || !CONVERTIBLE.containsKey(sourceType) ||
@@ -120,8 +135,8 @@ public class CurrentTimesShouldBeCreatedDirectly extends Recipe {
             return null;
         }
         List<Expression> arguments = source.getArguments().stream().filter(argument -> !(argument instanceof J.Empty)).toList();
-        boolean zoned = arguments.size() == 1 && !TypeUtils.isAssignableTo("java.time.Clock", arguments.get(0).getType());
-        return "Instant".equals(target) && zoned ? null : arguments;
+        boolean zoned = arguments.size() == 1 && !TypeUtils.isAssignableTo(CLOCK, arguments.get(0).getType());
+        return INSTANT.equals(target) && zoned ? null : arguments;
     }
 
     /*
@@ -133,7 +148,7 @@ public class CurrentTimesShouldBeCreatedDirectly extends Recipe {
             return null;
         }
         String declaring = type.getDeclaringType().getFullyQualifiedName();
-        return declaring.startsWith("java.time.") && declaring.indexOf('.', "java.time.".length()) < 0 ?
-                declaring.substring("java.time.".length()) : null;
+        return declaring.startsWith(JAVA_TIME) && declaring.indexOf('.', JAVA_TIME.length()) < 0 ?
+                declaring.substring(JAVA_TIME.length()) : null;
     }
 }

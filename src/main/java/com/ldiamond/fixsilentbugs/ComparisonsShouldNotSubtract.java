@@ -46,11 +46,12 @@ public class ComparisonsShouldNotSubtract extends Recipe {
             @Override
             public J visitReturn(J.Return aReturn, ExecutionContext ctx) {
                 J.Return r = (J.Return) super.visitReturn(aReturn, ctx);
-                if (r.getExpression() == null || !isComparisonResult(getCursor())) {
+                Expression returned = r.getExpression();
+                if (returned == null || !isComparisonResult(getCursor())) {
                     return r;
                 }
-                Expression compared = compare(r.getExpression(), new Cursor(getCursor(), r.getExpression()));
-                return compared == r.getExpression() ? r : r.withExpression(compared);
+                Expression compared = compare(returned, new Cursor(getCursor(), returned));
+                return compared == returned ? r : r.withExpression(compared);
             }
 
             @Override
@@ -80,7 +81,7 @@ public class ComparisonsShouldNotSubtract extends Recipe {
             wrapper = wrapperOfWideDifference(binary);
             difference = binary;
         }
-        if (wrapper == null) {
+        if (wrapper == null || difference == null) {
             return expression;
         }
         String type = wrapper.equals("Integer") ? "int" : wrapper.toLowerCase();

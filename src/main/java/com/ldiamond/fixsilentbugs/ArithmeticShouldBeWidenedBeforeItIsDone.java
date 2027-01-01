@@ -198,14 +198,15 @@ public class ArithmeticShouldBeWidenedBeforeItIsDone extends Recipe {
     }
 
     private static Expression widenOperand(Expression operand, JavaType.Primitive to) {
-        if (operand instanceof J.Literal literal && literal.getValue() instanceof Integer && literal.getValueSource() != null &&
-            isDecimal(literal.getValueSource())) {
+        if (operand instanceof J.Literal literal && literal.getValue() instanceof Integer integer) {
             String source = literal.getValueSource();
-            return switch (to) {
-                case Long -> literal.withValueSource(source + "L").withValue(((Integer) literal.getValue()).longValue()).withType(to);
-                case Float -> literal.withValueSource(source + "F").withValue(((Integer) literal.getValue()).floatValue()).withType(to);
-                default -> literal.withValueSource(source + ".0").withValue(((Integer) literal.getValue()).doubleValue()).withType(to);
-            };
+            if (source != null && isDecimal(source)) {
+                return switch (to) {
+                    case Long -> literal.withValueSource(source + "L").withValue(integer.longValue()).withType(to);
+                    case Float -> literal.withValueSource(source + "F").withValue(integer.floatValue()).withType(to);
+                    default -> literal.withValueSource(source + ".0").withValue(integer.doubleValue()).withType(to);
+                };
+            }
         }
         return new J.TypeCast(randomId(), operand.getPrefix(), Markers.EMPTY,
                 new J.ControlParentheses<TypeTree>(randomId(), Space.EMPTY, Markers.EMPTY,
