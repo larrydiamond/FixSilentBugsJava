@@ -1,0 +1,143 @@
+src/test/java/com/ldiamond/fixsilentbugs/ArithmeticTest.java
+  s_e10a1c23b595ea::t_604a83870eae88 1-375
+build.gradle.kts
+  s_e10a1c23b595ea::t_5ee02559b8aa58 41-43,85-86
+src/main/java/com/ldiamond/fixsilentbugs/Boxing.java
+  s_e10a1c23b595ea::t_e98017fe47e3c5 1-4,6-78,80-99
+  s_e10a1c23b595ea::t_f80309e9476157 5,79
+README.md
+  s_e10a1c23b595ea::t_c6c2476a4c265a 94-95,109-116,127-129,150-163,688-730,966-1118,1220-1280,1306,1325,1337,1349-1379,1383-1384
+  s_e10a1c23b595ea::t_7fea45c5ffe1cd 1416-1419
+  s_e10a1c23b595ea::t_fcb6d3710790a7 1380-1382
+src/main/java/com/ldiamond/fixsilentbugs/IteratorNextShouldThrowNoSuchElementException.java
+  s_e10a1c23b595ea::t_04cb0a79ba5074 60,65,82-88
+  s_e10a1c23b595ea::t_2108ab071c4bee 69,91
+  s_e10a1c23b595ea::t_83c53bdf472e08 1-59,61-63,68,71,73-81,89-90,92-121
+  s_e10a1c23b595ea::t_e01586faa46727 64,66-67,70,72
+src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
+  s_e10a1c23b595ea::t_7b73bfab74be78 68-71,83-84,93-98,114-121,130-133,142-144,147,182-183,197-225
+src/main/java/com/ldiamond/fixsilentbugs/ThreadLocalsShouldUseWithInitial.java
+  s_e10a1c23b595ea::t_ef26809e9cb076 3,65,106-107,111-117,119-121
+  s_e10a1c23b595ea::t_f0c2522a95c8a8 118
+  s_e10a1c23b595ea::t_2fd644d44e1878 1-2,4-64,66-105,108-110,122-123
+src/main/java/com/ldiamond/fixsilentbugs/Expressions.java
+  s_e10a1c23b595ea::t_43bb96209a6481 1-17,19-21,30-64
+  s_e10a1c23b595ea::t_854d985e102b4d 18,22-29
+src/main/java/com/ldiamond/fixsilentbugs/StringBuilderEmptinessShouldUseIsEmpty.java
+  s_e10a1c23b595ea::t_fe554b20b179bb 1-19,23-63,65-80,82-84,86-89,91-134
+  s_e10a1c23b595ea::t_e1d2d86e1ddcd5 64,81,85,90
+  s_e10a1c23b595ea::t_7b67392dd1bf76 20-22
+src/main/java/com/ldiamond/fixsilentbugs/ComparisonsShouldNotSubtract.java
+  s_e10a1c23b595ea::t_04cb0a79ba5074 78
+  s_e10a1c23b595ea::t_b594863492e508 1-77,79-149
+src/main/java/com/ldiamond/fixsilentbugs/CurrentTimesShouldBeCreatedDirectly.java
+  s_e10a1c23b595ea::t_11d142d521615a 1-40,46,48-81,83-89,91-139
+  s_e10a1c23b595ea::t_783c629af29b87 41-45,47,82,90
+src/test/java/com/ldiamond/fixsilentbugs/ChecksAndLabelsTest.java
+  s_e10a1c23b595ea::t_294b50ec7a7321 1-104,107-111,113-581
+  s_e10a1c23b595ea::t_cec491e18e13d9 105-106,112
+src/test/java/com/ldiamond/fixsilentbugs/WaitAndThreadPoolTest.java
+  s_e10a1c23b595ea::t_10240f36fa6f3d 1-156,158-161,164-169,171-172,174,176-179,188,200-279
+  s_e10a1c23b595ea::t_764bd5811eb17c 157,162-163,170,173,175,180-187,189-199
+src/main/java/com/ldiamond/fixsilentbugs/ArithmeticShouldBeWidenedBeforeItIsDone.java
+  s_e10a1c23b595ea::t_678e0c5f738887 107,110,112,213
+  s_e10a1c23b595ea::t_96d8f9e9077cc7 9,17,99,106,126
+  s_e10a1c23b595ea::t_c0a623d8fe71fe 127
+  s_e10a1c23b595ea::t_2bb66aec284ef9 1-8,10-16,18-98,100-105,108-109,111,113-125,128-212,214-220
+src/main/java/com/ldiamond/fixsilentbugs/InputStreamReadShouldReturnUnsignedBytes.java
+  s_e10a1c23b595ea::t_38e4475ff0dfc3 1-67,69-81
+  s_e10a1c23b595ea::t_04cb0a79ba5074 68
+src/main/java/com/ldiamond/fixsilentbugs/StringsShouldBeComparedWithCharSequencesUsingContentEquals.java
+  s_e10a1c23b595ea::t_8b204014783475 1-62
+src/main/java/com/ldiamond/fixsilentbugs/MonthsAndDaysOfWeekShouldUseEnums.java
+  s_e10a1c23b595ea::t_659c8b0df956d8 141-142,144-149,153-154
+  s_e10a1c23b595ea::t_5fc679778c1b42 18,85,94-96,98-100,112-125,175
+  s_e10a1c23b595ea::t_6a839a1c445fba 1-17,19-84,86-93,97,101-111,126-140,143,150-152,155-174,176-201
+calm.json
+  s_e10a1c23b595ea::t_be65b384baf305 38,62,74,86,92,100-111,167-169,274-277,280-287,290-293,393,395
+  s_e10a1c23b595ea::t_be101b236aa934 122,386-391
+  s_e10a1c23b595ea::t_2ce9149c38271d 278-279,288-289,392
+  s_e10a1c23b595ea::t_421ca766688788 394
+src/main/java/com/ldiamond/fixsilentbugs/ControllersWithResponseBodyShouldBeRestControllers.java
+  s_e10a1c23b595ea::t_9410100ab272c8 74,77
+  s_e10a1c23b595ea::t_bf30f9744f6d70 1-73,75-76,78-128
+src/main/java/com/ldiamond/fixsilentbugs/HashCollectionsShouldBeSizedWithFactoryMethods.java
+  s_e10a1c23b595ea::t_269590c5f14a3e 1-21,25-80,84-89
+  s_e10a1c23b595ea::t_ebbda911e573e2 22-24,81-83
+src/main/java/com/ldiamond/fixsilentbugs/WaitShouldBeCalledInALoop.java
+  s_e10a1c23b595ea::t_fddf2580c395db 1-89
+src/main/java/com/ldiamond/fixsilentbugs/NaNShouldBeCheckedWithIsNaN.java
+  s_e10a1c23b595ea::t_63bf9618bfc835 1-79
+src/main/java/com/ldiamond/fixsilentbugs/NullSafeEqualityShouldUseObjectsEquals.java
+  s_e10a1c23b595ea::t_26a460b7978033 1-9,11-93,95-96
+  s_e10a1c23b595ea::t_ff42f41782f1ae 10,94
+src/main/java/com/ldiamond/fixsilentbugs/OddnessChecksShouldWorkForNegativeNumbers.java
+  s_e10a1c23b595ea::t_477e9140034ed2 1-84
+src/test/java/com/ldiamond/fixsilentbugs/SimplerJavaApisTest.java
+  s_e10a1c23b595ea::t_cf9fd155f33256 1-295,297-460
+  s_e10a1c23b595ea::t_ba32aa4faa3615 296
+src/main/java/com/ldiamond/fixsilentbugs/ControlCharactersInLiteralsShouldBeEscaped.java
+  s_e10a1c23b595ea::t_9a78e4cebaee85 1-98
+src/main/java/com/ldiamond/fixsilentbugs/RedundantRangeChecksShouldBeRemoved.java
+  s_e10a1c23b595ea::t_0c2ae03edb3d0a 1-60,63-214
+  s_e10a1c23b595ea::t_67613e11b04e24 61-62
+src/main/java/com/ldiamond/fixsilentbugs/StringsShouldBeParsedIntoPrimitives.java
+  s_e10a1c23b595ea::t_f0c2522a95c8a8 89
+  s_e10a1c23b595ea::t_f32b56e7966514 99
+  s_e10a1c23b595ea::t_1aae4c605a35d8 1-88,90-98,100-115
+src/main/java/com/ldiamond/fixsilentbugs/CollectionsShouldNotBeStreamedOnlyForForEach.java
+  s_e10a1c23b595ea::t_c0b282f8d928ac 1-55
+src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java
+  s_e10a1c23b595ea::t_b5496ec3ea511e 62-88
+src/test/java/com/ldiamond/fixsilentbugs/ArchitectureUnitTests.java
+  s_e10a1c23b595ea::t_5ee02559b8aa58 1-15
+src/test/java/com/ldiamond/fixsilentbugs/StringsAndCollectionsTest.java
+  s_e10a1c23b595ea::t_af6d5f5d187b0a 1-78,80-137,140-323
+  s_e10a1c23b595ea::t_aa4c59ecf82798 79,138-139
+src/main/java/com/ldiamond/fixsilentbugs/SwitchCasesShouldUseCommaSeparatedLabels.java
+  s_e10a1c23b595ea::t_300abf584a3cc3 46-47,52-53
+  s_e10a1c23b595ea::t_bb737c0848a489 1-45,48-51,54-112
+src/main/java/com/ldiamond/fixsilentbugs/RemaindersOfHashCodesAndRandomNumbersShouldUseFloorMod.java
+  s_e10a1c23b595ea::t_2108ab071c4bee 58,82
+  s_e10a1c23b595ea::t_768b587a2bbfde 1-57,59-66,68-73,83-86,88-89
+  s_e10a1c23b595ea::t_9bb2de7920f182 67,74-81,87
+src/main/java/com/ldiamond/fixsilentbugs/ValuesShouldNotBeBoxedOnlyToBeUnboxed.java
+  s_e10a1c23b595ea::t_bbce556aeabdf3 1-93
+src/main/java/com/ldiamond/fixsilentbugs/ObjectsShouldNotBeCreatedOnlyToGetTheirClass.java
+  s_e10a1c23b595ea::t_0f2f00463e788f 54
+  s_e10a1c23b595ea::t_cc88f1f557c5e7 1-53,55-68
+gradle/libs.versions.toml
+  s_e10a1c23b595ea::t_5ee02559b8aa58 16,38
+src/main/java/com/ldiamond/fixsilentbugs/SimpleStringFormatsShouldBeConcatenations.java
+  s_e10a1c23b595ea::t_6923858928fbab 91
+  s_e10a1c23b595ea::t_da8653df5741a8 58,93,98
+  s_e10a1c23b595ea::t_87f80223395311 69,73-77,83,90,94,130-131,135,138,141-144
+  s_e10a1c23b595ea::t_9cbabfd0848206 1-57,59-68,70-72,78-82,84-89,92,95-97,99-129,132-134,136-137,139-140,145-146
+src/main/java/com/ldiamond/fixsilentbugs/ScheduledThreadPoolsShouldHaveCoreThreads.java
+  s_e10a1c23b595ea::t_0e6b8db9d2b544 20-22
+  s_e10a1c23b595ea::t_1b8bf94b7b1604 1-19,23-78
+src/test/java/com/ldiamond/fixsilentbugs/DatesAndTimesTest.java
+  s_e10a1c23b595ea::t_a6988bd7e5a752 1-245
+src/main/java/com/ldiamond/fixsilentbugs/EqualsParametersShouldNotBeNonnull.java
+  s_e10a1c23b595ea::t_cec491e18e13d9 89-100
+  s_e10a1c23b595ea::t_f0b5ebd3896e2c 70,82,84,86
+  s_e10a1c23b595ea::t_d1d96f1d5edbb4 1-69,71-81,83,85,87-88,101-104
+src/test/java/com/ldiamond/fixsilentbugs/ContractsTest.java
+  s_e10a1c23b595ea::t_400a0f1a78b18d 1-634
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e7c215d7dc9ce46c29daec49bcc9b04c4e6a51a9",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
