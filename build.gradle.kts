@@ -38,6 +38,9 @@ dependencies {
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
 
+    // Checks this project's own classes against the ArchitectureUnitTests rules its recipes fix in other projects
+    testImplementation(libs.architectureunittests)
+
     // Types referenced by the code under test in the recipe tests: put on the parser classpath, never on the recipe's runtime classpath
     testRuntimeOnly(libs.spring.context)
     testRuntimeOnly(libs.spring.tx)
@@ -79,6 +82,8 @@ pitest {
     junit5PluginVersion = libs.versions.pitest.junit5
     targetClasses = setOf("com.ldiamond.fixsilentbugs.*")
     targetTests = setOf("com.ldiamond.fixsilentbugs.*")
+    // Reads the compiled class files rather than running the recipes, so it can't see PIT's in-memory mutants
+    excludedTestClasses = setOf("com.ldiamond.fixsilentbugs.ArchitectureUnitTests")
     threads = Runtime.getRuntime().availableProcessors()
     outputFormats = setOf("HTML", "XML")
     timestampedReports = false

@@ -65,8 +65,10 @@ description: >-
   Makes double-checked locking fields volatile and assigns them last, gives each thread its own copy of
   static Format and Calendar objects, turns volatile counters into atomics, and makes synchronized
   overrides and getter and setter pairs take the same lock. Also removes synchronization that has no
-  effect: synchronized readObject methods and setMaximumPoolSize on a ScheduledThreadPoolExecutor.
-  Fixes SonarQube rules S3078, S3064, S3551, S2886, S2675 and S9132.
+  effect: synchronized readObject methods and setMaximumPoolSize on a ScheduledThreadPoolExecutor. Puts
+  wait and await calls guarded by an if into a loop, so a spurious wakeup can't skip the condition, and gives
+  scheduled thread pools the core thread they need to run anything. Fixes SonarQube rules S3078, S3064,
+  S3551, S2886, S2675, S9132, S2274 and S2122.
 tags:
   - concurrency
 recipeList:
@@ -78,6 +80,8 @@ recipeList:
   - com.ldiamond.fixsilentbugs.GettersAndSettersShouldBeSynchronizedInPairs
   - com.ldiamond.fixsilentbugs.ReadObjectShouldNotBeSynchronized
   - com.ldiamond.fixsilentbugs.ScheduledThreadPoolMaximumSizeShouldNotBeSet
+  - com.ldiamond.fixsilentbugs.WaitShouldBeCalledInALoop
+  - com.ldiamond.fixsilentbugs.ScheduledThreadPoolsShouldHaveCoreThreads
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.FixSilentComparisonAndValueBugs
@@ -86,8 +90,12 @@ description: >-
   Code that compiles and usually works, but gives wrong answers for some inputs: compareTo results checked for
   1 or -1, compareTo returning Integer.MIN_VALUE, BigDecimal compared with equals, duplicates in Set.of and
   Map.of, "." "|" and File.separator used as regular expressions, toString returning null, exceptions created
-  but never thrown, integers scaled from nextDouble, hand-typed approximations of pi and e, and
-  case-insensitive regexes that only fold ASCII letters. Fixes the matching SonarQube Java rules.
+  but never thrown, integers scaled from nextDouble, hand-typed approximations of pi and e,
+  case-insensitive regexes that only fold ASCII letters, Math.abs of a hash code or random number taken
+  modulo n, oddness checks that fail for negative numbers, comparisons with NaN, int arithmetic that
+  overflows before it is widened, comparators that subtract, String.equals with a StringBuilder,
+  InputStream.read returning negative bytes, and Iterator.next not throwing NoSuchElementException.
+  Fixes the matching SonarQube Java rules.
 tags:
   - bugs
   - sonar
@@ -103,6 +111,14 @@ recipeList:
   - com.ldiamond.fixsilentbugs.RandomIntegersShouldUseNextInt
   - com.ldiamond.fixsilentbugs.HardCodedMathConstantsShouldUseMathFields
   - com.ldiamond.fixsilentbugs.CaseInsensitiveRegexShouldUseUnicodeCase
+  - com.ldiamond.fixsilentbugs.RemaindersOfHashCodesAndRandomNumbersShouldUseFloorMod
+  - com.ldiamond.fixsilentbugs.OddnessChecksShouldWorkForNegativeNumbers
+  - com.ldiamond.fixsilentbugs.NaNShouldBeCheckedWithIsNaN
+  - com.ldiamond.fixsilentbugs.ArithmeticShouldBeWidenedBeforeItIsDone
+  - com.ldiamond.fixsilentbugs.ComparisonsShouldNotSubtract
+  - com.ldiamond.fixsilentbugs.StringsShouldBeComparedWithCharSequencesUsingContentEquals
+  - com.ldiamond.fixsilentbugs.InputStreamReadShouldReturnUnsignedBytes
+  - com.ldiamond.fixsilentbugs.IteratorNextShouldThrowNoSuchElementException
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.CodeCleanups
@@ -111,8 +127,10 @@ description: >-
   Cleanups rather than bug fixes, so not part of FixSilentBugs: removes printStackTrace() of an
   exception that is already logged, makes final fields with constant values static, makes
   public static fields final when nothing reassigns them, and removes annotations that have no
-  effect: @ResponseBody in a @RestController and Bean Validation constraints on static fields. Also
-  runs SimplifyRegularExpressions and RemoveRedundantJavaCode.
+  effect: @ResponseBody in a @RestController, Bean Validation constraints on static fields and non-null
+  annotations on the parameter of equals. Turns a @Controller that only returns response bodies into a
+  @RestController and escapes invisible characters in literals. Also runs SimplifyRegularExpressions,
+  RemoveRedundantJavaCode and SimplifyJavaCode.
 tags:
   - cleanup
 recipeList:
@@ -121,8 +139,12 @@ recipeList:
   - com.ldiamond.fixsilentbugs.PublicStaticFieldsShouldBeFinal
   - com.ldiamond.fixsilentbugs.RemoveResponseBodyInRestController
   - com.ldiamond.fixsilentbugs.BeanValidationConstraintsShouldNotBeOnStaticFields
+  - com.ldiamond.fixsilentbugs.ControllersWithResponseBodyShouldBeRestControllers
+  - com.ldiamond.fixsilentbugs.EqualsParametersShouldNotBeNonnull
+  - com.ldiamond.fixsilentbugs.ControlCharactersInLiteralsShouldBeEscaped
   - com.ldiamond.fixsilentbugs.SimplifyRegularExpressions
   - com.ldiamond.fixsilentbugs.RemoveRedundantJavaCode
+  - com.ldiamond.fixsilentbugs.SimplifyJavaCode
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.SimplifyRegularExpressions
@@ -157,8 +179,8 @@ description: >-
   behaviour: record constructors and accessors the compiler generates, permits clauses for subclasses in
   the same file, serialVersionUID = 0L in records, break at the end of an arrow case, casts of double
   literals to float, new T[] in array declarations, unnecessary qualified this, abstract methods that
-  repeat an interface method, and extends Object or interfaces already inherited. Fixes the matching
-  SonarQube Java rules. A cleanup, run by CodeCleanups.
+  repeat an interface method, extends Object or interfaces already inherited, and range checks another
+  check already implies. Fixes the matching SonarQube Java rules. A cleanup, run by CodeCleanups.
 tags:
   - cleanup
   - sonar
@@ -172,3 +194,32 @@ recipeList:
   - com.ldiamond.fixsilentbugs.QualifiedThisShouldNotBeUsedUnnecessarily
   - com.ldiamond.fixsilentbugs.RedundantAbstractMethodsShouldBeRemoved
   - com.ldiamond.fixsilentbugs.RedundantSupertypesShouldBeRemoved
+  - com.ldiamond.fixsilentbugs.RedundantRangeChecksShouldBeRemoved
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.SimplifyJavaCode
+displayName: Use the simpler Java API for the same result
+description: >-
+  Replaces code that takes a longer way round to a result the JDK already provides, without changing
+  what it does: parses strings straight into primitives, drops boxing that is immediately undone, uses
+  Foo.class instead of new Foo().getClass(), ThreadLocal.withInitial, Objects.equals, concatenation
+  instead of String.format("%s"), StringBuilder.isEmpty, Collection.forEach instead of stream().forEach,
+  HashMap.newHashMap for an expected size, Month and DayOfWeek constants instead of numbers, T.now()
+  instead of T.from(U.now()), and one case with several labels instead of empty cases falling through.
+  Fixes the matching SonarQube Java rules. A cleanup, run by CodeCleanups.
+tags:
+  - cleanup
+  - sonar
+recipeList:
+  - com.ldiamond.fixsilentbugs.StringsShouldBeParsedIntoPrimitives
+  - com.ldiamond.fixsilentbugs.ValuesShouldNotBeBoxedOnlyToBeUnboxed
+  - com.ldiamond.fixsilentbugs.ObjectsShouldNotBeCreatedOnlyToGetTheirClass
+  - com.ldiamond.fixsilentbugs.ThreadLocalsShouldUseWithInitial
+  - com.ldiamond.fixsilentbugs.NullSafeEqualityShouldUseObjectsEquals
+  - com.ldiamond.fixsilentbugs.SimpleStringFormatsShouldBeConcatenations
+  - com.ldiamond.fixsilentbugs.StringBuilderEmptinessShouldUseIsEmpty
+  - com.ldiamond.fixsilentbugs.CollectionsShouldNotBeStreamedOnlyForForEach
+  - com.ldiamond.fixsilentbugs.HashCollectionsShouldBeSizedWithFactoryMethods
+  - com.ldiamond.fixsilentbugs.MonthsAndDaysOfWeekShouldUseEnums
+  - com.ldiamond.fixsilentbugs.CurrentTimesShouldBeCreatedDirectly
+  - com.ldiamond.fixsilentbugs.SwitchCasesShouldUseCommaSeparatedLabels

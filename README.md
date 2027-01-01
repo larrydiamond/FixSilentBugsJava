@@ -91,6 +91,8 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `GettersAndSettersShouldBeSynchronizedInPairs` | Makes a getter `synchronized` when its setter is, and the other way round | Sonar `S2886` |
 | `ReadObjectShouldNotBeSynchronized` | Removes `synchronized` from `readObject`, where it has no effect | Sonar `S2675` |
 | `ScheduledThreadPoolMaximumSizeShouldNotBeSet` | Removes `setMaximumPoolSize(..)` calls on a `ScheduledThreadPoolExecutor`, which ignores them | Sonar `S9132` |
+| `WaitShouldBeCalledInALoop` | Turns an `if` around `wait()` or `await()` into a `while`, so a spurious wakeup checks the condition again | Sonar `S2274` |
+| `ScheduledThreadPoolsShouldHaveCoreThreads` | Replaces a core pool size of `0` with `1` for a `ScheduledThreadPoolExecutor`, which may otherwise never run its tasks | Sonar `S2122` |
 | `CatchBlockErrorLogsMustIncludeException` | Appends the caught exception to SLF4J and Log4j 2 `error(..)` calls in a catch block that leave it out | An error log in a catch block that leaves out the exception loses its stack trace and cause |
 | **`FixSilentComparisonAndValueBugs`** (group) | | |
 | `CompareToResultsShouldNotBeCheckedForSpecificValues` | Replaces `compareTo(..) == 1` and `== -1` (and `!=`) with a check of the sign | Sonar `S2200` |
@@ -104,6 +106,14 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `RandomIntegersShouldUseNextInt` | Replaces `(int) (random.nextDouble() * 6)` with `random.nextInt(6)` | Sonar `S2140` |
 | `HardCodedMathConstantsShouldUseMathFields` | Replaces `3.14`, `3.14159`, `2.718` and other cut-short π and e with `Math.PI` and `Math.E` | Sonar `S9133` |
 | `CaseInsensitiveRegexShouldUseUnicodeCase` | Adds `UNICODE_CASE` (or `u` to `(?i)`) when a case-insensitive regex contains non-ASCII letters | Sonar `S5866` |
+| `RemaindersOfHashCodesAndRandomNumbersShouldUseFloorMod` | Replaces `Math.abs(key.hashCode()) % n`, which is negative for `Integer.MIN_VALUE`, with `Math.floorMod(key.hashCode(), n)` | Sonar `S2676` |
+| `OddnessChecksShouldWorkForNegativeNumbers` | Replaces `x % 2 == 1`, which is false for negative odd numbers, with `x % 2 != 0` | Sonar `S2197` |
+| `NaNShouldBeCheckedWithIsNaN` | Replaces `x == Double.NaN`, which is always false, with `Double.isNaN(x)` | Sonar `S9147` |
+| `ArithmeticShouldBeWidenedBeforeItIsDone` | Widens the first operand of `int` arithmetic that is stored as a `long`, `float` or `double`, so it can't overflow or round first | Sonar `S2184` |
+| `ComparisonsShouldNotSubtract` | Replaces `return a - b;` in `compareTo`, `compare` and comparator lambdas with `Integer.compare(a, b)`, which can't overflow | Sonar `S9354` |
+| `StringsShouldBeComparedWithCharSequencesUsingContentEquals` | Replaces `string.equals(builder)`, which is always false, with `string.contentEquals(builder)` | Sonar `S9394` |
+| `InputStreamReadShouldReturnUnsignedBytes` | Adds `& 0xFF` to a `byte` returned from `InputStream.read()`, so the byte 255 isn't taken for the end of the stream | Sonar `S4517` |
+| `IteratorNextShouldThrowNoSuchElementException` | Makes `Iterator.next()` throw `NoSuchElementException` when there is no next element | Sonar `S2272` |
 
 `CodeCleanups` is a separate group of cleanups rather than bug fixes, so `FixSilentBugs` does not run it:
 
@@ -114,6 +124,9 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `PublicStaticFieldsShouldBeFinal` | Makes `public static` fields `final` when nothing in the repository reassigns them | A `public static` field that isn't `final` is a global variable any code can overwrite |
 | `RemoveResponseBodyInRestController` | Removes `@ResponseBody` from `@RestController` classes and their methods | Sonar `S6837` |
 | `BeanValidationConstraintsShouldNotBeOnStaticFields` | Removes `@NotNull`, `@Valid` and other Bean Validation constraints from static fields, which are never validated | Sonar `S8954` |
+| `ControllersWithResponseBodyShouldBeRestControllers` | Replaces `@Controller` with `@RestController` when the class, or every handler method, has `@ResponseBody` | Sonar `S6833` |
+| `EqualsParametersShouldNotBeNonnull` | Removes `@Nonnull`, `@NonNull` and `@NotNull` nullness annotations from the parameter of `equals(Object)`, which must accept null | Sonar `S4454` |
+| `ControlCharactersInLiteralsShouldBeEscaped` | Writes tabs, zero-width spaces and other invisible characters in string and character literals as `\t` or `\u200B` | Sonar `S2479` |
 | **`SimplifyRegularExpressions`** (group) | | |
 | `RedundantRegexQuantifiersShouldBeRemoved` | Removes `{1}` and `{1,1}` | Sonar `S6396` |
 | `RegexQuantifiersAndClassesShouldBeConcise` | Uses `*`, `+`, `?`, `{n}`, `\d`, `\D`, `\w` and `\W` for their long forms | Sonar `S6353` |
@@ -134,6 +147,20 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `QualifiedThisShouldNotBeUsedUnnecessarily` | Replaces `Outer.this` with `this` inside `Outer` itself | Sonar `S9434` |
 | `RedundantAbstractMethodsShouldBeRemoved` | Removes abstract methods that repeat an interface method unchanged | Sonar `S3038` |
 | `RedundantSupertypesShouldBeRemoved` | Removes `extends Object` and interfaces already inherited | Sonar `S1939` |
+| `RedundantRangeChecksShouldBeRemoved` | Removes `x >= 0` from `x >= 0 && x >= 5`, where the other check already implies it | Sonar `S9392` |
+| **`SimplifyJavaCode`** (group) | | |
+| `StringsShouldBeParsedIntoPrimitives` | Replaces `Integer.valueOf(s).intValue()` and `new Integer(s)` stored as an `int` with `Integer.parseInt(s)` | Sonar `S2130` |
+| `ValuesShouldNotBeBoxedOnlyToBeUnboxed` | Replaces `Integer.valueOf(i).longValue()` with `(long) i` | Sonar `S2153` |
+| `ObjectsShouldNotBeCreatedOnlyToGetTheirClass` | Replaces `new Foo().getClass()` with `Foo.class` | Sonar `S2133` |
+| `ThreadLocalsShouldUseWithInitial` | Replaces an anonymous `ThreadLocal` that only overrides `initialValue()` with `ThreadLocal.withInitial(..)` | Sonar `S4065` |
+| `NullSafeEqualityShouldUseObjectsEquals` | Replaces `a != null ? a.equals(b) : b == null` with `Objects.equals(a, b)` | Sonar `S9390` |
+| `SimpleStringFormatsShouldBeConcatenations` | Replaces `String.format("%s/%s", dir, name)` with `dir + "/" + name` when the format only has `%s` placeholders | Sonar `S9397` |
+| `StringBuilderEmptinessShouldUseIsEmpty` | Replaces `sb.toString().isEmpty()` and `sb.length() == 0` with `sb.isEmpty()` (Java 15 and later) | Sonar `S3033` |
+| `CollectionsShouldNotBeStreamedOnlyForForEach` | Replaces `list.stream().forEach(f)` with `list.forEach(f)` | Sonar `S3706` |
+| `HashCollectionsShouldBeSizedWithFactoryMethods` | Replaces `new HashMap<>(n)` with `HashMap.newHashMap(n)`, which sizes the map for `n` entries (Java 19 and later) | Sonar `S6485` |
+| `MonthsAndDaysOfWeekShouldUseEnums` | Replaces month and day numbers such as `LocalDate.of(2024, 1, 15)` with `Month` and `DayOfWeek` constants | Sonar `S8694` |
+| `CurrentTimesShouldBeCreatedDirectly` | Replaces `LocalDate.from(ZonedDateTime.now(zone))` with `LocalDate.now(zone)` | Sonar `S8695` |
+| `SwitchCasesShouldUseCommaSeparatedLabels` | Merges `case "a": case "b":` into `case "a", "b":` (Java 14 and later) | Sonar `S6208` |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
@@ -658,6 +685,49 @@ ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(2);
 
 If the pool needs more threads, raise its core pool size instead.
 
+### `WaitShouldBeCalledInALoop`
+
+Before:
+
+```java
+synchronized (lock) {
+    if (message == null) {
+        lock.wait();   // a spurious wakeup returns with message still null
+    }
+}
+```
+
+After:
+
+```java
+synchronized (lock) {
+    while (message == null) {
+        lock.wait();
+    }
+}
+```
+
+Only an `if` without an `else` whose body is just the `wait(..)` or `Condition.await*(..)` call is changed, and only when no
+loop already surrounds it.
+
+### `ScheduledThreadPoolsShouldHaveCoreThreads`
+
+Before:
+
+```java
+ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(0);   // may never run a task
+ScheduledExecutorService timer = Executors.newScheduledThreadPool(0);
+```
+
+After:
+
+```java
+ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(1);
+ScheduledExecutorService timer = Executors.newScheduledThreadPool(1);
+```
+
+`setCorePoolSize(0)` on a `ScheduledThreadPoolExecutor` becomes `setCorePoolSize(1)` too. See JDK-8129861.
+
 ### `CatchBlockErrorLogsMustIncludeException`
 
 Before:
@@ -893,6 +963,159 @@ Pattern city = Pattern.compile("zürich", Pattern.CASE_INSENSITIVE | Pattern.UNI
 
 Inline flags are fixed the same way: `(?i)` becomes `(?iu)`. ASCII-only regexes are left alone.
 
+### `RemaindersOfHashCodesAndRandomNumbersShouldUseFloorMod`
+
+Before:
+
+```java
+int bucket = Math.abs(key.hashCode()) % buckets;   // negative when hashCode() is Integer.MIN_VALUE
+```
+
+After:
+
+```java
+int bucket = Math.floorMod(key.hashCode(), buckets);
+```
+
+Applies to `hashCode()`, `Objects.hash`, `Objects.hashCode`, `Arrays.hashCode`, `System.identityHashCode` and
+`Random.nextInt()` and `nextLong()`, and only when the divisor isn't negative.
+
+### `OddnessChecksShouldWorkForNegativeNumbers`
+
+Before:
+
+```java
+boolean odd = x % 2 == 1;    // -3 % 2 is -1, so false for negative odd numbers
+boolean even = x % 2 != 1;   // true for negative odd numbers
+```
+
+After:
+
+```java
+boolean odd = x % 2 != 0;
+boolean even = x % 2 == 0;
+```
+
+### `NaNShouldBeCheckedWithIsNaN`
+
+Before:
+
+```java
+if (result == Double.NaN) { ... }   // never true: NaN isn't equal to anything
+```
+
+After:
+
+```java
+if (Double.isNaN(result)) { ... }
+```
+
+`!=` becomes `!Double.isNaN(..)`, and `Float.NaN` comparisons use `Float.isNaN`.
+
+### `ArithmeticShouldBeWidenedBeforeItIsDone`
+
+Before:
+
+```java
+long millisInYear = 1_000 * 3_600 * 24 * 365;   // overflows int
+float twoThirds = 2 / 3;                          // 0
+Date date = new Date(seconds * 1_000);
+```
+
+After:
+
+```java
+long millisInYear = 1_000L * 3_600 * 24 * 365;
+float twoThirds = 2F / 3;
+Date date = new Date((long) seconds * 1_000);
+```
+
+Covers variable initializers, assignments, `return` statements and method arguments. `+`, `-` and `*` chains are
+widened for a `long`; `/` is widened too for a `float` or `double`. Literal arithmetic that fits in an `int` is left
+alone.
+
+### `ComparisonsShouldNotSubtract`
+
+Before:
+
+```java
+public int compareTo(Task other) {
+    return this.priority - other.priority;   // overflows for large differences
+}
+```
+
+After:
+
+```java
+public int compareTo(Task other) {
+    return Integer.compare(this.priority, other.priority);
+}
+```
+
+`(int) (a - b)` of `long`, `float` or `double` values becomes `Long.compare`, `Float.compare` or `Double.compare`.
+
+### `StringsShouldBeComparedWithCharSequencesUsingContentEquals`
+
+Before:
+
+```java
+StringBuilder actual = render();
+return expected.equals(actual);   // always false: a StringBuilder is never a String
+```
+
+After:
+
+```java
+StringBuilder actual = render();
+return expected.contentEquals(actual);
+```
+
+### `InputStreamReadShouldReturnUnsignedBytes`
+
+Before:
+
+```java
+@Override
+public int read() {
+    return buffer[position++];   // the byte 0xFF is returned as -1, the end of the stream
+}
+```
+
+After:
+
+```java
+@Override
+public int read() {
+    return buffer[position++] & 0xFF;
+}
+```
+
+### `IteratorNextShouldThrowNoSuchElementException`
+
+Before:
+
+```java
+@Override
+public String next() {
+    return items[index++];   // throws ArrayIndexOutOfBoundsException at the end
+}
+```
+
+After:
+
+```java
+@Override
+public String next() {
+    if (!hasNext()) {
+        throw new NoSuchElementException();
+    }
+    return items[index++];
+}
+```
+
+An `if (!hasNext())` guard that already comes first is changed to throw `NoSuchElementException`. Methods that only throw,
+or that get their element from another iterator, queue or `Optional` that throws for them, are left alone.
+
 ### `RemovePrintStackTraceOfLoggedException`
 
 Before:
@@ -994,6 +1217,67 @@ private static String region;
 
 Covers the Jakarta and javax `constraints` packages, Hibernate Validator's constraints, and `@Valid`.
 
+### `ControllersWithResponseBodyShouldBeRestControllers`
+
+Before:
+
+```java
+@Controller
+@ResponseBody
+public class GreetingController {
+    @GetMapping("/hello")
+    public String hello() { ... }
+}
+```
+
+After:
+
+```java
+@RestController
+public class GreetingController {
+    @GetMapping("/hello")
+    public String hello() { ... }
+}
+```
+
+A `@Controller` whose handler methods all have `@ResponseBody` is changed the same way. One handler without it, which
+renders a view, keeps the class a `@Controller`.
+
+### `EqualsParametersShouldNotBeNonnull`
+
+Before:
+
+```java
+public boolean equals(@Nonnull Object obj) { ... }
+```
+
+After:
+
+```java
+public boolean equals(Object obj) { ... }
+```
+
+Lombok's `@NonNull` and Bean Validation's `@NotNull` are left alone, because they are checked at run time and removing
+them would change what the method does.
+
+### `ControlCharactersInLiteralsShouldBeEscaped`
+
+Before:
+
+```java
+String columns = "name<TAB>size";        // a raw tab, which looks like spaces
+String joined = "foo<U+200B>bar";        // a raw zero-width space, which looks like nothing
+```
+
+After:
+
+```java
+String columns = "name\tsize";
+String joined = "foo\u200Bbar";
+```
+
+Text blocks are left alone, because their whitespace is part of their layout.
+
 ### `SimplifyRegularExpressions`
 
 The nine regex cleanups each make one kind of change. Together:
@@ -1019,7 +1303,7 @@ checked to match exactly the same characters as before.
 
 ### `RemoveRedundantJavaCode`
 
-The nine recipes each remove one kind of repetition:
+The ten recipes each remove one kind of repetition:
 
 ```java
 // Before
@@ -1038,6 +1322,7 @@ class Names extends ArrayList<String> implements List<String> { }
 
 float half = (float) 0.5;
 int[] sizes = new int[]{1, 2, 3};
+boolean valid = x >= 0 && x >= 5 && x <= 100;
 
 // After
 record Point(int x, int y) {
@@ -1049,6 +1334,7 @@ class Names extends ArrayList<String> { }
 
 float half = 0.5f;
 int[] sizes = {1, 2, 3};
+boolean valid = x >= 5 && x <= 100;
 ```
 
 Each one is conservative:
@@ -1060,6 +1346,42 @@ Each one is conservative:
 - `Outer.this` is kept inside anonymous classes, where `this` would mean the anonymous instance.
 - Removing an inherited interface from `implements` changes what `Class.getInterfaces()` returns. That only matters to
   code that reflects on the interfaces a class declares directly.
+- Range checks are only removed from `&&` chains comparing a primitive local variable, parameter or field of `this`
+  with a number. A check that comes before the one that implies it is kept unless only such comparisons are between
+  them, so removing it can't let other code run where it didn't before.
+
+### `SimplifyJavaCode`
+
+The twelve recipes each replace a longer way of getting a result with the JDK method that gives it directly:
+
+| Before | After | Recipe |
+|---|---|---|
+| `Integer.valueOf(s).intValue()` | `Integer.parseInt(s)` | `StringsShouldBeParsedIntoPrimitives` |
+| `Integer.valueOf(i).longValue()` | `(long) i` | `ValuesShouldNotBeBoxedOnlyToBeUnboxed` |
+| `new Foo().getClass()` | `Foo.class` | `ObjectsShouldNotBeCreatedOnlyToGetTheirClass` |
+| `new ThreadLocal<>() { protected T initialValue() { return x; } }` | `ThreadLocal.withInitial(() -> x)` | `ThreadLocalsShouldUseWithInitial` |
+| `a != null ? a.equals(b) : b == null` | `Objects.equals(a, b)` | `NullSafeEqualityShouldUseObjectsEquals` |
+| `String.format("%s/%s", dir, name)` | `dir + "/" + name` | `SimpleStringFormatsShouldBeConcatenations` |
+| `sb.toString().isEmpty()` | `sb.isEmpty()` | `StringBuilderEmptinessShouldUseIsEmpty` |
+| `names.stream().forEach(System.out::println)` | `names.forEach(System.out::println)` | `CollectionsShouldNotBeStreamedOnlyForForEach` |
+| `new HashMap<>(1_000)` | `HashMap.newHashMap(1_000)` | `HashCollectionsShouldBeSizedWithFactoryMethods` |
+| `LocalDate.of(2024, 1, 15)` | `LocalDate.of(2024, Month.JANUARY, 15)` | `MonthsAndDaysOfWeekShouldUseEnums` |
+| `LocalDate.from(ZonedDateTime.now(zone))` | `LocalDate.now(zone)` | `CurrentTimesShouldBeCreatedDirectly` |
+| `case "a": case "b": run();` | `case "a", "b": run();` | `SwitchCasesShouldUseCommaSeparatedLabels` |
+
+Each one is conservative:
+
+- `new HashMap<>(n)` sizes the table for `n` buckets, so it resizes before holding `n` entries; `newHashMap(n)` sizes it
+  for `n` entries. That is a change in how much memory the map takes up front, not in what it holds.
+- `String.format` is only replaced when every placeholder is `%s` (and `%%`), each `%s` is separated by literal text, and
+  no argument is null, an array or `Formattable`.
+- `getMonthValue() == 9` becomes `getMonth() == Month.SEPTEMBER`, and `getDayOfWeek().getValue() == 6` becomes
+  `getDayOfWeek() == DayOfWeek.SATURDAY`. Numbers that aren't a month or a day of the week are left alone.
+- `T.from(U.now(..))` is only replaced when `T.now(..)` takes the same argument and gives the same value. So
+  `Instant.from(ZonedDateTime.now(zone))` is left alone, because `Instant.now` takes no zone, and so is
+  `ZonedDateTime.from(OffsetDateTime.now())`, because its zone is a fixed offset rather than the system's region.
+- `StringBuilder.isEmpty()` needs Java 15, `HashMap.newHashMap` Java 19 and several case labels Java 14; the recipes only
+  run on code for those versions.
 
 ## Code cleanup rules that OpenRewrite already fixes
 
@@ -1090,6 +1412,10 @@ Requires Java 17 or newer. Gradle downloads a JDK 17 toolchain if none is instal
 ```
 ./gradlew build
 ```
+
+The build runs the recipe tests, PIT mutation testing, and
+[ArchitectureUnitTests](https://github.com/larrydiamond/ArchitectureUnitTests) against this project's own classes, so the
+recipes' code follows the same rules the recipes enforce.
 
 ## Contributing
 

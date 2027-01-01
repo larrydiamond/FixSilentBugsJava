@@ -13,6 +13,7 @@ sonarqube = "7.6.0.18749"
 pitest-plugin = "1.19.0"
 pitest-core = "1.31.0"
 pitest-junit5 = "1.2.3"
+architectureunittests = "6.0.0"
 
 [libraries]
 rewrite-recipe-bom = { module = "org.openrewrite.recipe:rewrite-recipe-bom", version.ref = "rewrite-recipe-bom" }
@@ -34,6 +35,7 @@ jakarta-persistence-api = { module = "jakarta.persistence:jakarta.persistence-ap
 jakarta-validation-api = { module = "jakarta.validation:jakarta.validation-api", version.ref = "jakarta-validation" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j" }
+architectureunittests = { module = "com.ldiamond:architectureunittests", version.ref = "architectureunittests" }
 
 [plugins]
 sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }
