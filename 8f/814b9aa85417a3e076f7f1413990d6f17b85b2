@@ -1,0 +1,27 @@
+src/test/java/com/ldiamond/fixsilentbugs/ChecksAndLabelsTest.java
+  s_e10a1c23b595ea::t_70888551d83843 332,334
+  s_e10a1c23b595ea::t_8e8a91fe8d967f 294-317,327-331,333,335-338
+src/main/java/com/ldiamond/fixsilentbugs/SimpleStringFormatsShouldBeConcatenations.java
+  s_e10a1c23b595ea::t_2f9b59dec41419 18,60
+  s_e10a1c23b595ea::t_5a2e22fb33f96c 101-102,104-107,111-114,123
+src/main/java/com/ldiamond/fixsilentbugs/ComparisonsShouldNotSubtract.java
+  s_e10a1c23b595ea::t_4e58f26c8663fe 84
+src/main/java/com/ldiamond/fixsilentbugs/RedundantRangeChecksShouldBeRemoved.java
+  s_e10a1c23b595ea::t_8e8a91fe8d967f 207-209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8f814b9aa85417a3e076f7f1413990d6f17b85b2",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
