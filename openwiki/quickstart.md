@@ -10,10 +10,10 @@ sources:
     resource: repo://build.gradle.kts
   - id: openwiki-source-b5d32f2dc9c9279557733426
     resource: repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml
-generated: { by: "claude-code", at: "2026-12-27T02:25:51.205Z" }
+generated: { by: "claude-code", at: "2026-12-30T01:50:47.327Z" }
 verified:
   - by: openwiki/0.8.0
-    at: 2026-12-27T02:25:51.205Z
+    at: 2026-12-30T01:50:47.327Z
 ---
 
 # Quickstart
@@ -56,6 +56,8 @@ The recipes to activate are:
   `FixSilentComparisonAndValueBugs`.
 - **`CodeCleanups`** runs the cleanups. `FixSilentBugs` does not include it.
 - **`SimplifyRegularExpressions`** runs only the regex cleanups. `CodeCleanups` includes it.
+- **`RemoveRedundantJavaCode`** runs only the recipes that remove code repeating what Java already implies. `CodeCleanups`
+  includes it too.
 
 ## Where things are
 
@@ -85,6 +87,7 @@ The recipes to activate are:
 | Work on `static`/`final` field cleanups, or the scanning recipe | [Field modifier recipes](recipes/field-modifier-recipes.md) |
 | Work on removing `@ResponseBody` from `@RestController` or constraints from static fields | [Annotation cleanup recipes](recipes/annotation-cleanup-recipes.md) |
 | Work on simplifying regex literals, or the regex parser behind them | [Regex cleanup recipes](recipes/regex-cleanup-recipes.md) |
+| Work on removing redundant record members, `permits`, supertypes, `break`s, casts or qualified `this` | [Redundant code recipes](recipes/redundant-code-recipes.md) |
 | Add a recipe for a new ArchitectureUnitTests, SonarQube or code cleanup rule | [Adding or changing a recipe](workflows/adding-a-recipe.md) |
 | Write or debug a recipe test, or raise the mutation floors | [Recipe tests and mutation testing](testing/recipe-tests.md) |
 | Change the build, CI, SonarQube, signing or the Maven Central bundle | [Build, CI and quality analysis](operations/build-and-ci.md) |

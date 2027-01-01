@@ -50,7 +50,16 @@ class SonarRecipeMetadataTest {
                 Arguments.of(new SingleCharacterAlternationsShouldBeClasses(), "RSPEC-S6035"),
                 Arguments.of(new RepeatedRegexSpacesShouldUseQuantifier(), "RSPEC-S6326"),
                 Arguments.of(new RedundantRegexAlternativesShouldBeRemoved(), "RSPEC-S5855"),
-                Arguments.of(new CaseInsensitiveRegexShouldUseUnicodeCase(), "RSPEC-S5866"));
+                Arguments.of(new CaseInsensitiveRegexShouldUseUnicodeCase(), "RSPEC-S5866"),
+                Arguments.of(new RedundantRecordMembersShouldBeRemoved(), "RSPEC-S6207"),
+                Arguments.of(new PermitsShouldBeOmittedForSubclassesInTheSameFile(), "RSPEC-S6217"),
+                Arguments.of(new RecordsShouldNotSetSerialVersionUidToZero(), "RSPEC-S6219"),
+                Arguments.of(new ArrowCasesShouldNotEndWithBreak(), "RSPEC-S6205"),
+                Arguments.of(new FloatLiteralsShouldNotBeCastFromDouble(), "RSPEC-S9386"),
+                Arguments.of(new ArrayInitializersShouldUseShorthand(), "RSPEC-S9439"),
+                Arguments.of(new QualifiedThisShouldNotBeUsedUnnecessarily(), "RSPEC-S9434"),
+                Arguments.of(new RedundantAbstractMethodsShouldBeRemoved(), "RSPEC-S3038"),
+                Arguments.of(new RedundantSupertypesShouldBeRemoved(), "RSPEC-S1939"));
     }
 
     @ParameterizedTest

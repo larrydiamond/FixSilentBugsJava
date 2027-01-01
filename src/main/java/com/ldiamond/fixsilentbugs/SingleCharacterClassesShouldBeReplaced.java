@@ -27,13 +27,23 @@ public class SingleCharacterClassesShouldBeReplaced extends RegexLiterals {
     Regex.Alternation rewrite(Regex.Alternation regex, Set<String> flags) {
         return Regex.transformTerms(regex, term -> {
             if (term.atom() instanceof Regex.CharClass charClass && !charClass.negated() && charClass.items().size() == 1) {
-                Regex.ClassItem item = charClass.items().get(0);
-                String replacement = item.isCharacter() ? Regex.literalText(item.from()) : item.from() < 0 ? item.text() : null;
+                String replacement = replacementFor(charClass.items().get(0));
                 if (replacement != null && sameCharacters(charClass.print(), replacement, flags)) {
                     return term.withAtom(new Regex.Other(replacement));
                 }
             }
             return term;
         });
+    }
+
+    /**
+     * The text that stands for the class's only item outside a class: the character, escaped where needed, or the escape
+     * itself, such as {@code \d}. Returns null for a range, which has no such text.
+     */
+    private static String replacementFor(Regex.ClassItem item) {
+        if (item.isCharacter()) {
+            return Regex.literalText(item.from());
+        }
+        return item.from() < 0 ? item.text() : null;
     }
 }

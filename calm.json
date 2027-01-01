@@ -35,7 +35,7 @@
       "unique-id": "composite-recipes",
       "node-type": "service",
       "name": "Composite recipes",
-      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs every bug fix, FixSilentJUnit5Bugs, FixSilentSpringProxyBugs, FixSilentConcurrencyBugs and FixSilentComparisonAndValueBugs run one group, CodeCleanups runs the cleanups that are not bug fixes, and SimplifyRegularExpressions runs the regex cleanups on their own. They are the names consumers activate."
+      "description": "Declarative recipes in META-INF/rewrite/fix-silent-bugs.yml: FixSilentBugs runs every bug fix, FixSilentJUnit5Bugs, FixSilentSpringProxyBugs, FixSilentConcurrencyBugs and FixSilentComparisonAndValueBugs run one group, CodeCleanups runs the cleanups that are not bug fixes, and SimplifyRegularExpressions and RemoveRedundantJavaCode run two groups of cleanups on their own. They are the names consumers activate."
     },
     {
       "unique-id": "junit5-recipes",
@@ -78,6 +78,12 @@
       "node-type": "service",
       "name": "Regex cleanup recipes",
       "description": "Nine recipes that rewrite regex string literals into simpler forms that match the same text, built on a small regex parser that leaves alone any regex it does not fully understand. Each rewrite is checked to compile, and rewritten character classes are checked character by character to match the same characters. Cleanups rather than bug fixes."
+    },
+    {
+      "unique-id": "redundant-code-recipes",
+      "node-type": "service",
+      "name": "Redundant code recipes",
+      "description": "Nine recipes that remove declarations and syntax repeating what Java already implies, such as record accessors the compiler generates, permits clauses for subclasses in the same file and extends Object. Cleanups rather than bug fixes."
     },
     {
       "unique-id": "comparison-and-value-recipes",
@@ -145,7 +151,8 @@
             "field-modifier-recipes",
             "comparison-and-value-recipes",
             "annotation-cleanup-recipes",
-            "regex-cleanup-recipes"
+            "regex-cleanup-recipes",
+            "redundant-code-recipes"
           ]
         }
       }
@@ -229,6 +236,16 @@
         }
       },
       "description": "SimplifyRegularExpressions, and CodeCleanups through it, run the regex cleanup recipes."
+    },
+    {
+      "unique-id": "composite-runs-redundant-code-recipes",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "composite-recipes" },
+          "destination": { "node": "redundant-code-recipes" }
+        }
+      },
+      "description": "RemoveRedundantJavaCode, and CodeCleanups through it, run the redundant code recipes."
     },
     {
       "unique-id": "composite-runs-comparison-and-value-recipes",

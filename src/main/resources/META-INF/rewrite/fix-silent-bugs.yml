@@ -112,7 +112,7 @@ description: >-
   exception that is already logged, makes final fields with constant values static, makes
   public static fields final when nothing reassigns them, and removes annotations that have no
   effect: @ResponseBody in a @RestController and Bean Validation constraints on static fields. Also
-  runs SimplifyRegularExpressions.
+  runs SimplifyRegularExpressions and RemoveRedundantJavaCode.
 tags:
   - cleanup
 recipeList:
@@ -122,6 +122,7 @@ recipeList:
   - com.ldiamond.fixsilentbugs.RemoveResponseBodyInRestController
   - com.ldiamond.fixsilentbugs.BeanValidationConstraintsShouldNotBeOnStaticFields
   - com.ldiamond.fixsilentbugs.SimplifyRegularExpressions
+  - com.ldiamond.fixsilentbugs.RemoveRedundantJavaCode
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.ldiamond.fixsilentbugs.SimplifyRegularExpressions
@@ -147,3 +148,27 @@ recipeList:
   - com.ldiamond.fixsilentbugs.SingleCharacterAlternationsShouldBeClasses
   - com.ldiamond.fixsilentbugs.RepeatedRegexSpacesShouldUseQuantifier
   - com.ldiamond.fixsilentbugs.RedundantRegexAlternativesShouldBeRemoved
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.ldiamond.fixsilentbugs.RemoveRedundantJavaCode
+displayName: Remove code that repeats what Java already implies
+description: >-
+  Removes declarations and syntax that say again what the language already provides, without changing
+  behaviour: record constructors and accessors the compiler generates, permits clauses for subclasses in
+  the same file, serialVersionUID = 0L in records, break at the end of an arrow case, casts of double
+  literals to float, new T[] in array declarations, unnecessary qualified this, abstract methods that
+  repeat an interface method, and extends Object or interfaces already inherited. Fixes the matching
+  SonarQube Java rules. A cleanup, run by CodeCleanups.
+tags:
+  - cleanup
+  - sonar
+recipeList:
+  - com.ldiamond.fixsilentbugs.RedundantRecordMembersShouldBeRemoved
+  - com.ldiamond.fixsilentbugs.PermitsShouldBeOmittedForSubclassesInTheSameFile
+  - com.ldiamond.fixsilentbugs.RecordsShouldNotSetSerialVersionUidToZero
+  - com.ldiamond.fixsilentbugs.ArrowCasesShouldNotEndWithBreak
+  - com.ldiamond.fixsilentbugs.FloatLiteralsShouldNotBeCastFromDouble
+  - com.ldiamond.fixsilentbugs.ArrayInitializersShouldUseShorthand
+  - com.ldiamond.fixsilentbugs.QualifiedThisShouldNotBeUsedUnnecessarily
+  - com.ldiamond.fixsilentbugs.RedundantAbstractMethodsShouldBeRemoved
+  - com.ldiamond.fixsilentbugs.RedundantSupertypesShouldBeRemoved

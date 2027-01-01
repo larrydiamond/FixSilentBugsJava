@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    rewrite("com.ldiamond:fixsilentbugsjava:4.0.0")
+    rewrite("com.ldiamond:fixsilentbugsjava:5.0.0")
 }
 
 rewrite {
@@ -54,7 +54,7 @@ Then run `./gradlew rewriteDryRun` to preview the changes, or `./gradlew rewrite
 
 ```
 mvn -U org.openrewrite.maven:rewrite-maven-plugin:run \
-  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:4.0.0 \
+  -Drewrite.recipeArtifactCoordinates=com.ldiamond:fixsilentbugsjava:5.0.0 \
   -Drewrite.activeRecipes=com.ldiamond.fixsilentbugs.FixSilentBugs
 ```
 
@@ -124,6 +124,16 @@ Run everything with `com.ldiamond.fixsilentbugs.FixSilentBugs`, or pick a group 
 | `SingleCharacterAlternationsShouldBeClasses` | Replaces `a\|b\|c` with `[abc]` | Sonar `S6035` |
 | `RepeatedRegexSpacesShouldUseQuantifier` | Replaces several spaces in a row with ` {n}` | Sonar `S6326` |
 | `RedundantRegexAlternativesShouldBeRemoved` | Removes an alternative that repeats an earlier one, as in `cat\|dog\|cat` | Sonar `S5855` |
+| **`RemoveRedundantJavaCode`** (group) | | |
+| `RedundantRecordMembersShouldBeRemoved` | Removes record constructors and accessors that only repeat the generated ones | Sonar `S6207` |
+| `PermitsShouldBeOmittedForSubclassesInTheSameFile` | Removes a `permits` clause listing only subclasses in the same file | Sonar `S6217` |
+| `RecordsShouldNotSetSerialVersionUidToZero` | Removes `serialVersionUID = 0L` from records | Sonar `S6219` |
+| `ArrowCasesShouldNotEndWithBreak` | Removes the `break;` that ends an arrow-style `case` block | Sonar `S6205` |
+| `FloatLiteralsShouldNotBeCastFromDouble` | Replaces `(float) 1.5` with `1.5f` | Sonar `S9386` |
+| `ArrayInitializersShouldUseShorthand` | Replaces `int[] a = new int[]{1, 2}` with `int[] a = {1, 2}` | Sonar `S9439` |
+| `QualifiedThisShouldNotBeUsedUnnecessarily` | Replaces `Outer.this` with `this` inside `Outer` itself | Sonar `S9434` |
+| `RedundantAbstractMethodsShouldBeRemoved` | Removes abstract methods that repeat an interface method unchanged | Sonar `S3038` |
+| `RedundantSupertypesShouldBeRemoved` | Removes `extends Object` and interfaces already inherited | Sonar `S1939` |
 
 All recipe names are in the `com.ldiamond.fixsilentbugs` package. Each recipe has a before-and-after example below.
 
@@ -1006,6 +1016,50 @@ hexadecimal or Unicode escapes, or nested and intersected classes), the `LITERAL
 aren't `Pattern` constants. They also leave alone any change that would renumber capturing groups or merge a back
 reference with a following digit. Every rewritten regex is checked to compile, and every rewritten character class is
 checked to match exactly the same characters as before.
+
+### `RemoveRedundantJavaCode`
+
+The nine recipes each remove one kind of repetition:
+
+```java
+// Before
+record Point(int x, int y) {
+    Point {
+    }
+
+    public int x() {
+        return x;
+    }
+}
+
+sealed interface Shape permits Circle, Square { }   // Circle and Square are in this file
+
+class Names extends ArrayList<String> implements List<String> { }
+
+float half = (float) 0.5;
+int[] sizes = new int[]{1, 2, 3};
+
+// After
+record Point(int x, int y) {
+}
+
+sealed interface Shape { }
+
+class Names extends ArrayList<String> { }
+
+float half = 0.5f;
+int[] sizes = {1, 2, 3};
+```
+
+Each one is conservative:
+
+- Record members and abstract methods with comments, or annotations other than `@Override`, are kept. A canonical
+  constructor is removed only when every statement is `this.x = x;`.
+- `(float) 0.1` becomes `0.1f` only when both give exactly the same `float`.
+- Array shorthand is used only when the declared type equals the array type, never with `var`.
+- `Outer.this` is kept inside anonymous classes, where `this` would mean the anonymous instance.
+- Removing an inherited interface from `implements` changes what `Class.getInterfaces()` returns. That only matters to
+  code that reflects on the interfaces a class declares directly.
 
 ## Code cleanup rules that OpenRewrite already fixes
 

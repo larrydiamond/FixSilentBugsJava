@@ -30,24 +30,34 @@ public class RepeatedRegexSpacesShouldUseQuantifier extends RegexLiterals {
         return Regex.transform(regex, alternation -> {
             List<Regex.Sequence> alternatives = new ArrayList<>();
             for (Regex.Sequence sequence : alternation.alternatives()) {
-                List<Regex.Term> terms = new ArrayList<>();
-                List<Regex.Term> old = sequence.terms();
-                for (int i = 0; i < old.size(); i++) {
-                    int run = 0;
-                    while (i + run < old.size() && isPlainSpace(old.get(i + run))) {
-                        run++;
-                    }
-                    if (run >= 2) {
-                        terms.add(new Regex.Term(old.get(i).atom(), "{" + run + "}"));
-                        i += run - 1;
-                    } else {
-                        terms.add(old.get(i));
-                    }
-                }
-                alternatives.add(new Regex.Sequence(terms));
+                alternatives.add(new Regex.Sequence(collapseSpaces(sequence.terms())));
             }
             return new Regex.Alternation(alternatives);
         });
+    }
+
+    private static List<Regex.Term> collapseSpaces(List<Regex.Term> old) {
+        List<Regex.Term> terms = new ArrayList<>();
+        int i = 0;
+        while (i < old.size()) {
+            int run = spaceRunAt(old, i);
+            if (run >= 2) {
+                terms.add(new Regex.Term(old.get(i).atom(), "{" + run + "}"));
+                i += run;
+            } else {
+                terms.add(old.get(i));
+                i++;
+            }
+        }
+        return terms;
+    }
+
+    private static int spaceRunAt(List<Regex.Term> terms, int start) {
+        int end = start;
+        while (end < terms.size() && isPlainSpace(terms.get(end))) {
+            end++;
+        }
+        return end - start;
     }
 
     private static boolean isPlainSpace(Regex.Term term) {

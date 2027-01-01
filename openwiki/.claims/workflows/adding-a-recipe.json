@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:70b2bdc3b3da58ec5f1f070fce510a97d92037be7467c65cf88e549a7683ce40",
+  "pageVersion": "sha256:9d853f265b9f8de5fc939bb4a9507f4cce305d29852b565fac1b9088efb4805c",
   "claims": [
     {
       "id": "claim_208a73d7f1a240409224bf81d9c9ea4b",
       "statement": "New recipes become reachable to consumers by being listed in a composite recipe in fix-silent-bugs.yml: bug-fix groups are listed under the top-level FixSilentBugs, while CodeCleanups is a separate composite FixSilentBugs does not include.",
       "evidence": [
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L149",
-          "version": "repo-lines-v1:sha256:67d7c952f2d4a2757bb5a09029245498ed9bb535574f43eead2ad1d587529bcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjMjMzMTcxOTIxMWEyZjc2MWE4NGY0OTM4YjFiNTAwNzUxNGM5NTU0MWQ5OTc5ZTljYzdhYmVmM2FmNmExZjhkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L1-L174",
+          "version": "repo-lines-v1:sha256:8c506eda076df2681c00bb5ee12188627101764013b17faf332dd70cc92d0a89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTJkNzExMTAzZDUwYTQzNzgzMGM2ZmJjZDA0ZmI0YmFiNDlhMGY4MmY2ZDI2ZDFjNzkxYzZlODQ4OGRkMDkwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkNTMyNjgwNTY3MTFiODZjZWVmMWI5NWFmMmUwNDM1MTQyN2U5YWYyYzE4MGRjZGRjMzc4MDJiMTQ2NWJiNGFmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -27,8 +27,8 @@
       "statement": "The README's two Recipes tables, one for bug fixes and one for CodeCleanups, have the columns Recipe, What it does and Fixes rule; the rule column gives the ArchitectureUnitTests key, the SonarQube rule id, or for code cleanup rules a description of the problem fixed. The README gives a before/after example per recipe.",
       "evidence": [
         {
-          "resource": "repo://README.md#L65-L128",
-          "version": "repo-lines-v1:sha256:01008aa045a5f416a24de697df1c9564d91e795425760455091bb1ec34fff33b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmJiYjgwMjEwM2NiZTI5ODZlZjhjOWEwN2FmYzkzMGYzMzJiODUxZTA5ODU5YzRhMWE1NjBlZTA0YWM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjA0N2Q2YTM2MWZlNDRhYTRlMmMyYzE4MzgzNmZlMjZmMWFlMDZjZWMzYzcxMTgzYTkxOTJjY2IzMGRmODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1M2Q2Y2RlZGU4MjM4N2U2MjY2OGI0YmJhZjYzZDUwMGE1NjI4ZWNkZGU0MGU4ZjU0OTFkYTQ0NjFmOWQ4MDQifQ"
+          "resource": "repo://README.md#L66-L140",
+          "version": "repo-lines-v1:sha256:48fb1330c15314055cb65f34ff3865c3424a79ebf5a0ee5db45e8d7455eef75d:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYmJiYjgwMjEwM2NiZTI5ODZlZjhjOWEwN2FmYzkzMGYzMzJiODUxZTA5ODU5YzRhMWE1NjBlZTA0YWM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOGExYzY2ZmJjZjg1M2VhNWVjNWQyODIzMjU0ZGU4MmM5ODFjMTE4NWU4NGJhYmVhYTQzYmVmYWYwZmY2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjA0N2Q2YTM2MWZlNDRhYTRlMmMyYzE4MzgzNmZlMjZmMWFlMDZjZWMzYzcxMTgzYTkxOTJjY2IzMGRmODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjYmMyNGRlMzczZjJjMWNjYmY5YmZlMzg5MzhjZDEzMjRmOTgyZGU2NDIyYzY0YTM5ODk4OGE3MTVlMmE1YmMifQ"
         }
       ]
     },
@@ -37,7 +37,7 @@
       "statement": "The README lists the code cleanup rules that existing OpenRewrite recipes already fix, which is why they have no recipe here.",
       "evidence": [
         {
-          "resource": "repo://README.md#L1009-L1021",
+          "resource": "repo://README.md#L1064-L1076",
           "version": "repo-lines-v1:sha256:6b1e549cf311aa366a4fb6b3a15c021349201d6431e993c0e23721e74af8209d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMmViZjk1ODIxODg3ZDJlMDA2NzM5YjRlNTU4MGUxZWQ4MDlmZDMyZDcyMjBiZmIxMTc2YmNkNzg1NGU3MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NGQwYzY0ZDY3NGVhMWIyNjY2MzUwOTlkYjViNGU4OTk1NjRiZTcxZTQ4MGY3Yzg2MTA2YjUyNGU2Mjk2NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNDM0YjM3Mzc2NzNlOGU4OTM2OGRmOGIzYzcwMzAyMTMyZTU1NWUxZDg4YzZlYTc3MmI5MDU1M2MzOWUwNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MTkwYmIxNDY4YTMxNTM4YTE5YTg5MWQ4NDUyZTM3YWNiYmQzZjA1MTFlNDM4NWVhMTAwNjgxOGI1MWY1ZjkifQ"
         }
       ]
@@ -48,7 +48,7 @@
       "evidence": [
         {
           "resource": "repo://calm.json",
-          "version": "repo-file-v1:sha256:1db47457ee87ac7bf0108d4c3db8400ab9e40f345fa5cd98b9f84a4722282fad"
+          "version": "repo-file-v1:sha256:99db6c74d7f299ba8aad018bde611378cd0504814831210c57d92ac4add7d4a4"
         }
       ]
     },
@@ -67,8 +67,8 @@
       "statement": "A SonarQube recipe must be listed in SonarRecipeMetadataTest.recipes(), which checks that its only tag is its RSPEC id and that its description ends with a full stop.",
       "evidence": [
         {
-          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java#L19-L63",
-          "version": "repo-lines-v1:sha256:13f954e4bf40a9db568a838ed3b818eef963c2eae79c86e28d2f627f34a54eb0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiYTY5ZjhkOTU0ZDQ4YmFjMzVlZWFmNWZmYWRiYzE1YTI5MjA5M2FiMjQ4ZGMwMjIzM2Q5MTBjMjY0NmUwZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YmVlYjFiMzRjYTk5MDQzYjk5YjExY2I5YTg3NWFjODM1YTE0NDU4MDUwNGMzOTUwNDFjNTBkZGY3Y2VjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/test/java/com/ldiamond/fixsilentbugs/SonarRecipeMetadataTest.java#L19-L72",
+          "version": "repo-lines-v1:sha256:a455f04960c4eeca1bac4c3cb2eb0b597ebcf8694fd532ac52d572384b1a4c83:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiYTY5ZjhkOTU0ZDQ4YmFjMzVlZWFmNWZmYWRiYzE1YTI5MjA5M2FiMjQ4ZGMwMjIzM2Q5MTBjMjY0NmUwZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YmVlYjFiMzRjYTk5MDQzYjk5YjExY2I5YTg3NWFjODM1YTE0NDU4MDUwNGMzOTUwNDFjNTBkZGY3Y2VjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -81,14 +81,28 @@
           "version": "repo-lines-v1:sha256:8e6e0322d989a88cde7ace691cdfd78eaa4b1f857b8b7fda4e4256c292754c3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNDg4NDRiZmVmNWEzZDBjOTU2YTk5N2IxZWJiNDljZjk5YThhNzM1OTAzZGE4MjJmMzk0MzI3MTY4ZWU4YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlM2Q0OGEyMDE2OTNjYWUzMjVjYWRmNTM5N2JjMWU3NjVkNDcwZjcxMWI1MTE4MzQwNjhkOTNkMDM2Njg4ZTMifQ"
         },
         {
-          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L118-L149",
-          "version": "repo-lines-v1:sha256:ef0a5c9aa2cc3edfb0bcb795a1fd35aefbb37aa40626861ce9ace78d90c687cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMjZjMWI3YjI1NGE1ZTExNTk3NzdlMDcwMmIzMTdkNmE5ODBlYjMxMGIyNmU3ZDhjMzljZjUyZjIxYThkNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzMxNzE5MjExYTJmNzYxYTg0ZjQ5MzhiMWI1MDA3NTE0Yzk1NTQxZDk5NzllOWNjN2FiZWYzYWY2YTFmOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlM2I0MmExZTVhNDAzYzc3MDIwNTEyYmY3MmJjMzc4ZjhjOGI5YjQ5M2QxOWE0NDUwMzVlYWFiZDkyNGIyMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L118-L150",
+          "version": "repo-lines-v1:sha256:f302f8e868e2c82564e9f763c411dcf73d33d869a8619ace8d2c02c762067f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMjZjMWI3YjI1NGE1ZTExNTk3NzdlMDcwMmIzMTdkNmE5ODBlYjMxMGIyNmU3ZDhjMzljZjUyZjIxYThkNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzMxNzE5MjExYTJmNzYxYTg0ZjQ5MzhiMWI1MDA3NTE0Yzk1NTQxZDk5NzllOWNjN2FiZWYzYWY2YTFmOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzY2NjZWFmNmNkMWI0MTM4YTkyN2FhOTViZDE5MTU0MTBmYmQ2M2JlYTBkMzk4MDUxMmUxOWQ3ODc5NDg3MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2ZjE4ZWRlMWU1YWU1MTcyZjkyZWEyZWEwOTQxNGM1NjI2NGZhZjhlYTJkZDUzNWRiNWM5MTUzOTY1Zjc4YTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26adebd974524c378b45b2b529a83d13",
+      "statement": "A recipe that removes code repeating what Java already implies is registered in RemoveRedundantJavaCode, which CodeCleanups also runs.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L106-L125",
+          "version": "repo-lines-v1:sha256:c57eaea26167b2259e9372a63de6d3a80529116aeb1cfd7be3bd537577a79f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZTdmOTRhOGM0NTY1Y2FjYzJjMWUyOWQ4Y2NhMjQ4MjE3MGI2YTdmZjMyNjNiNmM4MGIzYWJhZDRiYjljNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U4MmRjNGI3NzUxOGQwZDE5MmY3M2ViOGMwMGViOGYzMjk4N2Q4NmJkMmQ3ZTgyMmMzZjg5NjI0OTI0ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2VmNWVhMDA4ZjIwMjUyNDdkNjc4OWJmMmVlMzVkMGFjNWNmZGI2Y2Q1MmFjNDE4ZTZkYjA4ZjkzNDdhMDgifQ"
+        },
+        {
+          "resource": "repo://src/main/resources/META-INF/rewrite/fix-silent-bugs.yml#L151-L174",
+          "version": "repo-lines-v1:sha256:48550690d9da5b10c889938f9f0011d13f91f9dfa4ec170f6acda232f511b8c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MzI2ODA1NjcxMWI4NmNlZWYxYjk1YWYyZTA0MzUxNDI3ZTlhZjJjMTgwZGNkZGMzNzgwMmIxNDY1YmI0YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZGYyMGNjN2JkOWNkZDRlMTU4YTM0OTc3YzYzYjc0NjA2YjI2NjUwNWYxNjkyNDg4M2YxNzI3OTIyMzc0NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-12-28T15:26:13.735Z"
+    "at": "2026-12-30T01:50:47.327Z"
   }
 }
