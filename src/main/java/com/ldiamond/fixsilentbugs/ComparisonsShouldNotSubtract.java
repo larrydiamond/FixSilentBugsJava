@@ -81,7 +81,7 @@ public class ComparisonsShouldNotSubtract extends Recipe {
             wrapper = wrapperOfWideDifference(binary);
             difference = binary;
         }
-        if (wrapper == null || difference == null) {
+        if (wrapper == null) {
             return expression;
         }
         String type = wrapper.equals("Integer") ? "int" : wrapper.toLowerCase();

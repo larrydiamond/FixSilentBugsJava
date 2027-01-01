@@ -204,7 +204,9 @@ public class RedundantRangeChecksShouldBeRemoved extends Recipe {
                     return null;
                 }
             } else if (subjectType == JavaType.Primitive.Double || subjectType == JavaType.Primitive.Float && number instanceof Float) {
-                value = new BigDecimal(number.doubleValue());
+                // The shortest decimal that reads back as the same double: distinct doubles keep their order, and
+                // one equals an integer literal only when it is that integer, which is all the comparisons need.
+                value = BigDecimal.valueOf(number.doubleValue());
             } else {
                 return null;
             }

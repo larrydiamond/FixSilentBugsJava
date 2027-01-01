@@ -291,26 +291,30 @@ class ChecksAndLabelsTest implements RewriteTest {
         rewriteRun(
           spec -> spec.recipe(new ControlCharactersInLiteralsShouldBeEscaped()),
           java(
-            "class Texts {\n" +
-            "    String tab = \"A\tB\";\n" +
-            "    String zeroWidth = \"foo\u200Bbar\";\n" +
-            "    String noBreak = \"100\u00A0km\";\n" +
-            "    String formFeed = \"page\fbreak\";\n" +
-            "    String backspace = \"x\by\";\n" +
-            "    String escapedBackslash = \"\\\\\tz\";\n" +
-            "    char tabChar = '\t';\n" +
-            "    char bell = '\u0007';\n" +
-            "}\n",
-            "class Texts {\n" +
-            "    String tab = \"A\\tB\";\n" +
-            "    String zeroWidth = \"foo\\u200Bbar\";\n" +
-            "    String noBreak = \"100\\u00A0km\";\n" +
-            "    String formFeed = \"page\\fbreak\";\n" +
-            "    String backspace = \"x\\by\";\n" +
-            "    String escapedBackslash = \"\\\\\\tz\";\n" +
-            "    char tabChar = '\\t';\n" +
-            "    char bell = '\\u0007';\n" +
-            "}\n"
+            """
+              class Texts {
+                  String tab = "A\tB";
+                  String zeroWidth = "foo\u200Bbar";
+                  String noBreak = "100\u00A0km";
+                  String formFeed = "page\fbreak";
+                  String backspace = "x\by";
+                  String escapedBackslash = "\\\\\tz";
+                  char tabChar = '\t';
+                  char bell = '\u0007';
+              }
+              """,
+            """
+              class Texts {
+                  String tab = "A\\tB";
+                  String zeroWidth = "foo\\u200Bbar";
+                  String noBreak = "100\\u00A0km";
+                  String formFeed = "page\\fbreak";
+                  String backspace = "x\\by";
+                  String escapedBackslash = "\\\\\\tz";
+                  char tabChar = '\\t';
+                  char bell = '\\u0007';
+              }
+              """
           )
         );
     }
@@ -320,16 +324,18 @@ class ChecksAndLabelsTest implements RewriteTest {
         rewriteRun(
           spec -> spec.recipe(new ControlCharactersInLiteralsShouldBeEscaped()),
           java(
-            "class Texts {\n" +
-            "    String plain = \"hello world\";\n" +
-            "    String escaped = \"A\\tB\";\n" +
-            "    String accented = \"caf\u00E9\";\n" +
-            "    String block = \"\"\"\n" +
-            "        a\tb\n" +
-            "        \"\"\";\n" +
-            "    int number = 42;\n" +
-            "    Object nothing = null;\n" +
-            "}\n"
+            """
+              class Texts {
+                  String plain = "hello world";
+                  String escaped = "A\\tB";
+                  String accented = "caf\u00E9";
+                  String block = \"""
+                      a\tb
+                      \""";
+                  int number = 42;
+                  Object nothing = null;
+              }
+              """
           )
         );
     }

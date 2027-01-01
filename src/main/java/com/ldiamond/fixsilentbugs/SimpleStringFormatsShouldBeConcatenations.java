@@ -15,6 +15,7 @@ import org.openrewrite.java.tree.TypeUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -56,7 +57,7 @@ public class SimpleStringFormatsShouldBeConcatenations extends Recipe {
                 }
                 List<Expression> values = m.getArguments().subList(1, m.getArguments().size());
                 List<@Nullable String> pieces = pieces(format.getValueSource());
-                if (pieces == null || pieces.stream().filter(piece -> piece == null).count() != values.size() ||
+                if (pieces == null || pieces.stream().filter(Objects::isNull).count() != values.size() ||
                     values.isEmpty() || !values.stream().allMatch(SimpleStringFormatsShouldBeConcatenations::formatsAsItself)) {
                     return m;
                 }
@@ -97,16 +98,20 @@ public class SimpleStringFormatsShouldBeConcatenations extends Recipe {
         String body = source.substring(1, source.length() - 1);
         List<@Nullable String> pieces = new ArrayList<>();
         StringBuilder text = new StringBuilder();
-        for (int i = 0; i < body.length(); i++) {
+        int i = 0;
+        while (i < body.length()) {
             char c = body.charAt(i);
-            if (c == '\\' && i + 1 < body.length()) {
-                text.append(c).append(body.charAt(++i));
+            boolean hasNext = i + 1 < body.length();
+            if (c == '\\' && hasNext) {
+                text.append(c).append(body.charAt(i + 1));
+                i += 2;
             } else if (c != '%') {
                 text.append(c);
-            } else if (i + 1 < body.length() && body.charAt(i + 1) == '%') {
-                text.append('%');
                 i++;
-            } else if (i + 1 < body.length() && body.charAt(i + 1) == 's') {
+            } else if (hasNext && body.charAt(i + 1) == '%') {
+                text.append('%');
+                i += 2;
+            } else if (hasNext && body.charAt(i + 1) == 's') {
                 if (text.isEmpty() && !pieces.isEmpty() && pieces.get(pieces.size() - 1) == null) {
                     return null;
                 }
@@ -115,7 +120,7 @@ public class SimpleStringFormatsShouldBeConcatenations extends Recipe {
                     text.setLength(0);
                 }
                 pieces.add(null);
-                i++;
+                i += 2;
             } else {
                 return null;
             }
