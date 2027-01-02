@@ -238,17 +238,10 @@ final class Regex {
                     return charClass();
                 case '\\':
                     return escape();
-                case '.':
-                case '^':
-                case '$':
+                case '.', '^', '$':
                     position++;
                     return new Other(String.valueOf(c));
-                case '*':
-                case '+':
-                case '?':
-                case '{':
-                case '}':
-                case ']':
+                case '*', '+', '?', '{', '}', ']':
                     throw new Unsupported();
                 default:
                     int codePoint = regex.codePointAt(position);
