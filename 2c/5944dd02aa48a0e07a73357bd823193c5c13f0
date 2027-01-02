@@ -1,0 +1,19 @@
+src/main/java/com/ldiamond/fixsilentbugs/Regex.java
+  s_e10a1c23b595ea::t_a5f8f8bfaab881 241,244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c5944dd02aa48a0e07a73357bd823193c5c13f0",
+  "prompts": {},
+  "sessions": {
+    "s_e10a1c23b595ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d9becba0-7f66-44af-97c2-9b10170b17bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Larry Diamond <ldiamond@ldiamond.com>"
+    }
+  }
+}
